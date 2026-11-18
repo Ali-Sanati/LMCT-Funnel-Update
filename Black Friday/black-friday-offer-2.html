@@ -749,7 +749,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     top: 0 !important;
     left: 0 !important;
     height: 100% !important;
-    width: 0 !important;
+    width: 0;
     background: linear-gradient(90deg, #cc0000, #ff0000 40%, #ff1a1a 70%, #ff0000) !important;
     animation:
       bfFill 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
@@ -1988,6 +1988,115 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
 </style>
 
+<style id="bfUrgencyAnimation">
+  #bf26-root .bf-barfill {
+    width: 85%;
+    border-radius: inherit !important;
+    overflow: hidden !important;
+    animation:
+      bfUrgencyFill 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards,
+      bfUrgencyPulse 2s ease-in-out 3s infinite !important;
+  }
+  #bf26-root .bf-barshimmer {
+    position: absolute !important;
+    top: 0 !important;
+    left: -100%;
+    width: 50% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent) !important;
+    animation: bfUrgencyShimmer 2s ease-in-out 1s infinite !important;
+  }
+  #bf26-root .bf-barfill::after {
+    animation: bfUrgencyEdge 1.2s ease-in-out infinite !important;
+  }
+  #bf26-root .bf-bartxt {
+    z-index: 2 !important;
+    gap: clamp(4px, 1.2vw, 10px) !important;
+    padding: 0 8px !important;
+    font-size: clamp(10px, 2.8vw, 18px) !important;
+    letter-spacing: clamp(0.01em, 0.15vw, 0.08em) !important;
+    pointer-events: none !important;
+  }
+  #bf26-root .bf-bartxt span:nth-child(2) {
+    animation: bfUrgencyText 1.5s ease-in-out infinite !important;
+  }
+  #bf26-root .bf-bartxt span[aria-hidden] {
+    flex-shrink: 0 !important;
+    font-size: clamp(13px, 2.6vw, 20px) !important;
+    filter: drop-shadow(0 0 4px rgba(255, 200, 0, 0.5)) !important;
+    animation: bfUrgencyIcon 1s ease-in-out infinite !important;
+  }
+  @keyframes bfUrgencyFill {
+    from {
+      width: 0%;
+    }
+    to {
+      width: 85%;
+    }
+  }
+  @keyframes bfUrgencyPulse {
+    0%,
+    100% {
+      width: 85%;
+    }
+    50% {
+      width: 88%;
+    }
+  }
+  @keyframes bfUrgencyShimmer {
+    from {
+      left: -100%;
+    }
+    to {
+      left: 200%;
+    }
+  }
+  @keyframes bfUrgencyEdge {
+    0%,
+    100% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes bfUrgencyText {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.82;
+    }
+  }
+  @keyframes bfUrgencyIcon {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.12);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #bf26-root .bf-barfill,
+    #bf26-root .bf-barfill::before,
+    #bf26-root .bf-barfill::after,
+    #bf26-root .bf-barshimmer,
+    #bf26-root .bf-bartxt span {
+      animation: none !important;
+    }
+    #bf26-root .bf-barfill {
+      width: 85% !important;
+    }
+    #bf26-root .bf-barshimmer {
+      display: none !important;
+    }
+  }
+</style>
+
 <div id="bf26-root">
   <div class="bf-bg" aria-hidden="true"></div>
 
@@ -1999,9 +2108,9 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
 
   <header class="bf-hero" id="top">
     <picture class="bf-hero-picture">
-      <source media="(max-width: 767px)" srcset="https://images.clickfunnels.com/0a/d970f85b5845d9ae4ea0ba1eda30b6/WhatsApp-Image-2026-11-18-at-06.11.04.jpg" />
+      <source media="(max-width: 767px)" srcset="https://images.clickfunnels.com/49/117bae1cdc4eac8e87783799af89a9/Black-Friday-giveaway-package-mobile-10x-optimized.jpg" />
       <img
-        src="https://images.clickfunnels.com/ce/7b15442fb044fba020f0c808130c53/WhatsApp-Image-2026-11-18-at-06.11.16.jpg"
+        src="https://images.clickfunnels.com/6c/3f9f91c2d1458cbc631ce5cb7d23bf/Black-Friday-giveaway-with-cash-and-cars-10x-Desktop-optimized.jpg"
         alt="LMCT+ Black Friday — one package, five giveaways."
         fetchpriority="high"
         loading="eager" />
@@ -2050,8 +2159,8 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
         <h2 class="bf-h2" id="bf-pk-t">Choose your Black Friday <em>package</em></h2>
         <p class="bf-sub">Every package includes entry into all five giveaways.</p>
         <div class="bf-bar" role="note">
-          <div class="bf-barfill"></div>
-          <div class="bf-bartxt"><span aria-hidden="true">&#9888;</span><span>Black Friday: 10X bonus entries!</span><span aria-hidden="true">&#9888;</span></div>
+          <div class="bf-barfill" aria-hidden="true"><span class="bf-barshimmer"></span></div>
+          <div class="bf-bartxt"><span aria-hidden="true">&#9888;</span><span>Hurry! Get 10X bonus entries!</span><span aria-hidden="true">&#9888;</span></div>
         </div>
 
         <div class="bf-pkgs">
@@ -2168,7 +2277,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
           <div class="bf-ptxt">
             <h3 class="bf-name">Gold Coast House</h3>
             <p class="bf-cash">or $2,000,000 cash</p>
-            <a class="bf-link" href="https://lmctgiveaway.com/vip-house-or-2m">View prize details &rsaquo;</a>
+            <!-- <a class="bf-link" href="https://lmctgiveaway.com/vip-house-or-2m">View prize details &rsaquo;</a> -->
           </div>
         </article>
         <div class="bf-pz-grid">
@@ -2180,7 +2289,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             <div class="bf-ptxt">
               <h3 class="bf-name">Landcruiser Sahara + Patriot Camper</h3>
               <p class="bf-cash">or $150,000 cash</p>
-              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-toyota-plus-camper-or-150k">View prize details &rsaquo;</a>
+              <!-- <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-toyota-plus-camper-or-150k">View prize details &rsaquo;</a> -->
             </div>
           </article>
           <article class="bf-card bf-pz-tile" data-reveal>
@@ -2189,7 +2298,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             <div class="bf-ptxt">
               <h3 class="bf-name">Lamborghini Urus</h3>
               <p class="bf-cash">or $300,000 cash</p>
-              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-lamborghini-or-300k">View prize details &rsaquo;</a>
+              <!-- <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-lamborghini-or-300k">View prize details &rsaquo;</a> -->
             </div>
           </article>
           <article class="bf-card bf-pz-tile" data-reveal>
@@ -2198,7 +2307,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             <div class="bf-ptxt">
               <h3 class="bf-name">Chevrolet Camaro</h3>
               <p class="bf-cash">or $130,000 cash</p>
-              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-camaro-or-130k">View prize details &rsaquo;</a>
+              <!-- <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-camaro-or-130k">View prize details &rsaquo;</a> -->
             </div>
           </article>
           <article class="bf-card bf-pz-tile" data-reveal>
@@ -2207,7 +2316,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             <div class="bf-ptxt">
               <h3 class="bf-name">Jeep Grand Cherokee</h3>
               <p class="bf-cash">or $70,000 cash</p>
-              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/giveaway-not-ready">View prize details &rsaquo;</a>
+              <!-- <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/giveaway-not-ready">View prize details &rsaquo;</a> -->
             </div>
           </article>
         </div>
@@ -2302,7 +2411,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
           </details>
           <details>
             <summary>When does the Black Friday offer end?</summary>
-            <p>The offer ends on Monday 30 November at 11:59 AM AEDT.</p>
+            <p>The offer ends on Monday 30 November at 11:59 PM AEDT.</p>
           </details>
           <details>
             <summary>When are the winners drawn?</summary>
@@ -2312,7 +2421,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             <summary>Where can I read the full terms?</summary>
             <p>
               Individual giveaway terms and eligibility conditions apply. Please read the
-              <a style="color: #007bff; text-decoration: underline" href="https://lmctplus.com/terms-and-conditions/" target="_blank" rel="noopener">official terms</a> before you purchase.
+              <a style="color: #007bff; text-decoration: underline" href="https://lmctgiveaway.com/vip-terms-black-friday-5-in-1" target="_blank" rel="noopener">official terms</a> before you purchase.
             </p>
           </details>
           <details>
@@ -2384,7 +2493,10 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
 
   <footer class="bf-foot">
     <b aria-hidden="true"><img style="width: 200px" src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="LMCT+" /></b>
-    <p>Individual giveaway terms and eligibility conditions apply.</p>
+    <p>
+      Individual giveaway terms and eligibility conditions apply.
+      <a style="color: #007bff; text-decoration: underline" href="https://lmctgiveaway.com/vip-terms-black-friday-5-in-1" target="_blank">TERMS</a>
+    </p>
   </footer>
 
   <div class="bf-sticky" id="bfSticky"><a class="bf-btn" href="#packages">Choose your package</a></div>
