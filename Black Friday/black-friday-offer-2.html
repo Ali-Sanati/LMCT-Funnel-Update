@@ -64,7 +64,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
       radial-gradient(circle 8vmax at 90% 62%, rgba(255, 190, 40, 0.32) 0%, rgba(255, 130, 0, 0.14) 60%, rgba(255, 110, 0, 0) 100%),
       radial-gradient(circle 5vmax at 18% 70%, rgba(255, 190, 40, 0.3) 0%, rgba(255, 130, 0, 0.12) 60%, rgba(255, 110, 0, 0) 100%),
       radial-gradient(circle 7vmax at 70% 12%, rgba(255, 190, 40, 0.28) 0%, rgba(255, 130, 0, 0.12) 60%, rgba(255, 110, 0, 0) 100%),
-      radial-gradient(circle 34vmax at 50% 48%, rgba(255, 32, 32, 0.55) 0%, rgba(200, 10, 10, 0.2) 50%, rgba(150, 0, 0, 0) 100%), #0a0a0a !important;
+      radial-gradient(circle 34vmax at 50% 48%, rgba(255, 32, 32, 0.2) 0%, rgba(200, 10, 10, 0.1) 50%, rgba(150, 0, 0, 0) 100%), #0a0a0a !important;
     animation: bfDrift 20s ease-in-out infinite alternate !important;
   }
   #bf26-root .bf-btn {
@@ -293,7 +293,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     height: 100% !important;
     object-fit: cover !important;
     display: block !important;
-    transition: transform 0.6s ease !important;
+    transition: transform 0.2s ease !important;
   }
   #bf26-root .bf-tile:hover img {
     transform: scale(1.05) !important;
@@ -377,7 +377,6 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
   }
   #bf26-root .bf-tapewrap {
-    overflow: hidden !important;
     padding: 18px 0 !important;
   }
   #bf26-root .bf-tape {
@@ -549,7 +548,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     height: 100% !important;
     object-fit: cover !important;
     display: block !important;
-    transition: transform 0.6s ease !important;
+    transition: transform 0.2s ease !important;
   }
   #bf26-root .bf-card:hover .bf-pimg img {
     transform: scale(1.04) !important;
@@ -815,12 +814,12 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     display: block !important;
     width: 100% !important;
     height: auto !important;
-    filter: drop-shadow(0 0 10px rgba(var(--g), 0.6)) drop-shadow(0 0 24px rgba(var(--g), 0.38)) !important;
+    /* filter: drop-shadow(0 0 10px rgba(var(--g), 0.6)) drop-shadow(0 0 24px rgba(var(--g), 0.38)) !important; */
     animation: bfGlow 3.2s ease-in-out infinite alternate !important;
   }
   #bf26-root .bf-pkg a:hover img {
     animation: none !important;
-    filter: drop-shadow(0 0 16px rgba(var(--g), 0.95)) drop-shadow(0 0 40px rgba(var(--g), 0.65)) !important;
+    filter: drop-shadow(0 0 10px rgba(var(--g), 0.4)) drop-shadow(0 0 24px rgba(var(--g), 0.22)) !important;
   }
   #bf26-root .bf-pkg--entry {
     --g: 10, 168, 255 !important;
@@ -898,14 +897,14 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     grid-template-rows: 0fr !important;
     visibility: hidden !important;
     transition:
-      grid-template-rows 0.5s ease,
-      visibility 0s linear 0.5s !important;
+      grid-template-rows 0.2s ease,
+      visibility 0s linear 0.2s !important;
   }
   #bf26-root .bf-drawer.is-open {
     grid-template-rows: 1fr !important;
     visibility: visible !important;
     transition:
-      grid-template-rows 0.5s ease,
+      grid-template-rows 0.2s ease,
       visibility 0s !important;
   }
   #bf26-root .bf-drawer > div {
@@ -1061,7 +1060,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
   #bf26-root .bf-mtrack img {
     display: block !important;
-    height: clamp(190px, 22vw, 290px) !important;
+    height: clamp(400px, 50vw, 500px) !important;
     width: auto !important;
     border-radius: 14px !important;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
@@ -1189,10 +1188,10 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
   html.bf-js #bf26-root [data-reveal] {
     opacity: 0 !important;
-    transform: translateY(26px) !important;
+    transform: translateY(10px) !important;
     transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   html.bf-js #bf26-root [data-reveal].is-in {
     opacity: 1 !important;
@@ -1250,7 +1249,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
       display: block !important;
     }
     #bf26-root .bf-pkg img {
-      filter: drop-shadow(0 0 7px rgba(var(--g), 0.6)) drop-shadow(0 0 16px rgba(var(--g), 0.38)) !important;
+      filter: drop-shadow(0 0 5px rgba(var(--g), 0.25)) drop-shadow(0 0 12px rgba(var(--g), 0.12)) !important;
     }
   }
   @media (max-width: 640px) {
@@ -1427,14 +1426,14 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     grid-template-rows: 0fr !important;
     visibility: hidden !important;
     transition:
-      grid-template-rows 0.4s ease,
-      visibility 0s linear 0.4s !important;
+      grid-template-rows 0.2s ease,
+      visibility 0s linear 0.2s !important;
   }
   .bfCL__item.is-open .bfCL__panel {
     grid-template-rows: 1fr !important;
     visibility: visible !important;
     transition:
-      grid-template-rows 0.4s ease,
+      grid-template-rows 0.2s ease,
       visibility 0s !important;
   }
   .bfCL__pin {
@@ -1482,7 +1481,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     height: 100% !important;
     object-fit: cover !important;
     display: block !important;
-    transition: transform 0.5s ease !important;
+    transition: transform 0.2s ease !important;
   }
   .bfCL__slide:hover img {
     transform: scale(1.04) !important;
@@ -1717,10 +1716,10 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
   @keyframes bfGlow {
     0% {
-      filter: drop-shadow(0 0 8px rgba(var(--g), 0.45)) drop-shadow(0 0 18px rgba(var(--g), 0.25));
+      filter: drop-shadow(0 0 5px rgba(var(--g), 0.18)) drop-shadow(0 0 12px rgba(var(--g), 0.08));
     }
     100% {
-      filter: drop-shadow(0 0 16px rgba(var(--g), 0.95)) drop-shadow(0 0 38px rgba(var(--g), 0.6));
+      filter: drop-shadow(0 0 9px rgba(var(--g), 0.28)) drop-shadow(0 0 22px rgba(var(--g), 0.18));
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1745,14 +1744,203 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
 </style>
 
+<style id="bfSectionBackgrounds">
+  /* Alternate full-width section bands, starting with plain packages. */
+  #bf26-root > main > section {
+    background: transparent !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    padding: clamp(58px, 8vw, 108px) var(--m) !important;
+  }
+  #bf26-root > main > section:nth-of-type(even) {
+    background: linear-gradient(135deg, rgba(255, 212, 0, 0.025), transparent 65%), #14141485 !important;
+    box-shadow:
+      inset 0 1px rgba(255, 255, 255, 0.045),
+      inset 0 -1px rgba(255, 255, 255, 0.045) !important;
+  }
+</style>
+
+<style id="bfSectionRefinements">
+  #bf26-root .bf-desktop-cta {
+    display: none !important;
+  }
+  @media (min-width: 1024px) {
+    #bf26-root .bf-desktop-cta {
+      display: flex !important;
+      justify-content: center !important;
+      margin-top: 38px !important;
+    }
+    #bf26-root .bf-bounce-btn {
+      animation: bfCtaBounce 2s ease-in-out infinite !important;
+    }
+    #bf26-root .bf-bounce-btn:hover,
+    #bf26-root .bf-bounce-btn:focus-visible {
+      animation-play-state: paused !important;
+    }
+  }
+  @keyframes bfCtaBounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @media (max-width: 640px) {
+    #bf26-root .bf-h2 {
+      display: block !important;
+      font-size: clamp(20px, 5.5vw, 34px) !important;
+      line-height: 1.12 !important;
+      text-wrap: balance;
+    }
+    #bf26-root .bf-h2::before,
+    #bf26-root .bf-h2::after {
+      display: none !important;
+    }
+    #bf26-root .bfCL__title {
+      font-size: clamp(20px, 5.5vw, 34px) !important;
+      line-height: 1.12 !important;
+      text-wrap: balance;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #bf26-root .bf-bounce-btn {
+      animation: none !important;
+    }
+  }
+</style>
+
+<style id="bfMobileReadability">
+  @media (max-width: 900px) {
+    #bf26-root {
+      --m: clamp(16px, 4vw, 28px) !important;
+    }
+    #bf26-root > main > section {
+      padding: clamp(36px, 7vw, 60px) var(--m) !important;
+    }
+    #bf26-root .bf-shell,
+    #bf26-root .bfCL__in {
+      min-width: 0 !important;
+    }
+    #bf26-root .bf-h2 {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      font-size: clamp(26px, 9vw, 42px) !important;
+      line-height: 1.12 !important;
+      letter-spacing: -0.015em !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+      text-wrap: balance;
+    }
+    #bf26-root .bf-h2 em {
+      display: block !important;
+      margin-top: 3px !important;
+    }
+    #bf26-root .bf-h2 .kir {
+      display: inline !important;
+    }
+    #bf26-root .bf-h2::before,
+    #bf26-root .bf-h2::after {
+      display: none !important;
+    }
+    #bf26-root .bfCL__head {
+      display: block !important;
+    }
+    #bf26-root .bfCL__head::before,
+    #bf26-root .bfCL__head::after {
+      display: none !important;
+    }
+    #bf26-root .bfCL__title {
+      font-size: clamp(23px, 5.8vw, 38px) !important;
+      line-height: 1.15 !important;
+      text-wrap: balance;
+    }
+    #bf26-root .bf-sub,
+    #bf26-root .bf-lead,
+    #bf26-root .bf-final p {
+      font-size: clamp(14px, 3.6vw, 17px) !important;
+      line-height: 1.55 !important;
+      text-wrap: pretty;
+    }
+    #bf26-root .bfCL__hd {
+      grid-template-columns: 26px minmax(0, 1fr) 20px !important;
+      gap: 4px 9px !important;
+      padding: 14px 12px !important;
+    }
+    #bf26-root .bfCL__nm {
+      min-width: 0 !important;
+      font-size: clamp(13px, 3.4vw, 18px) !important;
+      line-height: 1.35 !important;
+    }
+    #bf26-root .bfCL__n {
+      min-width: 0 !important;
+      /* font-size: 19px !important; */
+    }
+    #bf26-root .bfCL__cash {
+      grid-column: 2 !important;
+      grid-row: 2 !important;
+      white-space: normal !important;
+      line-height: 1.4 !important;
+    }
+    #bf26-root .bfCL__ic {
+      grid-column: 3 !important;
+      grid-row: 1 / span 2 !important;
+    }
+    html.bf-js #bf26-root [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    #bf26-root .bf-bg {
+      animation: none !important;
+    }
+    #bf26-root .bf-pkg img {
+      animation: none !important;
+    }
+  }
+  @media (max-width: 640px) {
+    #bf26-root .bf-h1 {
+      font-size: clamp(42px, 11vw, 70px) !important;
+      line-height: 1 !important;
+    }
+    #bf26-root .bf-final {
+      padding: 28px 16px !important;
+    }
+    #bf26-root .bf-final h2 {
+      font-size: clamp(34px, 9vw, 56px) !important;
+      line-height: 1.05 !important;
+    }
+    #bf26-root .bf-pz-hero .bf-name {
+      font-size: clamp(26px, 7vw, 36px) !important;
+      line-height: 1.1 !important;
+    }
+    #bf26-root .bf-inclgrid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    #bf26-root .bf-inc {
+      padding: 20px 16px !important;
+    }
+    #bf26-root .bf-faq summary {
+      font-size: clamp(14px, 3.7vw, 17px) !important;
+      line-height: 1.45 !important;
+    }
+    #bf26-root .bf-faq p {
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+    }
+  }
+</style>
+
 <div id="bf26-root">
   <div class="bf-bg" aria-hidden="true"></div>
 
-  <nav class="bf-nav" aria-label="Black Friday navigation">
+  <!-- <nav class="bf-nav" aria-label="Black Friday navigation">
     <a class="bf-logo" href="#top" aria-label="LMCT Plus Black Friday">LMCT<span>+</span></a>
     <div class="bf-links"><a href="#prizes">Prizes</a><a href="#packages">Packages</a><a href="#faq">FAQ</a></div>
     <a class="bf-btn bf-btn--sm" href="#packages">Choose a package</a>
-  </nav>
+  </nav> -->
 
   <header class="bf-hero" id="top">
     <div class="bf-heroc">
@@ -1829,100 +2017,6 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   </div>
 
   <main>
-    <section class="bf-sec" id="prizes" aria-labelledby="bf-prizes-t">
-      <div class="bf-shell">
-        <h2 class="bf-h2" id="bf-prizes-t">Five prizes. <em>One big weekend.</em></h2>
-        <p class="bf-sub">Buy <strong>one package</strong> and you&rsquo;re in <strong>all five</strong> giveaways.</p>
-        <article class="bf-card bf-pz-hero" data-reveal>
-          <div class="bf-pimg"><img src="https://images.clickfunnels.com/e9/4e022284b74b2c89c209a3f0f045ad/IMG_7695.png" alt="Gold Coast House" loading="lazy" /></div>
-          <span class="bf-no">01</span>
-          <div class="bf-ptxt">
-            <h3 class="bf-name">Gold Coast House</h3>
-            <p class="bf-cash">or $2,000,000 cash</p>
-            <a class="bf-link" href="#prize-1">View prize details &rsaquo;</a>
-          </div>
-        </article>
-        <div class="bf-pz-grid">
-          <article class="bf-card bf-pz-tile" data-reveal>
-            <div class="bf-pimg">
-              <img src="https://images.clickfunnels.com/94/1438e842d04a56b0ad8e48cdb04f8a/PTW_5902.jpg" alt="Toyota LandCruiser Sahara with Patriot Camper" loading="lazy" decoding="async" />
-            </div>
-            <span class="bf-no">02</span>
-            <div class="bf-ptxt">
-              <h3 class="bf-name">Landcruiser Sahara + Patriot Camper</h3>
-              <p class="bf-cash">or $150,000 cash</p>
-              <a class="bf-link" href="#prize-2">View prize details &rsaquo;</a>
-            </div>
-          </article>
-          <article class="bf-card bf-pz-tile" data-reveal>
-            <div class="bf-pimg"><img src="https://images.clickfunnels.com/b0/45c4cb94e845fdba1cae474e758fd3/Urus-14-1-.jpg" alt="Lamborghini Urus" loading="lazy" decoding="async" /></div>
-            <span class="bf-no">03</span>
-            <div class="bf-ptxt">
-              <h3 class="bf-name">Lamborghini Urus</h3>
-              <p class="bf-cash">or $300,000 cash</p>
-              <a class="bf-link" href="#prize-3">View prize details &rsaquo;</a>
-            </div>
-          </article>
-          <article class="bf-card bf-pz-tile" data-reveal>
-            <div class="bf-pimg"><img src="https://images.clickfunnels.com/ec/a593c60b35484cb81f7d3c5d60ff34/camaro-36-optimized.jpg" alt="Chevrolet Camaro" loading="lazy" decoding="async" /></div>
-            <span class="bf-no">04</span>
-            <div class="bf-ptxt">
-              <h3 class="bf-name">Chevrolet Camaro</h3>
-              <p class="bf-cash">or $130,000 cash</p>
-              <a class="bf-link" href="#prize-4">View prize details &rsaquo;</a>
-            </div>
-          </article>
-          <article class="bf-card bf-pz-tile" data-reveal>
-            <div class="bf-pimg"><img alt="Jeep Grand Cherokee" /></div>
-            <span class="bf-no">05</span>
-            <div class="bf-ptxt">
-              <h3 class="bf-name">Jeep Grand Cherokee</h3>
-              <p class="bf-cash">or $70,000 cash</p>
-              <a class="bf-link" href="#prize-5">View prize details &rsaquo;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="bf-sec" aria-labelledby="bf-cash-t" style="padding-top: 0">
-      <div class="bf-cashband" data-reveal>
-        <div class="bf-rain" id="bfRain" aria-hidden="true"></div>
-        <div class="bf-cashin">
-          <h2 class="bf-h2" id="bf-cash-t">Take the prize. <em>Or take the cash.</em></h2>
-          <p class="bf-big"><span id="bfBig" data-target="2650000">$2,650,000</span></p>
-          <p class="bf-biglbl">in cash alternatives across the five giveaways</p>
-          <div class="bf-cashcols">
-            <ul class="bf-cashlist">
-              <li><b>Gold Coast House</b><span>$2,000,000</span></li>
-              <li><b>Landcruiser Sahara + Patriot Camper</b><span>$150,000</span></li>
-              <li><b>Lamborghini Urus</b><span>$300,000</span></li>
-              <li><b>Chevrolet Camaro</b><span>$130,000</span></li>
-              <li><b>Jeep Grand Cherokee</b><span>$70,000</span></li>
-            </ul>
-            <figure class="bf-winner">
-              <img
-                src="https://images.clickfunnels.com/2b/125fc8b657471890f33fde62fd2454/Monaro_GTS_or_24150k_Previous_Winner.jpg"
-                alt="Previous LMCT+ winner holding a $150,000 cheque after choosing the cash prize"
-                loading="lazy" />
-              <figcaption>Previous winner chose the $150K cash</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bf-sec" style="padding-top: 0; padding-bottom: 0" aria-labelledby="bf-proof-t">
-      <div class="bf-shell">
-        <h2 class="bf-h2" id="bf-proof-t">A track record of <em>real wins</em></h2>
-        <div class="bf-stats" id="bfStats" data-reveal>
-          <div class="bf-stat"><b data-target="1000" data-prefix="" data-suffix="+">1,000+</b><span>Giveaway winners</span></div>
-          <div class="bf-stat"><b data-target="160" data-prefix="$" data-suffix="M+">$160M+</b><span>Given away</span></div>
-          <div class="bf-stat"><b data-target="47" data-prefix="" data-suffix="">47</b><span>Millionaires made</span></div>
-        </div>
-      </div>
-    </section>
-
     <section class="bf-sec" id="packages" aria-labelledby="bf-pk-t">
       <div class="bf-shell">
         <h2 class="bf-h2" id="bf-pk-t">Choose your Black Friday <em>package</em></h2>
@@ -1931,15 +2025,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
           <div class="bf-barfill"></div>
           <div class="bf-bartxt"><span aria-hidden="true">&#9888;</span><span>Black Friday: 10X bonus entries!</span><span aria-hidden="true">&#9888;</span></div>
         </div>
-        <div class="bf-barcd">
-          <p class="bf-cdlabel" data-cdlabel>Offer closes in</p>
-          <div class="bf-cd" data-cd>
-            <div><b data-u="d">00</b><i>Days</i></div>
-            <div><b data-u="h">00</b><i>Hours</i></div>
-            <div><b data-u="m">00</b><i>Mins</i></div>
-            <div><b data-u="s">00</b><i>Secs</i></div>
-          </div>
-        </div>
+
         <div class="bf-pkgs">
           <article class="bf-pkg bf-pkg--entry" data-reveal>
             <a data-package="entry" href="#open-popup" aria-label="Select the Entry package: 10 free bonus entries for $10"
@@ -2039,9 +2125,68 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
       </div>
     </section>
 
+    <section class="bf-sec" id="prizes" aria-labelledby="bf-prizes-t">
+      <div class="bf-shell">
+        <h2 class="bf-h2" id="bf-prizes-t">Five prizes. <em>One big weekend.</em></h2>
+        <p class="bf-sub">Buy <strong>one package</strong> and you&rsquo;re in <strong>all five</strong> giveaways.</p>
+        <article class="bf-card bf-pz-hero" data-reveal>
+          <div class="bf-pimg"><img src="https://images.clickfunnels.com/e9/4e022284b74b2c89c209a3f0f045ad/IMG_7695.png" alt="Gold Coast House" loading="lazy" /></div>
+          <span class="bf-no">01</span>
+          <div class="bf-ptxt">
+            <h3 class="bf-name">Gold Coast House</h3>
+            <p class="bf-cash">or $2,000,000 cash</p>
+            <a class="bf-link" href="https://lmctgiveaway.com/vip-house-or-2m">View prize details &rsaquo;</a>
+          </div>
+        </article>
+        <div class="bf-pz-grid">
+          <article class="bf-card bf-pz-tile" data-reveal>
+            <div class="bf-pimg">
+              <img src="https://images.clickfunnels.com/94/1438e842d04a56b0ad8e48cdb04f8a/PTW_5902.jpg" alt="Toyota LandCruiser Sahara with Patriot Camper" loading="lazy" decoding="async" />
+            </div>
+            <span class="bf-no">02</span>
+            <div class="bf-ptxt">
+              <h3 class="bf-name">Landcruiser Sahara + Patriot Camper</h3>
+              <p class="bf-cash">or $150,000 cash</p>
+              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-toyota-plus-camper-or-150k">View prize details &rsaquo;</a>
+            </div>
+          </article>
+          <article class="bf-card bf-pz-tile" data-reveal>
+            <div class="bf-pimg"><img src="https://images.clickfunnels.com/b0/45c4cb94e845fdba1cae474e758fd3/Urus-14-1-.jpg" alt="Lamborghini Urus" loading="lazy" decoding="async" /></div>
+            <span class="bf-no">03</span>
+            <div class="bf-ptxt">
+              <h3 class="bf-name">Lamborghini Urus</h3>
+              <p class="bf-cash">or $300,000 cash</p>
+              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-lamborghini-or-300k">View prize details &rsaquo;</a>
+            </div>
+          </article>
+          <article class="bf-card bf-pz-tile" data-reveal>
+            <div class="bf-pimg"><img src="https://images.clickfunnels.com/ec/a593c60b35484cb81f7d3c5d60ff34/camaro-36-optimized.jpg" alt="Chevrolet Camaro" loading="lazy" decoding="async" /></div>
+            <span class="bf-no">04</span>
+            <div class="bf-ptxt">
+              <h3 class="bf-name">Chevrolet Camaro</h3>
+              <p class="bf-cash">or $130,000 cash</p>
+              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-camaro-or-130k">View prize details &rsaquo;</a>
+            </div>
+          </article>
+          <article class="bf-card bf-pz-tile" data-reveal>
+            <div class="bf-pimg"><img alt="Jeep Grand Cherokee" /></div>
+            <span class="bf-no">05</span>
+            <div class="bf-ptxt">
+              <h3 class="bf-name">Jeep Grand Cherokee</h3>
+              <p class="bf-cash">or $70,000 cash</p>
+              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-jeep-or-70k">View prize details &rsaquo;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="bf-desktop-cta">
+        <a class="bf-btn bf-bounce-btn" href="#packages">Choose your package <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </section>
+
     <section class="bf-sec" style="padding-top: 0" aria-labelledby="bf-how-t">
       <div class="bf-shell">
-        <h2 class="bf-h2" id="bf-how-t">How it <em>works</em></h2>
+        <h2 class="bf-h2" id="bf-how-t">How it <em class="kir">works</em></h2>
         <div class="bf-steps">
           <article class="bf-card bf-step" data-reveal>
             <h3>Choose</h3>
@@ -2052,8 +2197,8 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             <p>Your package puts you into every giveaway: house, LandCruiser + Camper, Urus, Camaro and Jeep.</p>
           </article>
           <article class="bf-card bf-step" data-reveal>
-            <h3>Watch the live draw</h3>
-            <p>Monday 30 November, 8:30PM AEDT, live on Facebook.</p>
+            <h3>Keep an eye on the draw dates</h3>
+            <p>Each giveaway has its own closing and draw dates. The Black Friday offer ends on 30 November.</p>
           </article>
         </div>
       </div>
@@ -2061,9 +2206,20 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
 
     <section class="bfCL" id="bfCL" aria-label="Take a closer look at the prizes"></section>
 
+    <section class="bf-sec" style="padding-top: 0; padding-bottom: 0" aria-labelledby="bf-proof-t">
+      <div class="bf-shell">
+        <h2 class="bf-h2" id="bf-proof-t">A track record of <em>real wins</em></h2>
+        <div class="bf-stats" id="bfStats" data-reveal>
+          <div class="bf-stat"><b data-target="1000" data-prefix="" data-suffix="+">1,000+</b><span>Giveaway winners</span></div>
+          <div class="bf-stat"><b data-target="160" data-prefix="$" data-suffix="M+">$160M+</b><span>Given away</span></div>
+          <div class="bf-stat"><b data-target="47" data-prefix="" data-suffix="">47</b><span>Millionaires made</span></div>
+        </div>
+      </div>
+    </section>
+
     <section class="bf-sec" aria-labelledby="bf-win-t">
       <div class="bf-shell">
-        <h2 class="bf-h2" id="bf-win-t">Real people. <em>Real wins.</em></h2>
+        <h2 class="bf-h2" id="bf-win-t">Real people. <em class="kir">Real wins.</em></h2>
       </div>
       <div class="bf-marq" aria-label="LMCT Plus winner stories">
         <div class="bf-mtrack" id="bfMtrack">
@@ -2094,7 +2250,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
 
     <section class="bf-sec" id="faq" aria-labelledby="bf-faq-t">
       <div class="bf-shell">
-        <h2 class="bf-h2" id="bf-faq-t">Good <em>questions</em></h2>
+        <h2 class="bf-h2" id="bf-faq-t">Any <em class="kir">questions</em></h2>
         <div class="bf-faq">
           <details open>
             <summary>Does one package enter me into all five giveaways?</summary>
@@ -2120,7 +2276,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
           </details>
           <details>
             <summary>When are the winners drawn?</summary>
-            <p>The live draw is on Monday 30 November at 8:30 PM AEDT, streamed live on Facebook.</p>
+            <p>Each giveaway has its own draw date. Check the individual giveaway terms for the relevant draw dates and details.</p>
           </details>
           <details>
             <summary>Where can I read the full terms?</summary>
@@ -2133,7 +2289,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     <section class="bf-sec" style="padding-top: 0" aria-labelledby="bf-final-t">
       <div class="bf-final" data-reveal>
         <h2 id="bf-final-t">One package.<br /><span>Five chances.</span></h2>
-        <p>Choose your Black Friday package before entries close on 30 November at 8:00 PM AEDT.</p>
+        <p>Choose your Black Friday package before the offer closes on 30 November at 8:00 PM AEDT.</p>
         <div class="bf-cdwrap">
           <p class="bf-cdlabel" data-cdlabel>Offer closes in</p>
           <div class="bf-cd" data-cd>
@@ -2149,7 +2305,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   </main>
 
   <footer class="bf-foot">
-    <b aria-hidden="true">LMCT<span>+</span></b>
+    <b aria-hidden="true"><img style="width: 200px" src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="LMCT+" /></b>
     <p>Individual giveaway terms and eligibility conditions apply.</p>
   </footer>
 
@@ -2202,7 +2358,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
 
     // Reveals (with a safety net so nothing stays hidden)
     var rev = $$("[data-reveal]");
-    if (reduce || !("IntersectionObserver" in window)) {
+    if (reduce || window.matchMedia("(max-width: 900px)").matches || !("IntersectionObserver" in window)) {
       rev.forEach(function (e) {
         e.classList.add("is-in");
       });
@@ -2216,7 +2372,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             }
           });
         },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.06 },
+        { rootMargin: "0px 0px 100px 0px", threshold: 0.01 },
       );
       rev.forEach(function (e) {
         ro.observe(e);
@@ -2225,7 +2381,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
         rev.forEach(function (e) {
           e.classList.add("is-in");
         });
-      }, 5000);
+      }, 1200);
     }
 
     // Count-up numbers
@@ -2527,7 +2683,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
         body +
         "</div></div></div></div>";
     });
-    root.innerHTML = h + "</div>";
+    root.innerHTML = h + '<div class="bf-desktop-cta"><a class="bf-btn bf-bounce-btn" href="#packages">Choose your package <span aria-hidden="true">&uarr;</span></a></div></div>';
 
     var items = root.querySelectorAll(".bfCL__item");
 
