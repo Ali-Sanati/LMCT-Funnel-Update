@@ -367,7 +367,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     position: absolute !important;
     top: 9px !important;
     left: 9px !important;
-    z-index: 3 !important;
+    z-index: 1 !important;
     padding: 4px 11px !important;
     border-radius: 3px !important;
     background: var(--y) !important;
@@ -376,15 +376,15 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     transform: skewX(-12deg) !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
   }
-  #bf26-root .bf-tapewrap {
+  /* #bf26-root .bf-tapewrap {
     padding: 18px 0 !important;
-  }
+  } */
   #bf26-root .bf-tape {
     overflow: hidden !important;
     background: #000 !important;
     border-top: 3px solid var(--y) !important;
     border-bottom: 3px solid var(--y) !important;
-    transform: rotate(-1deg) scale(1.03) !important;
+    transform: scale(1) !important;
     box-shadow: 0 0 34px rgba(255, 212, 0, 0.3) !important;
     padding: 12px 0 !important;
   }
@@ -529,7 +529,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
   #bf26-root .bf-pz-hero .bf-ptxt {
     position: relative !important;
-    z-index: 2 !important;
+    z-index: 1 !important;
     max-width: 52% !important;
     padding: 64px 28px 34px 36px !important;
   }
@@ -615,7 +615,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
   #bf26-root .bf-cashin {
     position: relative !important;
-    z-index: 2 !important;
+    z-index: 1 !important;
     text-align: center !important;
   }
   #bf26-root .bf-big {
@@ -776,7 +776,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   #bf26-root .bf-bartxt {
     position: absolute !important;
     inset: 0 !important;
-    z-index: 2 !important;
+    z-index: 1 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -823,27 +823,32 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
   #bf26-root .bf-pkg--entry {
     --g: 10, 168, 255 !important;
+    padding: 0 !important;
   }
   #bf26-root .bf-pkg--bronze {
     --g: 255, 122, 47 !important;
+    padding: 0 !important;
   }
   #bf26-root .bf-pkg--bronze img {
     animation-delay: -0.6s !important;
   }
   #bf26-root .bf-pkg--silver {
     --g: 223, 230, 238 !important;
+    padding: 0 !important;
   }
   #bf26-root .bf-pkg--silver img {
     animation-delay: -1.2s !important;
   }
   #bf26-root .bf-pkg--gold {
     --g: 255, 212, 0 !important;
+    padding: 0 !important;
   }
   #bf26-root .bf-pkg--gold img {
     animation-delay: -1.8s !important;
   }
   #bf26-root .bf-pkg--platinum {
     --g: 176, 76, 255 !important;
+    padding: 0 !important;
   }
   #bf26-root .bf-pkg--platinum img {
     animation-delay: -2.4s !important;
@@ -851,10 +856,10 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   #bf26-root .bf-trustimg {
     max-width: 720px !important;
     margin: 34px auto 0 !important;
-    padding: 14px 18px !important;
+    /* padding: 14px 18px !important; */
     border-radius: 16px !important;
-    background: #fff !important;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5) !important;
+    /* background: #fff !important; */
+    /* box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5) !important; */
   }
   #bf26-root .bf-trustimg img {
     display: block !important;
@@ -1171,7 +1176,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-    z-index: 70 !important;
+    z-index: 2 !important;
     display: none !important;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
     background: rgba(8, 8, 8, 0.92) !important;
@@ -1290,6 +1295,56 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     #bf26-root .bf-cta .bf-btn {
       flex: 1 1 100% !important;
     }
+  }
+  /* Image-only hero: preserve the complete artwork at every screen size. */
+  #bf26-root .bf-hero {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-hero-picture,
+  #bf26-root .bf-hero-picture img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-hero-picture img {
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  #bf26-root .bf-hero {
+    position: relative !important;
+  }
+  #bf26-root .bf-hero-action {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: clamp(16px, 3vw, 48px) !important;
+    z-index: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 0 20px !important;
+    background: transparent !important;
+    pointer-events: none !important;
+  }
+  #bf26-root .bf-hero-action .bf-btn {
+    pointer-events: auto !important;
+  }
+  #bf26-root .bf-hero-action .bf-btn {
+    width: min(100%, 360px) !important;
+    min-height: 54px !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+  #bf26-root .bf-faq a {
+    color: var(--y) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
   }
 </style>
 <style id="bfCLStyle">
@@ -1501,7 +1556,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   .bfCL__arr {
     position: absolute !important;
     top: 50% !important;
-    z-index: 3 !important;
+    z-index: 1 !important;
     width: 42px !important;
     height: 42px !important;
     margin-top: -21px !important;
@@ -1544,7 +1599,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   .bfCLlb {
     position: fixed !important;
     inset: 0 !important;
-    z-index: 2147482900 !important;
+    z-index: 1 !important;
     display: none !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1943,43 +1998,16 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   </nav> -->
 
   <header class="bf-hero" id="top">
-    <div class="bf-heroc">
-      <span class="bf-chip">Black Friday &middot; 27&ndash;30 November 2026</span>
-      <h1 class="bf-h1">1 Package.<span>5 Giveaways.</span></h1>
-      <p class="bf-lead">One package puts you into <strong>all five giveaways</strong>, from a Gold Coast house to a Lamborghini Urus. Winners choose the prize or the cash.</p>
-      <div class="bf-cdwrap">
-        <p class="bf-cdlabel" data-cdlabel>Offer closes in</p>
-        <div class="bf-cd" data-cd>
-          <div><b data-u="d">00</b><i>Days</i></div>
-          <div><b data-u="h">00</b><i>Hours</i></div>
-          <div><b data-u="m">00</b><i>Mins</i></div>
-          <div><b data-u="s">00</b><i>Secs</i></div>
-        </div>
-      </div>
-      <div class="bf-cta"><a class="bf-btn" href="#packages">Choose your package</a><a class="bf-btn bf-btn--ghost" href="#prizes">See the prizes</a></div>
-      <p class="bf-trust">
-        <span>&#10003;</span> Australia&rsquo;s most trusted &nbsp;&middot;&nbsp; <span>&#10003;</span> Secure &amp; trusted for 9 years &nbsp;&middot;&nbsp; <span>&#10003;</span> Real winners every
-        day
-      </p>
-    </div>
-    <div class="bf-wall" aria-label="The five Black Friday prizes">
-      <div class="bf-tile bf-t1">
-        <img src="https://images.clickfunnels.com/e9/4e022284b74b2c89c209a3f0f045ad/IMG_7695.png" alt="Gold Coast House" fetchpriority="high" /><span class="bf-no">01</span>
-        <div class="bf-cap"><b>Gold Coast House</b><span>or $2,000,000 cash</span></div>
-      </div>
-      <div class="bf-tile bf-t2">
-        <img src="https://images.clickfunnels.com/b0/45c4cb94e845fdba1cae474e758fd3/Urus-14-1-.jpg" alt="Lamborghini Urus" /><span class="bf-no">03</span>
-        <div class="bf-cap"><b>Lamborghini Urus</b><span>or $300K</span></div>
-      </div>
-      <div class="bf-tile bf-t3">
-        <img src="https://images.clickfunnels.com/94/1438e842d04a56b0ad8e48cdb04f8a/PTW_5902.jpg" alt="LandCruiser Sahara with Patriot Camper" /><span class="bf-no">02</span>
-        <div class="bf-cap"><b>LandCruiser + Camper</b><span>or $150K</span></div>
-      </div>
-      <div class="bf-tile bf-t4">
-        <img src="https://images.clickfunnels.com/ec/a593c60b35484cb81f7d3c5d60ff34/camaro-36-optimized.jpg" alt="Chevrolet Camaro" /><span class="bf-no">04</span>
-        <div class="bf-cap"><b>Chevrolet Camaro</b><span>or $130K</span></div>
-      </div>
-      <div class="bf-tile bf-t5"><b>+ Jeep</b><span>Grand Cherokee or $70K</span></div>
+    <picture class="bf-hero-picture">
+      <source media="(max-width: 767px)" srcset="https://images.clickfunnels.com/0a/d970f85b5845d9ae4ea0ba1eda30b6/WhatsApp-Image-2026-11-18-at-06.11.04.jpg" />
+      <img
+        src="https://images.clickfunnels.com/ce/7b15442fb044fba020f0c808130c53/WhatsApp-Image-2026-11-18-at-06.11.16.jpg"
+        alt="LMCT+ Black Friday — one package, five giveaways."
+        fetchpriority="high"
+        loading="eager" />
+    </picture>
+    <div class="bf-hero-action">
+      <a class="bf-btn" href="#packages">Choose your package <span aria-hidden="true">&#8595;</span></a>
     </div>
   </header>
 
@@ -2027,28 +2055,28 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
         </div>
 
         <div class="bf-pkgs">
-          <article class="bf-pkg bf-pkg--entry" data-reveal>
-            <a data-package="entry" href="#open-popup" aria-label="Select the Entry package: 10 free bonus entries for $10"
+          <article class="bf-pkg bf-pkg--entry elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-basic" href="#open-popup" aria-label="Select the Entry package: 10 free bonus entries for $10"
               ><img src="https://images.clickfunnels.com/e9/728fa080e74804ac5e24e6e16fec5a/Entry.svg" alt="Entry package: 10 free bonus entries for $10" width="353" height="586" loading="lazy"
             /></a>
           </article>
-          <article class="bf-pkg bf-pkg--bronze" data-reveal>
-            <a data-package="bronze" href="#open-popup" aria-label="Select the Bronze package: 50 free bonus entries for $30"
+          <article class="bf-pkg bf-pkg--bronze elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-bronze" href="#open-popup" aria-label="Select the Bronze package: 50 free bonus entries for $30"
               ><img src="https://images.clickfunnels.com/40/aa897ecd194a009e99b2fbd94275c1/Bronze.svg" alt="Bronze package: 50 free bonus entries for $30" width="353" height="586" loading="lazy"
             /></a>
           </article>
-          <article class="bf-pkg bf-pkg--silver" data-reveal>
-            <a data-package="silver" href="#open-popup" aria-label="Select the Silver package: 250 free bonus entries for $100"
+          <article class="bf-pkg bf-pkg--silver elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-silver" href="#open-popup" aria-label="Select the Silver package: 250 free bonus entries for $100"
               ><img src="https://images.clickfunnels.com/8e/80b953b12e43988b40fe88f5adac49/Silver.svg" alt="Silver package: 250 free bonus entries for $100" width="353" height="586" loading="lazy"
             /></a>
           </article>
-          <article class="bf-pkg bf-pkg--gold" data-reveal>
-            <a data-package="gold" href="#open-popup" aria-label="Select the Gold package: 1,000 free bonus entries for $200"
+          <article class="bf-pkg bf-pkg--gold elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-gold" href="#open-popup" aria-label="Select the Gold package: 1,000 free bonus entries for $200"
               ><img src="https://images.clickfunnels.com/b5/fb60972cf74e5e8f4fcab3124de1ea/Gold.svg" alt="Gold package: 1,000 free bonus entries for $200" width="353" height="586" loading="lazy"
             /></a>
           </article>
-          <article class="bf-pkg bf-pkg--platinum" data-reveal>
-            <a data-package="platinum" href="#open-popup" aria-label="Select the Platinum package: 5,000 free bonus entries for $500"
+          <article class="bf-pkg bf-pkg--platinum elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-platinum" href="#open-popup" aria-label="Select the Platinum package: 5,000 free bonus entries for $500"
               ><img
                 src="https://images.clickfunnels.com/3c/f6abf04ea044159cc1a609f0820a15/Platinum.svg"
                 alt="Platinum package: 5,000 free bonus entries for $500"
@@ -2067,18 +2095,20 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                   <h4><span>Entry</span><b>$10</b></h4>
                   <ul>
                     <li><strong>10 free entries</strong> into all five giveaways</li>
-                    <li><strong>Supermarket &amp; petrol</strong> access included</li>
-                    <li><strong>VIP</strong> invitation to all events</li>
+                    <li><strong>2 Days</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>2 Days</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>2 Days</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
                   </ul>
                 </article>
                 <article class="bf-inc bf-inc--bronze">
                   <h4><span>Bronze</span><b>$30</b></h4>
                   <ul>
                     <li><strong>50 free entries</strong> into all five giveaways</li>
-                    <li><strong>Supermarket &amp; petrol</strong> access included</li>
-                    <li><strong>VIP</strong> invitation to all events</li>
+                    <li><strong>1 Week</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>1 Week</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>1 Week</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
                     <li><strong>500 XP</strong> in-app and <strong>500 LMCT+ Coins</strong></li>
                   </ul>
                 </article>
@@ -2086,9 +2116,10 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                   <h4><span>Silver</span><b>$100</b></h4>
                   <ul>
                     <li><strong>250 free entries</strong> into all five giveaways</li>
-                    <li><strong>Supermarket &amp; petrol</strong> access included</li>
-                    <li><strong>VIP</strong> invitation to all events</li>
+                    <li><strong>1 Month</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>1 Month</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>1 Month</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
                     <li><strong>1,000 XP</strong> in-app and <strong>1,000 LMCT+ Coins</strong></li>
                   </ul>
                 </article>
@@ -2096,9 +2127,10 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                   <h4><span>Gold</span><b>$200</b></h4>
                   <ul>
                     <li><strong>1,000 free entries</strong> into all five giveaways</li>
-                    <li><strong>Supermarket &amp; petrol</strong> access included</li>
-                    <li><strong>VIP</strong> invitation to all events</li>
+                    <li><strong>6 Months</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>6 Months</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>6 Months</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
                     <li><strong>2,500 XP</strong> in-app and <strong>2,500 LMCT+ Coins</strong></li>
                   </ul>
                 </article>
@@ -2106,9 +2138,10 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                   <h4><span>Platinum</span><b>$500</b></h4>
                   <ul>
                     <li><strong>5,000 free entries</strong> into all five giveaways</li>
-                    <li><strong>Supermarket &amp; petrol</strong> access included</li>
-                    <li><strong>VIP</strong> invitation to all events</li>
+                    <li><strong>12 Months</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>12 Months</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>12 Months</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
                     <li><strong>5,000 XP</strong> in-app and <strong>5,000 LMCT+ Coins</strong></li>
                   </ul>
                 </article>
@@ -2118,7 +2151,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
         </div>
         <div class="bf-trustimg">
           <img
-            src="https://images.clickfunnels.com/e4/c23c88400b413d8cfd1704cb75ab1f/image-301.png"
+            src="https://images.clickfunnels.com/ce/5d805d8cd0452f9eb7c885e887820a/stats-image.png"
             alt="Australia's most trusted, secure and trusted for 9 years, real winners every day"
             loading="lazy" />
         </div>
@@ -2169,12 +2202,12 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             </div>
           </article>
           <article class="bf-card bf-pz-tile" data-reveal>
-            <div class="bf-pimg"><img alt="Jeep Grand Cherokee" /></div>
+            <div class="bf-pimg"><img src="https://images.clickfunnels.com/ea/335f9cf8c64c8bbfc32dd29074e507/White-Jeep-Trackhawk-in-Daylight-optimized.jpg" alt="Jeep Grand Cherokee" /></div>
             <span class="bf-no">05</span>
             <div class="bf-ptxt">
               <h3 class="bf-name">Jeep Grand Cherokee</h3>
               <p class="bf-cash">or $70,000 cash</p>
-              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/vip-jeep-or-70k">View prize details &rsaquo;</a>
+              <a class="bf-link" target="_blank" href="https://lmctgiveaway.com/giveaway-not-ready">View prize details &rsaquo;</a>
             </div>
           </article>
         </div>
@@ -2198,7 +2231,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
           </article>
           <article class="bf-card bf-step" data-reveal>
             <h3>Keep an eye on the draw dates</h3>
-            <p>Each giveaway has its own closing and draw dates. The Black Friday offer ends on 30 November.</p>
+            <p>Each giveaway has its own closing and draw dates. The Black Friday offer ends on 30 November at 11:59 PM AEDT.</p>
           </article>
         </div>
       </div>
@@ -2259,10 +2292,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
               and the Jeep Grand Cherokee.
             </p>
           </details>
-          <details>
-            <summary>How many entries does each package include?</summary>
-            <p>Entry includes 10 bonus entries, Bronze 50, Silver 250, Gold 1,000 and Platinum 5,000.</p>
-          </details>
+
           <details>
             <summary>Can I take the cash instead of the prize?</summary>
             <p>
@@ -2271,8 +2301,8 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             </p>
           </details>
           <details>
-            <summary>When does the Black Friday offer close?</summary>
-            <p>Entries close on Monday 30 November at 8:00 PM AEDT.</p>
+            <summary>When does the Black Friday offer end?</summary>
+            <p>The offer ends on Monday 30 November at 11:59 AM AEDT.</p>
           </details>
           <details>
             <summary>When are the winners drawn?</summary>
@@ -2280,7 +2310,55 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
           </details>
           <details>
             <summary>Where can I read the full terms?</summary>
-            <p>Individual giveaway terms and eligibility conditions apply. Please read the official terms before you purchase.</p>
+            <p>
+              Individual giveaway terms and eligibility conditions apply. Please read the
+              <a style="color: #007bff; text-decoration: underline" href="https://lmctplus.com/terms-and-conditions/" target="_blank" rel="noopener">official terms</a> before you purchase.
+            </p>
+          </details>
+          <details>
+            <summary>Is This Promotion Valid Australia Wide?</summary>
+            <p>
+              Yes, we have LMCT+ partners Australia wide in every state, and they can be used by all of our customers. With regard to our giveaways, please refer to your state&#x27;s laws on receiving
+              prizes.
+            </p>
+          </details>
+          <details>
+            <summary>Is this an ongoing payment?</summary>
+            <p>
+              No, this is a one off purchase based on the package you&#x27;ve selected. There are no additional charges to be paid by you, the purchaser, unless you specifically purchase our Loyalty
+              Rewards Club membership from the Loyalty Rewards Club page.
+            </p>
+          </details>
+          <details>
+            <summary>Do I receive entries?</summary>
+            <p>
+              Yes, once you make a purchase, your name goes into the draw for the number of entries you have. You&#x27;ll receive an email stating your total number of entries. You can also view your
+              entries by downloading the LMCT+ app and logging into your account.
+            </p>
+            <p>
+              Download the app here:<br /><a href="https://play.google.com/store/apps/details?id=com.lmctmembers&amp;pli=1" target="_blank" rel="noopener">Google Play</a> |
+              <a href="https://apps.apple.com/au/app/lmct/id1621538736" target="_blank" rel="noopener">App Store</a>
+            </p>
+          </details>
+          <details>
+            <summary>How do we receive the cash?</summary>
+            <p>Funds will be transferred into your account within 48 hours (refer to T&amp;Cs).</p>
+          </details>
+          <details>
+            <summary>Is the cash tax free?</summary>
+            <p>It is completely tax free! How good is that?</p>
+          </details>
+          <details>
+            <summary>Do I need to be watching the live draw or answer my phone to win?</summary>
+            <p>
+              No. As with all our previous events, we will contact the winner ASAP using the details they provided during registration, which will be presented to us upon entering the winning
+              combination into our system. If we cannot contact the winner on the live feed, we will wait and try again later. As per our permits, we cannot redraw unless the prize remains unclaimed
+              for three months.
+            </p>
+          </details>
+          <details>
+            <summary>Where can we watch the event?</summary>
+            <p>We will be streaming the draw live from the LMCT+ Facebook page. Be sure to follow us and turn on your notifications so you are notified when we start the stream!</p>
           </details>
         </div>
       </div>
@@ -2289,12 +2367,12 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     <section class="bf-sec" style="padding-top: 0" aria-labelledby="bf-final-t">
       <div class="bf-final" data-reveal>
         <h2 id="bf-final-t">One package.<br /><span>Five chances.</span></h2>
-        <p>Choose your Black Friday package before the offer closes on 30 November at 8:00 PM AEDT.</p>
+        <p>Choose your Black Friday package before the offer closes on 30 November at 11:59 PM AEDT.</p>
         <div class="bf-cdwrap">
           <p class="bf-cdlabel" data-cdlabel>Offer closes in</p>
           <div class="bf-cd" data-cd>
             <div><b data-u="d">00</b><i>Days</i></div>
-            <div><b data-u="h">00</b><i>Hours</i></div>
+            <div><b data-u="h">00</b><i>Hrs</i></div>
             <div><b data-u="m">00</b><i>Mins</i></div>
             <div><b data-u="s">00</b><i>Secs</i></div>
           </div>
@@ -2318,7 +2396,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     /* ================= CONFIG ================= */
     var CHECKOUT_URL = "#open-popup"; // your order-form URL. {package} is replaced with entry, bronze, silver, gold or platinum
     var START = Date.parse("2026-11-26T13:00:00Z"); // 27 Nov 2026, 12:00 AM AEDT
-    var END = Date.parse("2026-11-30T09:00:00Z"); // 30 Nov 2026,  8:00 PM AEDT
+    var END = Date.parse("2026-11-30T13:00:00Z"); // 01 Dec 2026,  12:00 AM AEDT
     /* ========================================== */
 
     var root = document.getElementById("bf26-root");
@@ -2329,9 +2407,9 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     }
 
     // Package links
-    $$("[data-package]").forEach(function (a) {
-      a.setAttribute("href", CHECKOUT_URL.replace("{package}", encodeURIComponent(a.getAttribute("data-package"))));
-    });
+    // $$("[data-package]").forEach(function (a) {
+    //   a.setAttribute("href", CHECKOUT_URL.replace("{package}", encodeURIComponent(a.getAttribute("data-package"))));
+    // });
 
     // Countdowns (hero, packages, final)
     function pad(n) {
