@@ -1,16 +1,19 @@
-<!--
-LMCT+ BLACK FRIDAY 2026: FULL FUNNEL PAGE (ClickFunnels Custom JS / HTML)
-1. Put this in ONE Custom JS / HTML element inside a full-width row (row padding 0). It breaks out to the full screen width on its own.
-2. Set CHECKOUT_URL in the script at the bottom (default "#open-popup" opens your existing order-form popup, same as the original package cards).
-3. All images are your hosted ClickFunnels images. The Jeep photo is still missing: paste it into the Jeep tile and the Jeep entry in PRIZES.
-Background: fixed near-black page with a big blurry red glow and soft blurred orange orbs. It sits behind every section.
--->
 <script>
   document.documentElement.classList.add("bf-js");
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://images.clickfunnels.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="preload"
+  as="style"
+  href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Montserrat:wght@500;600;700;800;900&display=swap"
+  onload="
+    this.onload = null;
+    this.rel = 'stylesheet';
+  " />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Montserrat:wght@500;600;700;800;900&display=swap" /></noscript>
 
 <style id="bfFunnelStyle">
   html,
@@ -57,6 +60,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     z-index: -1 !important;
     pointer-events: none !important;
     filter: blur(14px) !important;
+    will-change: transform !important;
     background:
       radial-gradient(circle 18vmax at 94% 6%, rgba(255, 190, 40, 0.45) 0%, rgba(255, 130, 0, 0.22) 55%, rgba(255, 110, 0, 0) 100%),
       radial-gradient(circle 16vmax at 4% 96%, rgba(255, 170, 30, 0.4) 0%, rgba(255, 120, 0, 0.2) 55%, rgba(255, 110, 0, 0) 100%),
@@ -205,45 +209,6 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
   #bf26-root .bf-lead strong {
     color: #fff !important;
-  }
-  #bf26-root .bf-cdwrap {
-    margin-top: 26px !important;
-  }
-  #bf26-root .bf-cdlabel {
-    margin: 0 0 10px !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.12em !important;
-    text-transform: uppercase !important;
-    color: #bdbdbd !important;
-  }
-  #bf26-root .bf-cd {
-    display: flex !important;
-    gap: 10px !important;
-  }
-  #bf26-root .bf-cd div {
-    min-width: 72px !important;
-    padding: 11px 8px 8px !important;
-    border-radius: 12px !important;
-    background: rgba(0, 0, 0, 0.55) !important;
-    border: 1px solid rgba(255, 212, 0, 0.35) !important;
-    text-align: center !important;
-  }
-  #bf26-root .bf-cd b {
-    display: block !important;
-    font: italic 900 clamp(30px, 4vw, 40px)/1 var(--disp) !important;
-    color: var(--y) !important;
-    font-variant-numeric: tabular-nums !important;
-  }
-  #bf26-root .bf-cd i {
-    display: block !important;
-    margin-top: 4px !important;
-    font-style: normal !important;
-    font-size: 10px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.1em !important;
-    text-transform: uppercase !important;
-    color: #bdbdbd !important;
   }
   #bf26-root .bf-cta {
     display: flex !important;
@@ -789,13 +754,6 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
     white-space: nowrap !important;
   }
-  #bf26-root .bf-barcd {
-    margin-top: 18px !important;
-    text-align: center !important;
-  }
-  #bf26-root .bf-barcd .bf-cd {
-    justify-content: center !important;
-  }
   #bf26-root .bf-pkgs {
     display: grid !important;
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
@@ -868,31 +826,44 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   }
   #bf26-root .bf-incl {
     max-width: 1170px !important;
-    margin: 30px auto 0 !important;
+    margin: 34px auto 0 !important;
   }
   #bf26-root .bf-incl > button {
     display: flex !important;
     align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
     width: 100% !important;
-    padding: 20px !important;
+    min-height: 58px !important;
+    padding: 14px 16px 14px 20px !important;
     border-radius: 14px !important;
-    background: rgba(21, 21, 21, 0.9) !important;
-    border: 1px solid rgba(255, 212, 0, 0.35) !important;
+    background: linear-gradient(135deg, rgba(32, 32, 32, 0.98), rgba(13, 13, 13, 0.98)) !important;
+    border: 1px solid rgba(255, 212, 0, 0.48) !important;
     color: var(--y) !important;
-    font: 800 15px/1.2 var(--body) !important;
-    letter-spacing: 0.08em !important;
+    font: 800 14px/1.25 var(--body) !important;
+    letter-spacing: 0.055em !important;
+    text-align: left !important;
     text-transform: uppercase !important;
     cursor: pointer !important;
-    transition: background 0.2s ease !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28) !important;
+    transition:
+      border-color 0.18s ease,
+      background-color 0.18s ease !important;
   }
   #bf26-root .bf-incl > button:hover {
-    background: #202020 !important;
+    border-color: rgba(255, 212, 0, 0.78) !important;
   }
   #bf26-root .bf-incl > button i {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 212, 0, 0.12) !important;
     font-style: normal !important;
-    transition: transform 0.35s ease !important;
+    font-size: 11px !important;
+    transition: transform 0.22s ease !important;
   }
   #bf26-root .bf-incl > button[aria-expanded="true"] i {
     transform: rotate(180deg) !important;
@@ -919,57 +890,75 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   #bf26-root .bf-inclgrid {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 16px !important;
-    padding-top: 16px !important;
+    gap: 18px !important;
+    padding-top: 18px !important;
   }
   #bf26-root .bf-inc {
-    padding: 22px 24px 24px !important;
+    --tier: 255, 212, 0 !important;
+    --tier-text: #fff !important;
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 22px 22px 20px !important;
     border-radius: 16px !important;
+    border: 1px solid rgba(var(--tier), 0.48) !important;
+    background: radial-gradient(circle at 8% 0%, rgba(var(--tier), 0.2), transparent 34%), linear-gradient(145deg, rgba(21, 21, 21, 0.98), rgba(7, 7, 7, 0.98)) !important;
     color: #fff !important;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3) !important;
+  }
+  #bf26-root .bf-inc::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 0 auto !important;
+    height: 3px !important;
+    background: rgb(var(--tier)) !important;
   }
   #bf26-root .bf-inc--platinum {
     grid-column: 1 / -1 !important;
   }
   #bf26-root .bf-inc--entry {
-    background: linear-gradient(140deg, #1aa6ff, #0b73c9 55%, #0a4f9a) !important;
+    --tier: 30, 157, 240 !important;
   }
   #bf26-root .bf-inc--bronze {
-    background: linear-gradient(140deg, #c49a5c, #a87d42 40%, #8b6530 75%, #7a5628) !important;
+    --tier: 194, 145, 78 !important;
   }
   #bf26-root .bf-inc--silver {
-    background: linear-gradient(140deg, #b0aca6, #928e88 40%, #7d7972 75%, #8a8680) !important;
+    --tier: 178, 181, 188 !important;
   }
   #bf26-root .bf-inc--gold {
-    background: linear-gradient(140deg, #f0c832, #e0b420 35%, #cca010 65%, #ba8e08) !important;
+    --tier: 239, 191, 32 !important;
+    --tier-text: #151000 !important;
   }
   #bf26-root .bf-inc--platinum {
-    background: linear-gradient(140deg, #e04aaf, #c040b8 25%, #9535c4 55%, #7028c8 85%, #5a1ebd) !important;
+    --tier: 190, 67, 215 !important;
   }
   #bf26-root .bf-inc h4 {
     display: flex !important;
     align-items: center !important;
-    gap: 10px !important;
-    margin: 0 0 14px !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 0 10px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13) !important;
   }
   #bf26-root .bf-inc h4 span {
     display: inline-block !important;
-    padding: 5px 16px !important;
+    padding: 6px 13px !important;
     border-radius: 20px !important;
-    background: rgba(255, 255, 255, 0.25) !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
+    background: rgb(var(--tier)) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
     letter-spacing: 0.08em !important;
     text-transform: uppercase !important;
-    color: #fff !important;
+    color: var(--tier-text) !important;
   }
   #bf26-root .bf-inc h4 b {
     display: inline-block !important;
-    padding: 5px 16px !important;
+    padding: 6px 13px !important;
     border-radius: 20px !important;
-    background: rgba(0, 0, 0, 0.2) !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
     color: #fff !important;
   }
   #bf26-root .bf-inc ul {
@@ -980,32 +969,69 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   #bf26-root .bf-inc--platinum ul {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 8px 28px !important;
+    gap: 0 28px !important;
   }
   #bf26-root .bf-inc li {
     display: flex !important;
-    gap: 10px !important;
-    margin: 0 0 8px !important;
-    font-size: 14.5px !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+    margin: 0 !important;
+    padding: 9px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.085) !important;
+    font-size: 14px !important;
     font-weight: 500 !important;
-    line-height: 1.5 !important;
-    color: rgba(255, 255, 255, 0.95) !important;
+    line-height: 1.42 !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+  }
+  #bf26-root .bf-inc li:last-child {
+    border-bottom: 0 !important;
+  }
+  #bf26-root .bf-inc li:nth-child(-n + 5) {
+    display: grid !important;
+    grid-template-columns: 18px minmax(100px, 0.78fr) minmax(0, 1.35fr) minmax(96px, 0.75fr) !important;
+    gap: 8px 10px !important;
+    align-items: start !important;
+  }
+  #bf26-root .bf-inc li:nth-child(-n + 5)::before {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  #bf26-root .bf-inc li:nth-child(-n + 5) strong {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+  #bf26-root .bf-inc li:nth-child(-n + 5) em {
+    grid-column: 4 !important;
+    grid-row: 1 !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+  #bf26-root .bf-inc li:nth-child(5) {
+    margin-bottom: 6px !important;
+    padding-bottom: 14px !important;
+    border-bottom-color: rgba(var(--tier), 0.36) !important;
+  }
+  #bf26-root .bf-inc li:nth-child(n + 6) strong {
+    flex: 0 0 76px !important;
   }
   #bf26-root .bf-inc li::before {
     content: "\2713" !important;
-    flex: 0 0 20px !important;
-    width: 20px !important;
-    height: 20px !important;
-    margin-top: 2px !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin-top: 1px !important;
     border-radius: 50% !important;
-    background: rgba(255, 255, 255, 0.22) !important;
-    font-size: 11px !important;
+    background: rgba(var(--tier), 0.2) !important;
+    border: 1px solid rgba(var(--tier), 0.38) !important;
+    font-size: 10px !important;
     font-weight: 800 !important;
-    line-height: 20px !important;
+    line-height: 16px !important;
     text-align: center !important;
+    color: rgb(var(--tier)) !important;
   }
   #bf26-root .bf-inc strong {
-    font-weight: 700 !important;
+    font-weight: 800 !important;
     color: #fff !important;
   }
   #bf26-root .bf-steps {
@@ -1061,6 +1087,10 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     animation: bfTape 60s linear infinite !important;
   }
   #bf26-root .bf-mtrack:hover {
+    animation-play-state: paused !important;
+  }
+  #bf26-root .bf-mtrack.is-paused,
+  #bf26-root .bf-pkgs.is-paused .bf-pkg img {
     animation-play-state: paused !important;
   }
   #bf26-root .bf-mtrack img {
@@ -1141,11 +1171,6 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     font-size: clamp(15px, 2vw, 19px) !important;
     font-weight: 600 !important;
     color: #d0d0d0 !important;
-  }
-  #bf26-root .bf-final .bf-cdwrap {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
   }
   #bf26-root .bf-final .bf-btn {
     margin-top: 26px !important;
@@ -1260,10 +1285,6 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
   @media (max-width: 640px) {
     #bf26-root .bf-nav .bf-btn {
       display: none !important;
-    }
-    #bf26-root .bf-cd div {
-      min-width: 0 !important;
-      flex: 1 !important;
     }
     #bf26-root .bf-pz-hero {
       display: block !important;
@@ -1977,6 +1998,26 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     #bf26-root .bf-inc {
       padding: 20px 16px !important;
     }
+    #bf26-root .bf-incl > button {
+      min-height: 54px !important;
+      padding: 12px 12px 12px 16px !important;
+      font-size: 13px !important;
+      letter-spacing: 0.055em !important;
+      text-align: left !important;
+    }
+    #bf26-root .bf-inc li:nth-child(-n + 5) {
+      grid-template-columns: 18px minmax(82px, 0.8fr) minmax(0, 1.2fr) !important;
+      gap: 5px 8px !important;
+    }
+    #bf26-root .bf-inc li:nth-child(-n + 5) em {
+      grid-column: 3 !important;
+      grid-row: 2 !important;
+      padding-top: 1px !important;
+      font-size: 12.5px !important;
+    }
+    #bf26-root .bf-inc li {
+      font-size: 13.5px !important;
+    }
     #bf26-root .bf-faq summary {
       font-size: clamp(14px, 3.7vw, 17px) !important;
       line-height: 1.45 !important;
@@ -2108,10 +2149,12 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
 
   <header class="bf-hero" id="top">
     <picture class="bf-hero-picture">
-      <source media="(max-width: 767px)" srcset="https://images.clickfunnels.com/49/117bae1cdc4eac8e87783799af89a9/Black-Friday-giveaway-package-mobile-10x-optimized.jpg" />
+      <source media="(max-width: 767px)" srcset="https://images.clickfunnels.com/d7/c35c50fc18464997ce7e49fecc47db/bf-hero-Mobile-10x-optimized.jpg" width="1086" height="1448" />
       <img
         src="https://images.clickfunnels.com/6c/3f9f91c2d1458cbc631ce5cb7d23bf/Black-Friday-giveaway-with-cash-and-cars-10x-Desktop-optimized.jpg"
         alt="LMCT+ Black Friday — one package, five giveaways."
+        width="1672"
+        height="941"
         fetchpriority="high"
         loading="eager" />
     </picture>
@@ -2166,22 +2209,46 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
         <div class="bf-pkgs">
           <article class="bf-pkg bf-pkg--entry elButton elIMG ximg" data-reveal>
             <a data-title="css-order-basic" href="#open-popup" aria-label="Select the Entry package: 10 free bonus entries for $10"
-              ><img src="https://images.clickfunnels.com/e9/728fa080e74804ac5e24e6e16fec5a/Entry.svg" alt="Entry package: 10 free bonus entries for $10" width="353" height="586" loading="lazy"
+              ><img
+                src="https://images.clickfunnels.com/e9/728fa080e74804ac5e24e6e16fec5a/Entry.svg"
+                alt="Entry package: 10 free bonus entries for $10"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
             /></a>
           </article>
           <article class="bf-pkg bf-pkg--bronze elButton elIMG ximg" data-reveal>
             <a data-title="css-order-bronze" href="#open-popup" aria-label="Select the Bronze package: 50 free bonus entries for $30"
-              ><img src="https://images.clickfunnels.com/40/aa897ecd194a009e99b2fbd94275c1/Bronze.svg" alt="Bronze package: 50 free bonus entries for $30" width="353" height="586" loading="lazy"
+              ><img
+                src="https://images.clickfunnels.com/40/aa897ecd194a009e99b2fbd94275c1/Bronze.svg"
+                alt="Bronze package: 50 free bonus entries for $30"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
             /></a>
           </article>
           <article class="bf-pkg bf-pkg--silver elButton elIMG ximg" data-reveal>
             <a data-title="css-order-silver" href="#open-popup" aria-label="Select the Silver package: 250 free bonus entries for $100"
-              ><img src="https://images.clickfunnels.com/8e/80b953b12e43988b40fe88f5adac49/Silver.svg" alt="Silver package: 250 free bonus entries for $100" width="353" height="586" loading="lazy"
+              ><img
+                src="https://images.clickfunnels.com/8e/80b953b12e43988b40fe88f5adac49/Silver.svg"
+                alt="Silver package: 250 free bonus entries for $100"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
             /></a>
           </article>
           <article class="bf-pkg bf-pkg--gold elButton elIMG ximg" data-reveal>
             <a data-title="css-order-gold" href="#open-popup" aria-label="Select the Gold package: 1,000 free bonus entries for $200"
-              ><img src="https://images.clickfunnels.com/b5/fb60972cf74e5e8f4fcab3124de1ea/Gold.svg" alt="Gold package: 1,000 free bonus entries for $200" width="353" height="586" loading="lazy"
+              ><img
+                src="https://images.clickfunnels.com/b5/fb60972cf74e5e8f4fcab3124de1ea/Gold.svg"
+                alt="Gold package: 1,000 free bonus entries for $200"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
             /></a>
           </article>
           <article class="bf-pkg bf-pkg--platinum elButton elIMG ximg" data-reveal>
@@ -2192,18 +2259,23 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                 width="353"
                 height="586"
                 loading="lazy"
+                decoding="async"
             /></a>
           </article>
         </div>
         <div class="bf-incl">
-          <button type="button" id="bfInclBtn" aria-expanded="false" aria-controls="bfInclDrawer">Click to view full inclusions <i aria-hidden="true">&#9660;</i></button>
+          <button type="button" id="bfInclBtn" aria-expanded="false" aria-controls="bfInclDrawer"><span>View full package inclusions</span><i aria-hidden="true">&#9660;</i></button>
           <div class="bf-drawer" id="bfInclDrawer">
             <div>
               <div class="bf-inclgrid">
                 <article class="bf-inc bf-inc--entry">
                   <h4><span>Entry</span><b>$10</b></h4>
                   <ul>
-                    <li><strong>10 free entries</strong> into all five giveaways</li>
+                    <li><strong>10 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>10 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>10 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>10 free entries</strong> into Jeep Grand Cherokee <em>or $70,000</em></li>
+                    <li><strong>10 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
                     <li><strong>2 Days</strong> access to the LMCT+ Supermarkets</li>
                     <li><strong>2 Days</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>2 Days</strong> access to 2,000+ Partner Discounts</li>
@@ -2213,7 +2285,11 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                 <article class="bf-inc bf-inc--bronze">
                   <h4><span>Bronze</span><b>$30</b></h4>
                   <ul>
-                    <li><strong>50 free entries</strong> into all five giveaways</li>
+                    <li><strong>50 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>50 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>50 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>50 free entries</strong> into Jeep Grand Cherokee <em>or $70,000</em></li>
+                    <li><strong>50 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
                     <li><strong>1 Week</strong> access to the LMCT+ Supermarkets</li>
                     <li><strong>1 Week</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>1 Week</strong> access to 2,000+ Partner Discounts</li>
@@ -2224,7 +2300,11 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                 <article class="bf-inc bf-inc--silver">
                   <h4><span>Silver</span><b>$100</b></h4>
                   <ul>
-                    <li><strong>250 free entries</strong> into all five giveaways</li>
+                    <li><strong>250 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>250 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>250 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>250 free entries</strong> into Jeep Grand Cherokee <em>or $70,000</em></li>
+                    <li><strong>250 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
                     <li><strong>1 Month</strong> access to the LMCT+ Supermarkets</li>
                     <li><strong>1 Month</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>1 Month</strong> access to 2,000+ Partner Discounts</li>
@@ -2235,7 +2315,11 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                 <article class="bf-inc bf-inc--gold">
                   <h4><span>Gold</span><b>$200</b></h4>
                   <ul>
-                    <li><strong>1,000 free entries</strong> into all five giveaways</li>
+                    <li><strong>1,000 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>1,000 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>1,000 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>1,000 free entries</strong> into Jeep Grand Cherokee <em>or $70,000</em></li>
+                    <li><strong>1,000 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
                     <li><strong>6 Months</strong> access to the LMCT+ Supermarkets</li>
                     <li><strong>6 Months</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>6 Months</strong> access to 2,000+ Partner Discounts</li>
@@ -2246,7 +2330,11 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
                 <article class="bf-inc bf-inc--platinum">
                   <h4><span>Platinum</span><b>$500</b></h4>
                   <ul>
-                    <li><strong>5,000 free entries</strong> into all five giveaways</li>
+                    <li><strong>5,000 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>5,000 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>5,000 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>5,000 free entries</strong> into Jeep Grand Cherokee <em>or $70,000</em></li>
+                    <li><strong>5,000 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
                     <li><strong>12 Months</strong> access to the LMCT+ Supermarkets</li>
                     <li><strong>12 Months</strong> access to the LMCT+ Petrol Stations</li>
                     <li><strong>12 Months</strong> access to 2,000+ Partner Discounts</li>
@@ -2262,7 +2350,8 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
           <img
             src="https://images.clickfunnels.com/ce/5d805d8cd0452f9eb7c885e887820a/stats-image.png"
             alt="Australia's most trusted, secure and trusted for 9 years, real winners every day"
-            loading="lazy" />
+            loading="lazy"
+            decoding="async" />
         </div>
       </div>
     </section>
@@ -2272,7 +2361,7 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
         <h2 class="bf-h2" id="bf-prizes-t">Five prizes. <em>One big weekend.</em></h2>
         <p class="bf-sub">Buy <strong>one package</strong> and you&rsquo;re in <strong>all five</strong> giveaways.</p>
         <article class="bf-card bf-pz-hero" data-reveal>
-          <div class="bf-pimg"><img src="https://images.clickfunnels.com/e9/4e022284b74b2c89c209a3f0f045ad/IMG_7695.png" alt="Gold Coast House" loading="lazy" /></div>
+          <div class="bf-pimg"><img src="https://images.clickfunnels.com/e9/4e022284b74b2c89c209a3f0f045ad/IMG_7695.png" alt="Gold Coast House" loading="lazy" decoding="async" /></div>
           <span class="bf-no">01</span>
           <div class="bf-ptxt">
             <h3 class="bf-name">Gold Coast House</h3>
@@ -2311,7 +2400,9 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
             </div>
           </article>
           <article class="bf-card bf-pz-tile" data-reveal>
-            <div class="bf-pimg"><img src="https://images.clickfunnels.com/ea/335f9cf8c64c8bbfc32dd29074e507/White-Jeep-Trackhawk-in-Daylight-optimized.jpg" alt="Jeep Grand Cherokee" /></div>
+            <div class="bf-pimg">
+              <img src="https://images.clickfunnels.com/ea/335f9cf8c64c8bbfc32dd29074e507/White-Jeep-Trackhawk-in-Daylight-optimized.jpg" alt="Jeep Grand Cherokee" loading="lazy" decoding="async" />
+            </div>
             <span class="bf-no">05</span>
             <div class="bf-ptxt">
               <h3 class="bf-name">Jeep Grand Cherokee</h3>
@@ -2477,22 +2568,13 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
       <div class="bf-final" data-reveal>
         <h2 id="bf-final-t">One package.<br /><span>Five chances.</span></h2>
         <p>Choose your Black Friday package before the offer closes on 30 November at 11:59 PM AEDT.</p>
-        <div class="bf-cdwrap">
-          <p class="bf-cdlabel" data-cdlabel>Offer closes in</p>
-          <div class="bf-cd" data-cd>
-            <div><b data-u="d">00</b><i>Days</i></div>
-            <div><b data-u="h">00</b><i>Hrs</i></div>
-            <div><b data-u="m">00</b><i>Mins</i></div>
-            <div><b data-u="s">00</b><i>Secs</i></div>
-          </div>
-        </div>
         <a class="bf-btn" href="#packages">Choose your package</a>
       </div>
     </section>
   </main>
 
   <footer class="bf-foot">
-    <b aria-hidden="true"><img style="width: 200px" src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="LMCT+" /></b>
+    <b aria-hidden="true"><img style="width: 200px" src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="LMCT+" loading="lazy" decoding="async" /></b>
     <p>
       Individual giveaway terms and eligibility conditions apply.
       <a style="color: #007bff; text-decoration: underline" href="https://lmctgiveaway.com/vip-terms-black-friday-5-in-1" target="_blank">TERMS</a>
@@ -2507,8 +2589,6 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     "use strict";
     /* ================= CONFIG ================= */
     var CHECKOUT_URL = "#open-popup"; // your order-form URL. {package} is replaced with entry, bronze, silver, gold or platinum
-    var START = Date.parse("2026-11-26T13:00:00Z"); // 27 Nov 2026, 12:00 AM AEDT
-    var END = Date.parse("2026-11-30T13:00:00Z"); // 01 Dec 2026,  12:00 AM AEDT
     /* ========================================== */
 
     var root = document.getElementById("bf26-root");
@@ -2522,29 +2602,6 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
     // $$("[data-package]").forEach(function (a) {
     //   a.setAttribute("href", CHECKOUT_URL.replace("{package}", encodeURIComponent(a.getAttribute("data-package"))));
     // });
-
-    // Countdowns (hero, packages, final)
-    function pad(n) {
-      return (n < 10 ? "0" : "") + n;
-    }
-    function tick() {
-      var now = Date.now(),
-        target = now < START ? START : END,
-        diff = Math.max(0, target - now);
-      var s = Math.floor(diff / 1000),
-        vals = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
-      var label = now < START ? "Black Friday starts in" : now <= END ? "Offer closes in" : "This offer has closed";
-      $$("[data-cdlabel]").forEach(function (l) {
-        l.textContent = label;
-      });
-      $$("[data-cd]").forEach(function (c) {
-        ["d", "h", "m", "s"].forEach(function (u) {
-          c.querySelector('[data-u="' + u + '"]').textContent = pad(vals[u]);
-        });
-      });
-    }
-    tick();
-    setInterval(tick, 1000);
 
     // Reveals (with a safety net so nothing stays hidden)
     var rev = $$("[data-reveal]");
@@ -2617,45 +2674,16 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
           countUp(b, +b.getAttribute("data-target"), b.getAttribute("data-prefix") || "", b.getAttribute("data-suffix") || "");
         });
       });
-    var big = document.getElementById("bfBig");
-    if (big)
-      observeOnce(big, function () {
-        countUp(big, +big.getAttribute("data-target"), "$", "");
-      });
-
-    // Coin rain in the cash band
-    var rain = document.getElementById("bfRain");
-    if (rain && !reduce) {
-      var small = window.innerWidth < 768,
-        n = small ? 12 : 22,
-        h = "";
-      for (var i = 0; i < n; i++) {
-        h +=
-          '<span class="bf-coin" style="left:' +
-          (Math.random() * 100).toFixed(1) +
-          "%;--s:" +
-          (14 + Math.random() * 18).toFixed(0) +
-          "px;--o:" +
-          (0.4 + Math.random() * 0.5).toFixed(2) +
-          ";--d:" +
-          (4 + Math.random() * 4).toFixed(1) +
-          "s;--l:-" +
-          (Math.random() * 6).toFixed(1) +
-          "s;--x:" +
-          Math.round(Math.random() * 120 - 60) +
-          'px"></span>';
-      }
-      rain.innerHTML = h;
-    }
-
     // Inclusions drawer
     var ib = document.getElementById("bfInclBtn"),
-      idr = document.getElementById("bfInclDrawer");
+      idr = document.getElementById("bfInclDrawer"),
+      ibl = ib && ib.querySelector("span");
     if (ib && idr)
       ib.addEventListener("click", function () {
         var o = !idr.classList.contains("is-open");
         idr.classList.toggle("is-open", o);
         ib.setAttribute("aria-expanded", o ? "true" : "false");
+        if (ibl) ibl.textContent = o ? "Hide package inclusions" : "View full package inclusions";
       });
 
     // Prize tiles: a missing/broken photo falls back to a clean panel
@@ -2684,6 +2712,22 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
       });
     } else if (mt) {
       mt.parentNode.style.overflowX = "auto";
+    }
+
+    // Pause decorative motion while it is off screen to avoid needless paint/composite work.
+    if (!reduce && "IntersectionObserver" in window) {
+      [root.querySelector(".bf-pkgs"), mt].forEach(function (motionGroup) {
+        if (!motionGroup) return;
+        motionGroup.classList.add("is-paused");
+        new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              entry.target.classList.toggle("is-paused", !entry.isIntersecting);
+            });
+          },
+          { rootMargin: "200px 0px", threshold: 0 },
+        ).observe(motionGroup);
+      });
     }
 
     // Mobile sticky CTA: shows after the hero, hides while the packages are on screen
@@ -3029,5 +3073,992 @@ Background: fixed near-black page with a big blurry red glow and soft blurred or
       else if (e.key === "ArrowLeft") move(-1);
       else if (e.key === "ArrowRight") move(1);
     });
+  })();
+</script>
+
+<style id="bfPrizeDetailsStyle">
+  .bfPD,
+  .bfPD * {
+    box-sizing: border-box;
+  }
+  .bfPD {
+    width: min(960px, calc(100% - 24px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #51481f;
+    border-radius: 18px;
+    background: #131313;
+    color: #fff;
+    font:
+      15px/1.65 Arial,
+      sans-serif;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .bfPD::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .bfPD-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: #191919;
+    border-bottom: 1px solid #383838;
+  }
+  .bfPD .bfPD-head h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(19px, 4vw, 28px);
+    line-height: 1.25;
+  }
+  .bfPD-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background: #252525;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+  }
+  .bfPD-body {
+    padding: clamp(16px, 4vw, 32px);
+  }
+  .bfPD h3 {
+    font-size: clamp(18px, 4vw, 24px);
+    color: #fff;
+    line-height: 1.3;
+  }
+  .bfPD p {
+    color: #ccc;
+    margin: 10px 0 18px;
+  }
+  .bfPD-draw {
+    padding: 18px;
+    border-left: 4px solid #ffd400;
+    background: #25220f;
+    border-radius: 8px;
+  }
+  .bfPD-draw strong {
+    color: #ffd400;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  .bfPD-draw p {
+    color: #fff;
+    margin: 6px 0 0;
+  }
+  .bfPD-video {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #000;
+    margin: 24px 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .bfPD-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .bfPD dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    margin: 20px 0;
+    background: #1c1c1c;
+    padding: 16px;
+    border-radius: 10px;
+  }
+  .bfPD dl > div {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px;
+    border-bottom: 1px solid #343434;
+    padding: 12px 0;
+    font-size: 13px;
+  }
+  .bfPD dt {
+    color: #bbb;
+  }
+  .bfPD dd {
+    margin: 0;
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+  .bfPD details {
+    border-top: 1px solid #383838;
+    padding: 14px 0;
+  }
+  .bfPD summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    min-height: 28px;
+  }
+  .bfPD li {
+    margin: 8px 0;
+    color: #ccc;
+  }
+  .bfPD .bfPD-note {
+    font-size: 13px;
+    color: #aaa;
+  }
+  .bfPD .bfPD-terms {
+    display: inline-block;
+    color: #ffd400;
+    text-decoration: underline;
+    margin: 20px 0;
+  }
+  #bfCL .bfPD-open {
+    display: block;
+    margin: 20px auto 4px;
+    padding: 14px 24px;
+    min-height: 48px;
+    border: 1px solid #ffd400;
+    border-radius: 8px;
+    background: #ffd400;
+    color: #111;
+    font:
+      800 14px/1.4 Arial,
+      sans-serif;
+    cursor: pointer;
+  }
+  .bfPD :focus-visible,
+  #bfCL .bfPD-open:focus-visible {
+    outline: 3px solid #ffd400;
+    outline-offset: 4px;
+  }
+  .bfPD-spec + .bfPD-spec {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 2px solid #51481f;
+  }
+  @media (max-width: 600px) {
+    .bfPD dl {
+      grid-template-columns: 1fr;
+      padding: 12px;
+    }
+    .bfPD-head {
+      padding: 14px 16px;
+    }
+  }
+</style>
+
+<template id="bfPD-template-0"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>24 December 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02138</p>
+  <div class="bfPD-video">
+    <iframe
+      data-src="https://player.vimeo.com/video/1247225496?vimeo_logo=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;loop=1&amp;dnt=1"
+      title="Gold Coast House showcase"
+      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+  <section class="bfPD-spec">
+    <h3>Gold Coast Waterfront House</h3>
+    <p>A two-storey waterfront home in Helensvale on the Gold Coast, with approximately 353 m² of internal floor area, five bedrooms, four bathrooms, a large in-ground pool and private pontoon.</p>
+    <dl>
+      <div>
+        <dt>Property</dt>
+        <dd>Two-storey waterfront house</dd>
+      </div>
+      <div>
+        <dt>Built</dt>
+        <dd>2020</dd>
+      </div>
+      <div>
+        <dt>Land</dt>
+        <dd>480 m²</dd>
+      </div>
+      <div>
+        <dt>Internal / Floor Area</dt>
+        <dd>Approximately 353 m²</dd>
+      </div>
+      <div>
+        <dt>Bedrooms</dt>
+        <dd>5</dd>
+      </div>
+      <div>
+        <dt>Bathrooms</dt>
+        <dd>4</dd>
+      </div>
+      <div>
+        <dt>Garage</dt>
+        <dd>2 cars</dd>
+      </div>
+      <div>
+        <dt>Office</dt>
+        <dd>Yes</dd>
+      </div>
+      <div>
+        <dt>Aspect</dt>
+        <dd>North to rear / waterfront</dd>
+      </div>
+      <div>
+        <dt>Pool</dt>
+        <dd>Large in-ground pool</dd>
+      </div>
+      <div>
+        <dt>Pontoon</dt>
+        <dd>Power + water</dd>
+      </div>
+      <div>
+        <dt>Solar</dt>
+        <dd>20 kW system</dd>
+      </div>
+      <div>
+        <dt>Air-conditioning</dt>
+        <dd>Multi-zone ducted reverse-cycle</dd>
+      </div>
+      <div>
+        <dt>Body Corporate</dt>
+        <dd>None</dd>
+      </div>
+      <div>
+        <dt>Lot / Plan</dt>
+        <dd>857 / SP208792</dd>
+      </div>
+    </dl>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms11788489487710" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<template id="bfPD-template-1"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>30 November 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02687</p>
+  <div class="bfPD-video">
+    <iframe
+      data-src="https://player.vimeo.com/video/1245479651?h=3ebec7e7a1"
+      title="Toyota LandCruiser Sahara + Patriot Camper showcase"
+      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+  <section class="bfPD-spec">
+    <h3>2026 Toyota LandCruiser 300 Series Sahara</h3>
+    <p>
+      The 2026 Toyota LandCruiser Sahara combines powerful twin-turbo diesel performance with premium seven-seat comfort and serious four-wheel-drive capability. With 227kW, 700Nm, a 10-speed
+      automatic transmission and 3500kg braked towing capacity, it is built for Australian touring and adventure.
+    </p>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>LandCruiser 300 Series Sahara</dd>
+      </div>
+      <div>
+        <dt>Year</dt>
+        <dd>2026</dd>
+      </div>
+      <div>
+        <dt>Engine</dt>
+        <dd>3.3L Twin-Turbo Diesel V6</dd>
+      </div>
+      <div>
+        <dt>Power</dt>
+        <dd>227kW</dd>
+      </div>
+      <div>
+        <dt>Torque</dt>
+        <dd>700Nm</dd>
+      </div>
+      <div>
+        <dt>Transmission</dt>
+        <dd>10-Speed Automatic</dd>
+      </div>
+      <div>
+        <dt>Drivetrain</dt>
+        <dd>Dual-Range 4WD</dd>
+      </div>
+      <div>
+        <dt>Fuel Capacity</dt>
+        <dd>110L</dd>
+      </div>
+      <div>
+        <dt>Fuel Consumption</dt>
+        <dd>8.9L/100km Combined</dd>
+      </div>
+      <div>
+        <dt>Towing Capacity</dt>
+        <dd>3500kg Braked</dd>
+      </div>
+      <div>
+        <dt>Payload</dt>
+        <dd>660kg</dd>
+      </div>
+      <div>
+        <dt>Ground Clearance</dt>
+        <dd>245mm</dd>
+      </div>
+      <div>
+        <dt>Wheels</dt>
+        <dd>18-inch Alloys</dd>
+      </div>
+      <div>
+        <dt>Seating</dt>
+        <dd>7 Seats</dd>
+      </div>
+      <div>
+        <dt>Safety Rating</dt>
+        <dd>5-Star ANCAP (2022)</dd>
+      </div>
+      <div>
+        <dt>Exterior</dt>
+        <dd>Crystal Pearl</dd>
+      </div>
+      <div>
+        <dt>Interior</dt>
+        <dd>Black</dd>
+      </div>
+    </dl>
+    <details>
+      <summary>Engine &amp; Performance</summary>
+      <ul>
+        <li>3.3L twin-turbo intercooled V6 diesel</li>
+        <li>Toyota F33A-FTV engine</li>
+        <li>3346cc displacement</li>
+        <li>227kW at 4000rpm</li>
+        <li>700Nm from 1600 to 2600rpm</li>
+        <li>Common-rail direct fuel injection</li>
+        <li>10-speed sports automatic transmission</li>
+      </ul>
+    </details>
+    <details>
+      <summary>4WD &amp; Off-Road Capability</summary>
+      <ul>
+        <li>Dual-range four-wheel drive</li>
+        <li>245mm ground clearance</li>
+        <li>31-degree approach angle</li>
+        <li>25-degree departure angle</li>
+        <li>18-inch alloy wheels</li>
+        <li>265/65 R18 tyres</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Fuel &amp; Touring</summary>
+      <ul>
+        <li>110L diesel fuel tank</li>
+        <li>8.9L/100km combined consumption</li>
+        <li>7.6L/100km highway consumption</li>
+        <li>11.1L/100km city consumption</li>
+        <li>Approx. 1236km calculated combined range</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Interior &amp; Practicality</summary>
+      <ul>
+        <li>Seven-seat Sahara wagon</li>
+        <li>Black interior</li>
+        <li>Crystal Pearl exterior</li>
+        <li>Five-door SUV body</li>
+        <li>Listed luggage capacity from 175L to 1004L</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Dimensions &amp; Towing</summary>
+      <ul>
+        <li>Length: 4980mm</li>
+        <li>Width: 1980mm</li>
+        <li>Height: 1955mm</li>
+        <li>Wheelbase: 2850mm</li>
+        <li>3500kg braked towing capacity</li>
+        <li>750kg unbraked towing capacity</li>
+        <li>660kg listed payload</li>
+        <li>3280kg Gross Vehicle Mass</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Safety &amp; Vehicle Details</summary>
+      <ul>
+        <li>5-star ANCAP rating (2022 assessment)</li>
+        <li>10 airbags</li>
+        <li>FJA300R model designation</li>
+        <li>March 2026 build date</li>
+        <li>April 2026 compliance date</li>
+      </ul>
+    </details>
+    <details>
+      <summary>LMCT+ Summary</summary>
+      <p>The 2026 Toyota LandCruiser 300 Series Sahara delivers a compelling combination of diesel performance, long-distance touring capability and seven-seat practicality.</p>
+      <p>Its 3.3L twin-turbo V6 produces 227kW and 700Nm, paired with a 10-speed automatic transmission and dual-range 4WD.</p>
+      <p>With a 110L fuel tank, 3500kg braked towing capacity and 245mm ground clearance, the Sahara is equipped for demanding Australian journeys.</p>
+      <p>Finished in Crystal Pearl with a black interior, it is a premium touring SUV ready for the next adventure.</p>
+    </details>
+    <p class="bfPD-note">Fuel range and consumption are listed estimates. Towing and payload limits depend on actual vehicle configuration and operating conditions.</p>
+  </section>
+  <section class="bfPD-spec">
+    <h3>2026 Patriot Campers X2-N Tourer</h3>
+    <p>
+      The Australian-made Patriot Campers X2-N Tourer is a compact off-road camper trailer designed for adventurous touring. Featuring an EXORACK roof mounting system, X-Cruise suspension, an L-shaped
+      slide-out kitchen, PCOR awning, generous storage and integrated electrical management, it brings serious camping capability in a lightweight package.
+    </p>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>Patriot Campers X2-N Tourer</dd>
+      </div>
+      <div>
+        <dt>Model Range</dt>
+        <dd>2026</dd>
+      </div>
+      <div>
+        <dt>Type</dt>
+        <dd>Off-Road Camper Trailer</dd>
+      </div>
+      <div>
+        <dt>Dry Tare Weight</dt>
+        <dd>800kg Approx.</dd>
+      </div>
+      <div>
+        <dt>ATM</dt>
+        <dd>1600kg</dd>
+      </div>
+      <div>
+        <dt>Drawbar Weight</dt>
+        <dd>140kg</dd>
+      </div>
+      <div>
+        <dt>Suspension</dt>
+        <dd>X-Cruise Coil Suspension</dd>
+      </div>
+      <div>
+        <dt>Wheels</dt>
+        <dd>17-inch Steel Wheels</dd>
+      </div>
+      <div>
+        <dt>Tyres</dt>
+        <dd>33-inch Mud Terrain</dd>
+      </div>
+      <div>
+        <dt>Departure Angle</dt>
+        <dd>36 Degrees</dd>
+      </div>
+      <div>
+        <dt>Water Tank</dt>
+        <dd>150L</dd>
+      </div>
+      <div>
+        <dt>Storage</dt>
+        <dd>2050L</dd>
+      </div>
+      <div>
+        <dt>Battery</dt>
+        <dd>100Ah LiFePO4</dd>
+      </div>
+      <div>
+        <dt>Awning</dt>
+        <dd>PCOR Awning</dd>
+      </div>
+      <div>
+        <dt>Roof System</dt>
+        <dd>EXORACK</dd>
+      </div>
+      <div>
+        <dt>Kitchen</dt>
+        <dd>L-Shaped Slide-Out</dd>
+      </div>
+      <div>
+        <dt>Body Length</dt>
+        <dd>3.7m</dd>
+      </div>
+      <div>
+        <dt>Body Width</dt>
+        <dd>1.86m</dd>
+      </div>
+    </dl>
+    <details>
+      <summary>Off-Road Performance</summary>
+      <ul>
+        <li>36-degree departure angle</li>
+        <li>X-Cruise coil suspension</li>
+        <li>17-inch steel wheels</li>
+        <li>33-inch mud terrain tyres</li>
+        <li>12-inch electric drum brakes</li>
+        <li>All-steel rear bumper</li>
+        <li>Two recovery points rated to 800kg each</li>
+        <li>Underbody space-saver spare wheel</li>
+        <li>Hot-dipped galvanised RIGILITE chassis</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Construction &amp; Dimensions</summary>
+      <ul>
+        <li>Australian-made off-road camper trailer</li>
+        <li>Approximately 800kg dry tare weight</li>
+        <li>1600kg Aggregate Trailer Mass</li>
+        <li>140kg listed drawbar weight</li>
+        <li>Length: 3.7m</li>
+        <li>Width: 1.86m</li>
+        <li>Height: 1.65m</li>
+        <li>Composite and sheet-metal bonded monocoque body</li>
+        <li>Patent-pending body panel construction</li>
+        <li>200mm extended drawbar</li>
+        <li>Flip-up jockey wheel</li>
+      </ul>
+    </details>
+    <details>
+      <summary>EXORACK Roof System</summary>
+      <ul>
+        <li>Integrated EXORACK roof mounting system</li>
+        <li>Five multifunctional aluminium roof bars</li>
+        <li>Rack length: 2000mm</li>
+        <li>Rack width: 1380mm</li>
+        <li>Designed for mounting compatible outdoor gear</li>
+        <li>Integrated roof access ladder</li>
+        <li>Drawbar tread-plate for ladder access</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Outdoor Kitchen</summary>
+      <ul>
+        <li>L-shaped slide-out kitchen</li>
+        <li>Scratch-resistant stainless steel benchtop</li>
+        <li>Dometic twin-burner gas stove</li>
+        <li>Stainless steel kitchen sink</li>
+        <li>Cutlery and plate storage drawers</li>
+        <li>Fridge compartment</li>
+        <li>150L onboard water tank</li>
+        <li>Pressurised water pump</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Awning &amp; Outdoor Living</summary>
+      <ul>
+        <li>PCOR awning with HEXOCORE material</li>
+        <li>12.25 metres of stated awning coverage</li>
+        <li>UPF 50+ sun protection</li>
+        <li>Integrated poles and guy ropes</li>
+        <li>Compact touring design for outdoor living</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Electrical &amp; Power</summary>
+      <ul>
+        <li>100Ah LiFePO4 lithium battery</li>
+        <li>REDARC REDVISION electrical control</li>
+        <li>REDARC Rogue control module</li>
+        <li>Camper app control</li>
+        <li>12V charger input</li>
+        <li>Solar charging input</li>
+        <li>Vehicle alternator charging input</li>
+        <li>Supplied 240V-to-12V charger</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Storage &amp; Touring</summary>
+      <ul>
+        <li>2050L total listed storage capacity</li>
+        <li>Impact-resistant front storage box</li>
+        <li>Large rear storage compartment</li>
+        <li>Side storage compartments and drawers</li>
+        <li>Two wet storage boxes</li>
+        <li>Two gas bottle holders for 4.5kg bottles</li>
+        <li>Storage for bulky camping equipment</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Optional Accessories</summary>
+      <ul>
+        <li>75L Dometic fridge or compatible fridge kit</li>
+        <li>1200W REDARC RS3 inverter (Australian option)</li>
+        <li>Additional 100Ah lithium battery</li>
+        <li>Rear storage slide</li>
+        <li>Airbag suspension upgrade</li>
+        <li>Gas hot water system</li>
+        <li>BBQ swing-away platform</li>
+        <li>Awning wall accessories</li>
+        <li>Additional EXORACK bars</li>
+        <li>Roof-mounted tent and leisure accessories</li>
+      </ul>
+    </details>
+    <details>
+      <summary>LMCT+ Summary</summary>
+      <p>The 2026 Patriot Campers X2-N Tourer is a purpose-built Australian off-road camper trailer designed to take adventures beyond the bitumen.</p>
+      <p>With X-Cruise suspension, 33-inch mud terrain tyres, a 36-degree departure angle and a lightweight RIGILITE chassis, the X2-N is engineered for challenging terrain.</p>
+      <p>Its EXORACK roof system, PCOR awning, spacious L-shaped outdoor kitchen and generous storage provide a practical setup for touring and camping.</p>
+      <p>A 150L water tank, lithium battery and REDVISION electrical management complete this capable compact adventure trailer.</p>
+    </details>
+    <p class="bfPD-note">Specifications are manufacturer-listed and may vary by configuration. Optional accessories are not confirmed as included in the LMCT+ prize.</p>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms-toyota-plus-camper-or-150k-giveaway" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<template id="bfPD-template-2"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>17 December 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02770.1</p>
+  <section class="bfPD-spec">
+    <h3>MY24 Lamborghini Urus Performante - Adrian&#x27;s Personal Lamborghini</h3>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>Lamborghini Urus Performante</dd>
+      </div>
+      <div>
+        <dt>Model Year</dt>
+        <dd>MY24</dd>
+      </div>
+      <div>
+        <dt>Engine</dt>
+        <dd>4.0L Twin-Turbo V8</dd>
+      </div>
+      <div>
+        <dt>Power</dt>
+        <dd>490kW / 666 PS</dd>
+      </div>
+      <div>
+        <dt>Torque</dt>
+        <dd>850Nm</dd>
+      </div>
+      <div>
+        <dt>0-100km/h</dt>
+        <dd>3.3 Seconds</dd>
+      </div>
+      <div>
+        <dt>Top Speed</dt>
+        <dd>306km/h</dd>
+      </div>
+      <div>
+        <dt>Transmission</dt>
+        <dd>8-Speed Automatic</dd>
+      </div>
+      <div>
+        <dt>Drivetrain</dt>
+        <dd>All-Wheel Drive</dd>
+      </div>
+      <div>
+        <dt>Exhaust</dt>
+        <dd>Titanium Akrapovič Exhaust System</dd>
+      </div>
+      <div>
+        <dt>Exterior Colour</dt>
+        <dd>New Grigio Keres Matt</dd>
+      </div>
+      <div>
+        <dt>Exterior Carbon</dt>
+        <dd>Full Matte Carbon Package</dd>
+      </div>
+      <div>
+        <dt>Bonnet</dt>
+        <dd>Visible Matte Carbon Fibre</dd>
+      </div>
+      <div>
+        <dt>Roof</dt>
+        <dd>Matte Carbon Fibre</dd>
+      </div>
+      <div>
+        <dt>Wheels</dt>
+        <dd>23-inch Pelope Diamond-Finished</dd>
+      </div>
+      <div>
+        <dt>Wheel Finish</dt>
+        <dd>Shiny Black / Titanium Bolts</dd>
+      </div>
+      <div>
+        <dt>Tyres</dt>
+        <dd>23-inch Pirelli P Zero</dd>
+      </div>
+      <div>
+        <dt>Brake Calipers</dt>
+        <dd>Yellow</dd>
+      </div>
+      <div>
+        <dt>Interior</dt>
+        <dd>Nero Alcantara Performante</dd>
+      </div>
+      <div>
+        <dt>Contrast Stitching</dt>
+        <dd>Giallo Taurus</dd>
+      </div>
+      <div>
+        <dt>Seating</dt>
+        <dd>4-Seat Configuration</dd>
+      </div>
+      <div>
+        <dt>Front Seats</dt>
+        <dd>Electric / Ventilation / Massage</dd>
+      </div>
+      <div>
+        <dt>Audio</dt>
+        <dd>Bang &amp; Olufsen Advanced 3D</dd>
+      </div>
+      <div>
+        <dt>Rear Entertainment</dt>
+        <dd>Rear Seat Entertainment</dd>
+      </div>
+      <div>
+        <dt>Driver Assistance</dt>
+        <dd>Night Vision / Head-Up Display</dd>
+      </div>
+      <div>
+        <dt>Interior Carbon</dt>
+        <dd>Matt Carbon Package</dd>
+      </div>
+    </dl>
+    <details>
+      <summary>Engine &amp; Performance</summary>
+      <ul>
+        <li>4.0L twin-turbocharged V8 petrol engine</li>
+        <li>490kW (666 PS) of maximum power</li>
+        <li>850Nm of maximum torque</li>
+        <li>0-100km/h acceleration in 3.3 seconds</li>
+        <li>306km/h top speed</li>
+        <li>8-speed automatic transmission</li>
+        <li>All-wheel-drive system</li>
+        <li>Titanium Akrapovič exhaust system</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Exterior Paint &amp; Carbon Fibre</summary>
+      <ul>
+        <li>New Grigio Keres Matt exterior paint</li>
+        <li>Full Exterior Carbon Fiber Package - Matt</li>
+        <li>Roof finished in matte carbon fibre</li>
+        <li>Bonnet in visible matte carbon fibre</li>
+        <li>Wiper blades with integrated washer nozzles</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Wheels, Tyres &amp; Brakes</summary>
+      <ul>
+        <li>23-inch Pelope alloy wheels</li>
+        <li>Diamond-finished shiny black wheel design</li>
+        <li>Titanium wheel bolts</li>
+        <li>23-inch Pirelli P Zero tyres</li>
+        <li>Yellow brake calipers</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Interior Design &amp; Upholstery</summary>
+      <ul>
+        <li>Unicolor Alcantara with Performante trim</li>
+        <li>Nero Cosmus primary interior colour</li>
+        <li>Nero Ade contrasting interior colour</li>
+        <li>Giallo Taurus contrast stitching</li>
+        <li>Carpeting and floor mats in Nero Ade</li>
+        <li>Floor mats with leather piping and double stitching</li>
+        <li>Full Alcantara sport steering wheel</li>
+        <li>Dark Chrome steering wheel bezel</li>
+        <li>Red steering wheel centre marker</li>
+        <li>Giallo Taurus steering wheel stitching</li>
+        <li>Interior door handles finished in Rosso Efesto</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Seating &amp; Comfort</summary>
+      <ul>
+        <li>Four-seat interior configuration</li>
+        <li>Fully electric front seats</li>
+        <li>Front seat ventilation</li>
+        <li>Front seat massage function</li>
+        <li>Heated rear seats</li>
+        <li>Soft-close doors</li>
+        <li>Sunblinds package</li>
+        <li>Premium Air Quality System</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Interior Carbon Fibre Package</summary>
+      <ul>
+        <li>Big Interior Carbon Package - Matt</li>
+        <li>Carbon fibre kick plates in matte finish</li>
+        <li>Rear console carbon package in matte finish</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Technology &amp; Infotainment</summary>
+      <ul>
+        <li>Advanced 3D Bang &amp; Olufsen sound system</li>
+        <li>Rear Seat Entertainment system</li>
+        <li>Head-Up Display</li>
+        <li>Night Vision system</li>
+        <li>DAB digital radio</li>
+        <li>Ambient Light Package</li>
+        <li>Garage Door Opener</li>
+      </ul>
+    </details>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms-lamborghini-or-250k-giveaway" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<template id="bfPD-template-3"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>3 December 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02759</p>
+  <section class="bfPD-spec">
+    <h3>2019 Chevrolet Camaro ZL1</h3>
+    <p>Australian-delivered and re-engineered by Holden Special Vehicles (HSV) in right-hand drive.</p>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>Chevrolet Camaro ZL1</dd>
+      </div>
+      <div>
+        <dt>Year</dt>
+        <dd>2019</dd>
+      </div>
+      <div>
+        <dt>Engine</dt>
+        <dd>6.2L Supercharged LT4 V8</dd>
+      </div>
+      <div>
+        <dt>Power Output</dt>
+        <dd>477kW</dd>
+      </div>
+      <div>
+        <dt>Torque</dt>
+        <dd>881Nm</dd>
+      </div>
+      <div>
+        <dt>0–100km/h</dt>
+        <dd>4.3 seconds (independent test)*</dd>
+      </div>
+      <div>
+        <dt>Configuration</dt>
+        <dd>HSV Right-Hand Drive</dd>
+      </div>
+      <div>
+        <dt>Suspension</dt>
+        <dd>Magnetic Ride Control adaptive suspension</dd>
+      </div>
+      <div>
+        <dt>Differential</dt>
+        <dd>Electronic Limited-Slip</dd>
+      </div>
+      <div>
+        <dt>Front Brakes</dt>
+        <dd>6-Piston Brembo</dd>
+      </div>
+      <div>
+        <dt>Rear Brakes</dt>
+        <dd>4-Piston Brembo</dd>
+      </div>
+      <div>
+        <dt>Front Rotors</dt>
+        <dd>390mm Two-Piece</dd>
+      </div>
+      <div>
+        <dt>Wheels</dt>
+        <dd>20-inch Dark Graphite Forged Alloys</dd>
+      </div>
+      <div>
+        <dt>Front Tyre Width</dt>
+        <dd>285mm</dd>
+      </div>
+      <div>
+        <dt>Rear Tyre Width</dt>
+        <dd>305mm</dd>
+      </div>
+      <div>
+        <dt>Bonnet</dt>
+        <dd>Carbon Fibre Air Extractor</dd>
+      </div>
+      <div>
+        <dt>Exhaust</dt>
+        <dd>Quad-Outlet Performance Exhaust</dd>
+      </div>
+      <div>
+        <dt>Front Seats</dt>
+        <dd>Heated and Ventilated Recaro sports bucket seats</dd>
+      </div>
+      <div>
+        <dt>Sound System</dt>
+        <dd>9-Speaker Bose Audio</dd>
+      </div>
+      <div>
+        <dt>Display</dt>
+        <dd>Head-Up Display</dd>
+      </div>
+    </dl>
+    <p class="bfPD-note">
+      *The 4.3-second 0–100km/h figure was recorded in an independent Australian drag-strip test of the 10-speed automatic ZL1 fitted with optional Goodyear Eagle F1 Supercar 3 tyres. Actual
+      performance varies depending on vehicle configuration, tyres and conditions.
+    </p>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms-camaro-or-130k-giveaway" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<template id="bfPD-template-4"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>10 December 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02821</p>
+  <p>Full prize specifications coming soon.</p>
+  <p class="bfPD-note">Giveaway terms coming soon.</p></template
+>
+<script>
+  (function () {
+    function init() {
+      var root = document.getElementById("bfCL");
+      if (!root || document.getElementById("bfPrizeDetails")) return;
+      var names = ["Gold Coast House", "Toyota LandCruiser Sahara + Patriot Camper", "Lamborghini Urus", "Chevrolet Camaro", "Jeep Grand Cherokee"];
+      var dialog = document.createElement("dialog");
+      dialog.className = "bfPD";
+      dialog.id = "bfPrizeDetails";
+      dialog.setAttribute("aria-labelledby", "bfPD-title");
+      dialog.innerHTML =
+        '<div class="bfPD-head"><h2 id="bfPD-title"></h2><button type="button" class="bfPD-close" aria-label="Close prize details" autofocus>&times;</button></div><div class="bfPD-body"></div>';
+      document.body.appendChild(dialog);
+      var body = dialog.querySelector(".bfPD-body"),
+        trigger = null,
+        previousOverflow = "";
+      root.querySelectorAll(".bfCL__item").forEach(function (item, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bfPD-open";
+        btn.textContent = "View prize details";
+        btn.setAttribute("aria-label", "View prize details for " + names[i]);
+        btn.setAttribute("aria-haspopup", "dialog");
+        btn.setAttribute("aria-controls", "bfPrizeDetails");
+        item.querySelector(".bfCL__body").appendChild(btn);
+        btn.addEventListener("click", function () {
+          trigger = btn;
+          dialog.querySelector("h2").textContent = names[i];
+          body.replaceChildren(document.getElementById("bfPD-template-" + i).content.cloneNode(true));
+          body.querySelectorAll("iframe[data-src]").forEach(function (f) {
+            f.src = f.dataset.src;
+          });
+          previousOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+          dialog.showModal();
+          dialog.scrollTop = 0;
+          dialog.querySelector(".bfPD-close").focus();
+        });
+      });
+      dialog.querySelector(".bfPD-close").addEventListener("click", function () {
+        dialog.close();
+      });
+      dialog.addEventListener("click", function (e) {
+        if (e.target !== dialog) return;
+        var r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      });
+      dialog.addEventListener("close", function () {
+        body.replaceChildren();
+        document.body.style.overflow = previousOverflow;
+        if (trigger) trigger.focus();
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
   })();
 </script>

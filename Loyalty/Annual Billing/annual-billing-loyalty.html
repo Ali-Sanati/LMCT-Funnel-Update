@@ -1072,6 +1072,55 @@
     line-height: 1.65;
   }
 
+  .lmctAnnualBilling__entryTermsLink {
+    display: inline-block;
+    margin-left: 1px;
+    color: var(--ab-tier) !important;
+    font-size: 0.72em;
+    font-weight: 950;
+    line-height: 1;
+    text-decoration: none !important;
+    vertical-align: super;
+    cursor: pointer !important;
+    opacity: 0.9;
+  }
+
+  .lmctAnnualBilling__entryTermsLink:hover,
+  .lmctAnnualBilling__entryTermsLink:focus-visible {
+    color: var(--ab-tier) !important;
+    opacity: 1;
+  }
+
+  .lmctAnnualBilling__entryTermsLink:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .lmctAnnualBilling__giveawayDisclaimer {
+    max-width: 960px;
+    margin: 52px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #91a7bb;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    scroll-margin-top: 24px;
+  }
+
+  .lmctAnnualBilling__giveawayDisclaimer:target {
+    color: #c8d6e3;
+  }
+
+  .lmctAnnualBilling__giveawayDisclaimer a {
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .lmctAnnualBilling__finalCta {
     margin-top: 26px;
   }
@@ -1432,10 +1481,13 @@
       <div class="lmctAnnualBilling__heroGrid">
         <div class="lmctAnnualBilling__heroCopy">
           <p class="lmctAnnualBilling__eyebrow">Annual <span data-ab-tier>Entry</span> membership</p>
-          <h1 class="lmctAnnualBilling__title" id="lmctAnnualBillingTitle">Get your full year of entries <em>from day one.</em></h1>
+          <h1 class="lmctAnnualBilling__title" id="lmctAnnualBillingTitle">
+            Get your full year of entries<a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms">*</a> <em>from day one.</em>
+          </h1>
           <p class="lmctAnnualBilling__lead">
-            Switch your <strong data-ab-tier>Entry</strong> membership to annual and receive all <strong><span data-ab-annual-entries>12</span> entries</strong> at the start of the billing cycle,
-            instead of accumulating them month by month.
+            Switch your <strong data-ab-tier>Entry</strong> membership to annual and receive all <strong><span data-ab-annual-entries>12</span> entries</strong
+            ><a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms">*</a> at the start of the billing cycle, instead of
+            accumulating them month by month.
           </p>
 
           <div class="lmctAnnualBilling__offerRow" aria-label="Annual billing highlights">
@@ -1480,8 +1532,13 @@
           <div class="lmctAnnualBilling__annualPanel">
             <p class="lmctAnnualBilling__dayOneLabel">Delivered at the start of your billing cycle</p>
             <p class="lmctAnnualBilling__entryNumber" data-ab-annual-entries>12</p>
-            <span class="lmctAnnualBilling__entryLabel">Annual entries upfront</span>
-            <p class="lmctAnnualBilling__annualNote">The same annual entry allocation, made available sooner.</p>
+            <span class="lmctAnnualBilling__entryLabel"
+              >Annual entries upfront<a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms">*</a></span
+            >
+            <p class="lmctAnnualBilling__annualNote">
+              The same annual entry allocation, made available sooner<a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms">*</a
+              >.
+            </p>
             <div class="lmctAnnualBilling__allocationStrip" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span><span></span> <span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
@@ -1519,7 +1576,11 @@
           <div class="lmctAnnualBilling__months" data-ab-monthly-months aria-label="Monthly accumulation over twelve months"></div>
           <div class="lmctAnnualBilling__timelineFoot">
             <p>Your allocation arrives gradually across the year.</p>
-            <strong class="lmctAnnualBilling__timelineTotal"><span data-ab-annual-entries>12</span> by month 12</strong>
+            <strong class="lmctAnnualBilling__timelineTotal"
+              ><span data-ab-annual-entries>12</span> entries by month 12<a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms"
+                >*</a
+              ></strong
+            >
           </div>
         </article>
 
@@ -1534,7 +1595,11 @@
           <div class="lmctAnnualBilling__months" data-ab-annual-months aria-label="Twelve monthly allocations delivered upfront"></div>
           <div class="lmctAnnualBilling__timelineFoot">
             <p>All twelve monthly allocations arrive together at the start.</p>
-            <strong class="lmctAnnualBilling__timelineTotal"><span data-ab-annual-entries>12</span> upfront</strong>
+            <strong class="lmctAnnualBilling__timelineTotal"
+              ><span data-ab-annual-entries>12</span> entries upfront<a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms"
+                >*</a
+              ></strong
+            >
           </div>
         </article>
       </div>
@@ -1542,7 +1607,8 @@
       <div class="lmctAnnualBilling__clarifier">
         <svg aria-hidden="true"><use href="#lmctAnnualIconInfo"></use></svg>
         <span
-          >Annual billing does not increase your yearly allocation. You receive the same <strong><span data-ab-annual-entries>12</span> entries</strong>, sooner.</span
+          >Annual billing does not increase your yearly allocation. You receive the same <strong><span data-ab-annual-entries>12</span> entries, sooner</strong
+          ><a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms">*</a>.</span
         >
       </div>
     </div>
@@ -1553,7 +1619,15 @@
       <div>
         <p class="lmctAnnualBilling__sectionEyebrow">What changes</p>
         <h2 class="lmctAnnualBilling__sectionTitle" id="lmctAnnualSameTitle">Your benefits stay <em>exactly the same.</em></h2>
-        <p class="lmctAnnualBilling__sameLead">You remain a <strong data-ab-tier>Entry</strong> member. Only your billing schedule and the timing of your annual entries change.</p>
+        <p class="lmctAnnualBilling__sameLead">
+          You remain a <strong data-ab-tier>Entry</strong> member. Only your billing schedule and the timing of your annual entries<a
+            class="lmctAnnualBilling__entryTermsLink"
+            href="#annual-giveaway-entries-disclaimer"
+            aria-label="Read giveaway entry terms"
+            >*</a
+          >
+          change.
+        </p>
 
         <div class="lmctAnnualBilling__sameList" aria-label="What stays the same">
           <div class="lmctAnnualBilling__sameItem">
@@ -1575,7 +1649,15 @@
               <svg><use href="#lmctAnnualIconEqual"></use></svg>
             </div>
             <span
-              ><strong>Same annual entry allocation</strong><span><span data-ab-annual-entries>12</span> total entries, delivered at a different time.</span></span
+              ><strong>Same annual entry allocation<a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms">*</a></strong
+              ><span
+                ><span data-ab-annual-entries>12</span> total entries, delivered at a different time<a
+                  class="lmctAnnualBilling__entryTermsLink"
+                  href="#annual-giveaway-entries-disclaimer"
+                  aria-label="Read giveaway entry terms"
+                  >*</a
+                >.</span
+              ></span
             >
           </div>
         </div>
@@ -1594,13 +1676,23 @@
         </div>
         <div class="lmctAnnualBilling__changeRow">
           <div class="lmctAnnualBilling__changeValue">
-            <small>Entry timing</small><strong><span data-ab-monthly-entries>1</span> each month</strong>
+            <small>Entry timing</small
+            ><strong
+              ><span data-ab-monthly-entries>1</span> entry each month<a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms"
+                >*</a
+              ></strong
+            >
           </div>
           <span class="lmctAnnualBilling__changeArrow" aria-hidden="true"
             ><svg><use href="#lmctAnnualIconArrow"></use></svg
           ></span>
           <div class="lmctAnnualBilling__changeValue">
-            <small>Entry timing</small><strong><span data-ab-annual-entries>12</span> upfront</strong>
+            <small>Entry timing</small
+            ><strong
+              ><span data-ab-annual-entries>12</span> entries upfront<a class="lmctAnnualBilling__entryTermsLink" href="#annual-giveaway-entries-disclaimer" aria-label="Read giveaway entry terms"
+                >*</a
+              ></strong
+            >
           </div>
         </div>
         <div class="lmctAnnualBilling__changeRow">
@@ -1641,7 +1733,12 @@
         <p class="lmctAnnualBilling__eyebrow">Ready from the start</p>
         <h2 class="lmctAnnualBilling__finalTitle" id="lmctAnnualFinalTitle">Switch <span data-ab-tier>Entry</span> to <em>annual.</em></h2>
         <p class="lmctAnnualBilling__finalCopy">
-          Get two months free and receive your full <span data-ab-annual-entries>12</span>-entry annual allocation at the start of the billing cycle. Your membership benefits remain unchanged.
+          Get two months free and receive your full <span data-ab-annual-entries>12</span>-entry annual allocation at the start of the billing cycle<a
+            class="lmctAnnualBilling__entryTermsLink"
+            href="#annual-giveaway-entries-disclaimer"
+            aria-label="Read giveaway entry terms"
+            >*</a
+          >. Your membership benefits remain unchanged.
         </p>
         <a class="lmctAnnualBilling__finalCta" href="#open-popup" data-ab-annual-cta>
           <span data-ab-cta>Switch Entry to annual</span>
@@ -1660,6 +1757,10 @@
         <p class="lmctAnnualBilling__error" data-ab-error role="alert"></p>
       </div>
     </div>
+    <p class="lmctAnnualBilling__giveawayDisclaimer" id="annual-giveaway-entries-disclaimer">
+      *Free giveaway entries are subject to the applicable giveaway
+      <a href="https://lmctplus.com/terms-and-conditions/#13-giveaway-disclaimers-196" target="_blank" rel="noopener">terms and conditions</a>. SA residents are bound by separate terms and conditions.
+    </p>
   </section>
 </main>
 
