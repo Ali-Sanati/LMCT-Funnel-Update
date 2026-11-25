@@ -2,8 +2,8 @@
   LMCT+ Petrol Gold Coast pre-opening membership offer.
   Responsive ClickFunnels custom HTML section with an inline CF Order 2 Step mount.
 
-  LAUNCH CHECK: confirm the final ClickFunnels product IDs, annual billing interval,
-  one-month trial configuration and Gold Coast fuel-credit campaign terms before publishing.
+  LAUNCH CHECK: confirm the final ClickFunnels product IDs, immediate charge configuration,
+  opening-date-based renewal schedule and Gold Coast fuel-credit campaign terms before publishing.
 -->
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&display=swap");
@@ -18,7 +18,7 @@
     --lmctAG-lime-2: #dfff00;
     --lmctAG-muted: #b9cce9;
     --lmctAG-line: rgba(29, 215, 255, 0.38);
-    --lmctAG-hero: url("https://images.clickfunnels.com/4d/11b7863beb42fcaeb7a7a8ef917612/adelaide-petrol-station-background.png");
+    --lmctAG-hero: url("https://lmctgiveaway.com/hosted/images/42/42e157f7ff4414a2f039a6699f21b3/LMCTFUEL14_enhanced_16x9.png");
     position: relative;
     isolation: isolate;
     width: 100%;
@@ -355,7 +355,7 @@
     width: 18px;
     height: 18px;
     place-items: center;
-    content: "✓";
+    content: "\2713";
     border-radius: 50%;
     color: var(--lmctAG-navy);
     font-size: 11px;
@@ -395,6 +395,16 @@
     width: 25px;
     height: 25px;
     color: var(--lmctAG-cyan);
+  }
+
+  .lmctAG__imageNote {
+    width: min(100%, 640px);
+    margin: 11px 0 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-shadow: 0 2px 8px rgba(0, 0, 24, 0.8);
   }
 
   .lmctAG__primaryCta {
@@ -1441,26 +1451,27 @@
 
     <div class="lmctAG__layout">
       <div class="lmctAG__offer">
-        <p class="lmctAG__eyebrow">Gold Coast pre-opening offer / Expected late December 2026</p>
+        <p class="lmctAG__eyebrow">Gold Coast VIP presale / Expected late December 2026</p>
 
         <h1 class="lmctAG__title" id="lmctAG-title">
-          <span>Gold Coast</span>
-          <span>fuel gets</span>
-          <em>cheaper soon</em>
+          <span data-lmct-headline-one>Lock in your</span>
+          <span data-lmct-headline-two>fuel credit</span>
+          <em data-lmct-headline-accent>before launch</em>
         </h1>
 
         <p class="lmctAG__lead">
-          Join before the expected late December 2026 opening. Choose an annual membership, receive a <strong>$50 or $100 bonus fuel credit</strong>, and get your <strong>first month free</strong>.
+          Join the Gold Coast presale now to secure your <strong>$50 or $100 launch fuel credit</strong>. You are <strong>charged today and get immediate access</strong>, with the pre-opening period
+          included at no extra cost.
         </p>
 
         <div class="lmctAG__planTabs" role="tablist" aria-label="Choose a membership plan">
           <button class="lmctAG__planTab" id="lmctAG-plan-saver" type="button" role="tab" aria-controls="lmctAG-plan-panel" aria-selected="true" data-lmct-plan="saver">
-            <strong>Save on Fuel + Groceries</strong>
-            <small>$99/year + $50 bonus fuel credit</small>
+            <strong>Fuel Saver</strong>
+            <small>$99/year + $50 launch fuel credit</small>
           </button>
           <button class="lmctAG__planTab" id="lmctAG-plan-savewin" type="button" role="tab" aria-controls="lmctAG-plan-panel" aria-selected="false" tabindex="-1" data-lmct-plan="savewin">
             <strong>Save + Win</strong>
-            <small>$199/year + $100 bonus fuel credit</small>
+            <small>$199/year + $100 launch fuel credit</small>
           </button>
         </div>
 
@@ -1469,11 +1480,11 @@
           id="lmctAG-plan-panel"
           role="tabpanel"
           aria-labelledby="lmctAG-plan-saver"
-          aria-label="99 dollar annual membership after a free first month plus 50 dollar bonus fuel credit">
+          aria-label="99 dollar annual membership charged today with immediate access plus 50 dollar launch fuel credit">
           <div class="lmctAG__priceBlock">
-            <span>After free month</span>
+            <span>Charged today</span>
             <strong data-lmct-plan-price>$99</strong>
-            <small>Per year</small>
+            <small>Next renewal after launch year</small>
           </div>
 
           <span class="lmctAG__plus" aria-hidden="true"
@@ -1485,14 +1496,14 @@
           <div class="lmctAG__bonusBlock">
             <span>Receive</span>
             <strong data-lmct-plan-bonus>$50</strong>
-            <small>Bonus fuel credit</small>
+            <small>Launch fuel credit</small>
           </div>
         </div>
 
         <ul class="lmctAG__quickBenefits" aria-label="Membership highlights">
-          <li>First month free</li>
-          <li>Annual membership after trial</li>
-          <li data-lmct-quick-third>$50 bonus fuel credit</li>
+          <li>Immediate member access</li>
+          <li>Pre-opening period included</li>
+          <li data-lmct-quick-third>$50 launch fuel credit</li>
         </ul>
 
         <div class="lmctAG__meta" aria-label="Location and opening date">
@@ -1512,6 +1523,8 @@
           </div>
         </div>
 
+        <p class="lmctAG__imageNote">Existing LMCT+ Petrol station shown: Preston, Victoria. Gold Coast station imagery and final address will be released before opening.</p>
+
         <!-- <a class="lmctAG__primaryCta" href="#lmctAG__checkoutMount">
           <span>Purchase Your Membership</span>
           <span aria-hidden="true">&#8599;</span>
@@ -1521,13 +1534,13 @@
       <aside class="lmctAG__formCard" aria-labelledby="lmctAG-form-title">
         <div class="lmctAG__formHead">
           <span class="lmctAG__secure">Secure checkout</span>
-          <h2 class="lmctAG__formTitle" id="lmctAG-form-title">Purchase your membership</h2>
+          <h2 class="lmctAG__formTitle" id="lmctAG-form-title">Lock in your launch offer</h2>
           <p class="lmctAG__formCopy" data-lmct-form-copy>
-            Choose the <strong>$99 annual membership</strong>, receive a <strong>$50 bonus fuel credit</strong>, and get your first month free. Payment details are required today.
+            Join the <strong>$99 Fuel Saver presale</strong> to secure a <strong>$50 launch fuel credit</strong>. You are charged today and your membership access starts immediately.
           </p>
           <div class="lmctAG__formFacts" aria-label="Purchase summary">
-            <span data-lmct-form-fact-one>First month free</span>
-            <span data-lmct-form-fact-two>$99/year after trial</span>
+            <span data-lmct-form-fact-one>$99 charged today</span>
+            <span data-lmct-form-fact-two>Renews 12 months after opening</span>
           </div>
         </div>
 
@@ -1539,9 +1552,9 @@
 
     <section class="lmctAG__features" aria-labelledby="lmctAG-features-title">
       <div class="lmctAG__featuresHead">
-        <h2 class="lmctAG__featuresTitle" id="lmctAG-features-title">More value from day one.</h2>
+        <h2 class="lmctAG__featuresTitle" id="lmctAG-features-title">Real stations. Real members.</h2>
         <p class="lmctAG__featuresIntro">
-          Choose Save on Fuel + Groceries for everyday savings, or Save + Win for eligible free giveaway entries in addition to applicable membership benefits.<a
+          A look inside existing LMCT+ Petrol locations. Gold Coast station details and photography will be added before opening. Save + Win also includes eligible free giveaway entries.<a
             class="lmctAG__termsJump"
             href="#lmctAG-giveaway-terms"
             aria-label="View giveaway terms"
@@ -1553,41 +1566,45 @@
       <div class="lmctAG__featureGrid">
         <article class="lmctAG__feature">
           <div class="lmctAG__featureMedia">
-            <img src="https://images.clickfunnels.com/16/b6e226ab164e9dbea2c6341e309ab6/Save-on-Fuel.png" alt="LMCT+ petrol station" loading="lazy" decoding="async" />
+            <img
+              src="https://lmctgiveaway.com/hosted/images/42/42e157f7ff4414a2f039a6699f21b3/LMCTFUEL14_enhanced_16x9.png"
+              alt="Open LMCT+ Petrol station in Preston, Victoria"
+              loading="lazy"
+              decoding="async" />
           </div>
           <div class="lmctAG__featureBody">
-            <h3>Save on fuel</h3>
-            <p>Access member fuel pricing at participating LMCT+ Petrol locations, including the Gold Coast station after it opens.</p>
+            <h3>Fuel Saver access</h3>
+            <p>Access member fuel pricing at participating LMCT+ Petrol locations, including the Gold Coast station after launch.</p>
           </div>
         </article>
 
         <article class="lmctAG__feature">
           <div class="lmctAG__featureMedia">
-            <img src="https://images.clickfunnels.com/d4/ef2b7956ec4bdeb2da184a104f32ce/Exclusive-offers.png" alt="LMCT+ fuel offer sign" loading="lazy" decoding="async" />
+            <img src="https://www.lmctpetrol.com/testimonial-0952.jpg" alt="LMCT+ members inside an open petrol station" loading="lazy" decoding="async" />
           </div>
           <div class="lmctAG__featureBody">
-            <h3>Exclusive offers</h3>
-            <p>Access eligible member offers, partner benefits and local promotions during your membership.</p>
+            <h3>Member-only value</h3>
+            <p>Access eligible member offers, petrol benefits and local promotions during your membership.</p>
           </div>
         </article>
 
         <article class="lmctAG__feature">
           <div class="lmctAG__featureMedia">
-            <img src="https://images.clickfunnels.com/5e/7b21c2c50146f5b85a735cbcb1c247/members-only.jpg" alt="LMCT+ petrol station and convenience store" loading="lazy" decoding="async" />
+            <img src="https://www.lmctpetrol.com/testimonial-0965.jpg" alt="LMCT+ member using the mobile app inside a petrol station" loading="lazy" decoding="async" />
           </div>
           <div class="lmctAG__featureBody">
-            <h3>Members only</h3>
-            <p>Manage your membership and available benefits through your LMCT+ account.</p>
+            <h3>App access</h3>
+            <p>Manage your membership and view available benefits through your LMCT+ account and app.</p>
           </div>
         </article>
 
         <article class="lmctAG__feature">
           <div class="lmctAG__featureMedia">
-            <img src="https://images.clickfunnels.com/b7/c29f1da9a54a8a961e465b73cf14ac/supermarket-access.png" alt="LMCT+ Market grocery store" loading="lazy" decoding="async" />
+            <img src="https://www.lmctpetrol.com/testimonial-0958.jpg" alt="LMCT+ member inside an open petrol station convenience store" loading="lazy" decoding="async" />
           </div>
           <div class="lmctAG__featureBody">
-            <h3>Grocery benefits</h3>
-            <p>Access eligible LMCT+ Market member pricing and grocery benefits where available.</p>
+            <h3>Partner benefits</h3>
+            <p>Access eligible offers and member discounts from participating LMCT+ partners.</p>
           </div>
         </article>
       </div>
@@ -1598,7 +1615,7 @@
             <p class="lmctAG__faqEyebrow">Offer details</p>
             <h2 class="lmctAG__faqTitle" id="lmctAG-faq-title">Frequently asked questions</h2>
           </div>
-          <p class="lmctAG__faqIntro">What to know about the free month, annual billing, bonus fuel credits, cancellation and the expected Gold Coast opening.</p>
+          <p class="lmctAG__faqIntro">What to know before securing the presale offer, including today&rsquo;s charge, immediate access, the included pre-opening period and renewal timing.</p>
         </div>
 
         <div class="lmctAG__faqList">
@@ -1606,24 +1623,34 @@
             <summary class="lmctAG__faqQuestion">What is included with each membership?</summary>
             <div class="lmctAG__faqAnswer">
               <p>
-                The <strong>$99 annual membership</strong> includes a <strong>$50 bonus fuel credit</strong>. The <strong>$199 annual Save + Win membership</strong> includes a
+                The <strong>$99 annual Fuel Saver membership</strong> includes a <strong>$50 launch fuel credit</strong>. The <strong>$199 annual Save + Win membership</strong> includes a
                 <strong>$100 bonus fuel credit</strong> and eligible free giveaway entries subject to the applicable terms.<a
                   class="lmctAG__termsJump"
                   href="#lmctAG-giveaway-terms"
                   aria-label="View giveaway terms"
                   >*</a
                 >
-                Both campaign options include the first month free.
+                Both options are charged today, provide immediate member access and include the pre-opening period at no extra cost.
               </p>
             </div>
           </details>
 
           <details class="lmctAG__faqItem">
-            <summary class="lmctAG__faqQuestion">How does the free first month work?</summary>
+            <summary class="lmctAG__faqQuestion">What does the Gold Coast VIP presale mean?</summary>
             <div class="lmctAG__faqAnswer">
               <p>
-                Enter your payment details and complete checkout today. <strong>No membership payment is collected during the first month.</strong> Unless you cancel before the free month ends, the
-                nominated payment method is charged the annual fee for your selected membership.
+                It means you can join and access LMCT+ now, before the Gold Coast station opens, while securing the launch fuel credit attached to your selected offer, subject to the campaign terms.
+                The confirmed station address and opening date will be announced before launch.
+              </p>
+            </div>
+          </details>
+
+          <details class="lmctAG__faqItem">
+            <summary class="lmctAG__faqQuestion">When am I charged and when does access start?</summary>
+            <div class="lmctAG__faqAnswer">
+              <p>
+                The selected <strong>A$99 or A$199 membership fee is charged when you complete checkout</strong>, and your LMCT+ membership access starts immediately. The period between joining and
+                the official Gold Coast station opening is included at no extra cost.
               </p>
             </div>
           </details>
@@ -1632,7 +1659,8 @@
             <summary class="lmctAG__faqQuestion">Will the membership renew automatically?</summary>
             <div class="lmctAG__faqAnswer">
               <p>
-                Both options are annual subscriptions. After the free month, the selected membership continues and renews under the applicable
+                Yes. Your first renewal is scheduled for <strong>12 months after the official Gold Coast station opening date</strong>, which is expected to fall in December 2027. The exact renewal
+                date depends on the confirmed opening date. After that, the membership continues annually under the applicable
                 <a href="https://lmctplus.com/membership-terms-conditions">membership terms</a> until cancelled.
               </p>
             </div>
@@ -1642,8 +1670,8 @@
             <summary class="lmctAG__faqQuestion">How do I cancel?</summary>
             <div class="lmctAG__faqAnswer">
               <p>
-                You can manage and cancel your membership through your LMCT+ account. To avoid the first annual charge, cancel before the free month ends. Cancellation timing and access are governed
-                by the membership terms.
+                You can manage and cancel your membership through your LMCT+ account. Because the selected membership fee is charged today, cancellation prevents future renewals but does not normally
+                create a mid-cycle or change-of-mind refund. Your Australian Consumer Law rights still apply.
               </p>
             </div>
           </details>
@@ -1688,7 +1716,7 @@
       </section>
 
       <div class="lmctAG__closing">
-        <p class="lmctAG__closingCopy" data-lmct-closing-copy><strong>First month free.</strong> Then $99/year + $50 bonus fuel credit.</p>
+        <p class="lmctAG__closingCopy" data-lmct-closing-copy><strong>Secure your $50 launch fuel credit.</strong> $99 today, access now, renewal after the launch year.</p>
         <a class="lmctAG__closingCta" href="#lmctAG__checkoutMount">Complete Secure Signup</a>
       </div>
     </section>
@@ -1696,8 +1724,9 @@
     <footer class="lmctAG__footer">
       <div class="lmctAG__footerCopy">
         <p>
-          Payment details are required. Unless cancelled before the free month ends, the selected A$99 or A$199 annual membership fee will be charged automatically and the membership will continue
-          under the applicable membership terms. Bonus fuel credits are subject to the final Gold Coast campaign terms.
+          The selected A$99 or A$199 membership fee is charged at checkout and membership access begins immediately. The pre-opening period is included at no extra cost. The first renewal is scheduled
+          for 12 months after the official Gold Coast station opening date, expected in December 2027, then continues annually until cancelled under the applicable membership terms. Bonus fuel credits
+          are subject to the final Gold Coast campaign terms.
         </p>
         <p class="lmctAG__giveawayTerms" id="lmctAG-giveaway-terms" tabindex="-1">
           <strong>*Free giveaway entries</strong> are subject to the applicable giveaway <a href="https://lmctplus.com/terms-and-conditions/#13-giveaway-disclaimers-196">terms and conditions</a>. SA
@@ -1822,6 +1851,78 @@
 </script>
 
 <script>
+  (function initialiseGoldCoastHeadlineTest() {
+    "use strict";
+
+    var storageKey = "lmct_gold_coast_headline";
+    var variants = {
+      credit: {
+        one: "Lock in your",
+        two: "fuel credit",
+        accent: "before launch",
+      },
+      vip: {
+        one: "Gold Coast",
+        two: "VIP presale",
+        accent: "now open",
+      },
+    };
+
+    function getVariant() {
+      var queryVariant = "";
+      var storedVariant = "";
+
+      try {
+        queryVariant = new URLSearchParams(window.location.search).get("headline") || "";
+      } catch (error) {
+        /* Continue to the stored or random variant. */
+      }
+
+      if (variants[queryVariant]) return queryVariant;
+
+      try {
+        storedVariant = window.localStorage.getItem(storageKey) || "";
+      } catch (error) {
+        /* Continue to a random variant when storage is unavailable. */
+      }
+
+      if (variants[storedVariant]) return storedVariant;
+      return Math.random() < 0.5 ? "credit" : "vip";
+    }
+
+    var variantKey = getVariant();
+    var variant = variants[variantKey];
+    var section = document.querySelector(".lmctAG");
+    var lineOne = document.querySelector("[data-lmct-headline-one]");
+    var lineTwo = document.querySelector("[data-lmct-headline-two]");
+    var accent = document.querySelector("[data-lmct-headline-accent]");
+
+    try {
+      window.localStorage.setItem(storageKey, variantKey);
+    } catch (error) {
+      /* The headline test still works when storage is unavailable. */
+    }
+
+    if (section) section.setAttribute("data-lmct-headline-variant", variantKey);
+    if (lineOne) lineOne.textContent = variant.one;
+    if (lineTwo) lineTwo.textContent = variant.two;
+    if (accent) accent.textContent = variant.accent;
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "lmct_headline_variant",
+      headline_variant: variantKey,
+    });
+
+    document.dispatchEvent(
+      new CustomEvent("lmct:headline-variant", {
+        detail: { variant: variantKey },
+      }),
+    );
+  })();
+</script>
+
+<script>
   (function initialiseGiveawayTermsLinks() {
     "use strict";
 
@@ -1875,12 +1976,12 @@
         storageValue: "99",
         price: "$99",
         bonus: "$50",
-        ariaLabel: "99 dollar annual membership after a free first month plus 50 dollar bonus fuel credit",
-        formCopy: "Choose the <strong>$99 annual membership</strong>, receive a <strong>$50 bonus fuel credit</strong>, and get your first month free. Payment details are required today.",
-        factOne: "First month free",
-        factTwo: "$99/year after trial",
-        quickThirdHtml: "$50 bonus fuel credit",
-        closingCopy: "<strong>First month free.</strong> Then $99/year + $50 bonus fuel credit.",
+        ariaLabel: "99 dollar annual membership charged today with immediate access plus 50 dollar launch fuel credit",
+        formCopy: "Join the <strong>$99 Fuel Saver presale</strong> to secure a <strong>$50 launch fuel credit</strong>. You are charged today and your membership access starts immediately.",
+        factOne: "$99 charged today",
+        factTwo: "Renews 12 months after opening",
+        quickThirdHtml: "$50 launch fuel credit",
+        closingCopy: "<strong>Secure your $50 launch fuel credit.</strong> $99 today, access now, renewal 12 months after opening.",
       },
       savewin: {
         productId: "5148605",
@@ -1888,13 +1989,12 @@
         storageValue: "199",
         price: "$199",
         bonus: "$100",
-        ariaLabel: "199 dollar annual Save and Win membership after a free first month plus 100 dollar bonus fuel credit",
-        formCopy:
-          "Choose the <strong>$199 annual Save + Win membership</strong>, receive a <strong>$100 bonus fuel credit</strong>, and get your first month free. Payment details are required today.",
-        factOne: "First month free",
-        factTwo: "$199/year after trial",
+        ariaLabel: "199 dollar annual Save and Win membership charged today with immediate access plus 100 dollar launch fuel credit",
+        formCopy: "Join the <strong>$199 Save + Win presale</strong> to secure a <strong>$100 launch fuel credit</strong>. You are charged today and your membership access starts immediately.",
+        factOne: "$199 charged today",
+        factTwo: "Renews 12 months after opening",
         quickThirdHtml: 'Eligible giveaway entries<a class="lmctAG__termsJump" href="#lmctAG-giveaway-terms" aria-label="View giveaway terms">*</a>',
-        closingCopy: "<strong>First month free.</strong> Then $199/year + $100 bonus fuel credit.",
+        closingCopy: "<strong>Secure your $100 launch fuel credit.</strong> $199 today, access now, renewal 12 months after opening.",
       },
     };
 
@@ -2092,3 +2192,189 @@
     }
   })();
 </script>
+
+<!-- Will be used in CLickfunnel's Footer Code-->
+<!-- GOLD COAST PETROL - CHECKOUT OFFER -->
+<style>
+  #col-full-180 .lmctOfferNote,
+  #col-full-180 .lmctOfferTerms,
+  #col-full-180 .lmctOfferExplanation {
+    font:
+      500 13px/1.5 Montserrat,
+      Arial,
+      sans-serif;
+    color: #214563;
+  }
+
+  #col-full-180 .lmctOfferNote {
+    margin: 12px 0 0;
+    text-align: center;
+  }
+
+  #col-full-180 .lmctOfferNote strong {
+    color: #071b3b;
+  }
+
+  #col-full-180 .lmctOfferExplanation {
+    margin: 20px 0 0;
+  }
+
+  #col-full-180 .lmctOfferExplanation strong {
+    color: #071b3b;
+  }
+
+  #col-full-180 .lmctOfferTerms {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #dce9f2;
+  }
+
+  #col-full-180 .lmctOfferTerms summary {
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  #col-full-180 .lmctOfferTerms p {
+    margin: 10px 0 0;
+  }
+
+  #col-full-180 .lmctOfferTerms a {
+    color: #0877cb;
+    text-decoration: underline;
+  }
+
+  #col-full-180 .lmctBillingNotice {
+    display: block;
+    margin-top: 8px;
+    color: #214563;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+</style>
+
+<script>
+  (function () {
+    "use strict";
+
+    const CONFIG = {
+      formSelector: "#col-full-180 #tmp_order2step-49594",
+      openingLabel: "late December 2026",
+      disclaimerUrl: "https://lmctplus.com/terms-and-conditions/#13-giveaway-disclaimers-196",
+    };
+
+    function init() {
+      const form = document.querySelector(CONFIG.formSelector);
+      if (!form) return false;
+
+      const step = form.querySelector(".o2step_step1");
+      const buttonWrap = step && step.querySelector(".order2stepbutton");
+
+      // Remove outdated membership notices.
+      form.querySelectorAll(".lmctExistingMemberNotice, .lmctMemberCheckMessage").forEach((el) => el.remove());
+
+      // Offer explanation.
+      if (buttonWrap && !step.querySelector(".lmctOfferExplanation")) {
+        const explanation = document.createElement("p");
+
+        explanation.className = "lmctOfferExplanation";
+        explanation.innerHTML =
+          "Secure your LMCT+ Petrol Gold Coast presale offer today. " +
+          "Your selected membership is <strong>charged at checkout</strong>, " +
+          "your access starts immediately, and the pre-opening period is included at no extra cost. " +
+          "Receive <strong>$50 in launch fuel credit</strong> with the $99 membership " +
+          "or <strong>$100 in launch fuel credit</strong> with the $199 membership.";
+
+        buttonWrap.before(explanation);
+      }
+
+      // Display offer notices on both checkout steps.
+      form.querySelectorAll(".order2stepbutton, .order2stepbuttonOrder").forEach((wrap) => {
+        if (wrap.nextElementSibling && wrap.nextElementSibling.classList.contains("lmctOfferNote")) return;
+
+        const note = document.createElement("p");
+        note.className = "lmctOfferNote";
+
+        const title = document.createElement("strong");
+        title.textContent = "Gold Coast VIP presale offer.";
+
+        const billingNotice = document.createElement("span");
+        billingNotice.className = "lmctBillingNotice";
+        billingNotice.textContent =
+          "Your selected A$99 or A$199 membership fee is charged today and access starts immediately. " +
+          "Your first renewal is scheduled for 12 months after the official station opening date, expected in December 2027.";
+
+        note.append(title, document.createElement("br"), "Our new petrol station is expected to open in " + CONFIG.openingLabel + ".", billingNotice);
+
+        wrap.after(note);
+      });
+
+      // Expandable offer terms.
+      if (!form.querySelector(".lmctOfferTerms")) {
+        const terms = document.createElement("details");
+        terms.className = "lmctOfferTerms";
+
+        const summary = document.createElement("summary");
+        summary.textContent = "Launch offer terms";
+        terms.append(summary);
+
+        [
+          "This promotional offer applies to the new LMCT+ Petrol Gold Coast station.",
+
+          "The A$99 annual membership includes A$50 in bonus fuel credit. The A$199 annual membership includes A$100 in bonus fuel credit.",
+
+          "Your selected A$99 or A$199 membership fee is charged when you complete checkout, and membership access begins immediately.",
+
+          "The period between joining and the official Gold Coast station opening is included at no extra cost.",
+
+          "Your first renewal is scheduled for 12 months after the official Gold Coast station opening date. Based on the expected opening, renewal is expected in December 2027.",
+
+          "The exact renewal date depends on the confirmed station opening date. After the first renewal, your membership will continue annually unless cancelled in accordance with the applicable membership terms.",
+
+          "Fuel credit redemption is subject to the applicable launch offer terms and station availability.",
+
+          "Giveaway eligibility and entry entitlements depend on your selected membership and the applicable promotion terms.",
+
+          "The expected station opening date is subject to change.",
+
+          "Your rights under Australian Consumer Law remain unaffected.",
+        ].forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          terms.append(p);
+        });
+
+        const links = document.createElement("p");
+
+        links.innerHTML = '<a href="' + CONFIG.disclaimerUrl + '" target="_blank" rel="noopener noreferrer">' + "View Giveaway Entry Disclaimer</a><br>";
+
+        terms.append(links);
+        form.append(terms);
+      }
+
+      return true;
+    }
+
+    function start() {
+      init();
+
+      const observer = new MutationObserver(() => {
+        init();
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start, {
+        once: true,
+      });
+    } else {
+      start();
+    }
+  })();
+</script>
+<!-- END GOLD COAST PETROL CHECKOUT OFFER -->

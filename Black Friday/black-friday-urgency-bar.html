@@ -1,0 +1,529 @@
+<!--
+  LMCT+ BLACK FRIDAY CONTEXT BAR
+  Paste this entire file into one ClickFunnels Custom JS / HTML element.
+
+  It supports:
+  - black-friday-offer-2.html section IDs
+  - ClickFunnels sections whose data-title contains the configured title
+  - delayed ClickFunnels rendering and separate desktop/mobile sections
+
+  ANIMATED EDITION: loading-bar fill-up on load, breathing fill, moving stripes, light sweep,
+  pulsing yellow edge, shaking icons and a "smash-in" text change as the visitor scrolls.
+  Animations switch off for visitors who prefer reduced motion and when the offer has closed.
+
+  Campaign close: 30 November 2026, 8:00 PM AEDT (09:00 UTC).
+  Edit END_TS or MESSAGES in the script if the campaign details change.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+
+<style>
+  .bfuRoot,
+  .bfuRoot * {
+    box-sizing: border-box;
+  }
+
+  .bfuRoot {
+    --bfu-fill: 48%;
+    --bfu-yellow: #ffd400;
+    width: 100%;
+    margin: 0;
+    color: #fff;
+    font-family: "Montserrat", Arial, sans-serif;
+  }
+
+  .bfuWrap {
+    position: relative;
+    width: 100%;
+    min-height: 58px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--bfu-yellow);
+    background: #090909;
+    box-shadow:
+      0 8px 26px rgba(0, 0, 0, 0.3),
+      0 0 22px rgba(190, 0, 0, 0.22);
+    z-index: 1;
+  }
+
+  .bfuFill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--bfu-fill);
+    overflow: hidden;
+    background: linear-gradient(90deg, #710000, #be0000 55%, #e21a1a);
+    transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation:
+      bfuFillUp 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      bfuBreathe 2.6s ease-in-out 2.4s infinite;
+  }
+
+  .bfuFill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(0, 0, 0, 0.14) 8px 16px);
+    background-size: 22.6px 100%;
+    animation: bfuStripeMove 0.8s linear infinite;
+  }
+
+  /* Light sweep running across the fill */
+  .bfuShimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.1) 60%, transparent 100%);
+    animation: bfuShimmer 2.5s ease-in-out 1s infinite;
+  }
+
+  .bfuFill::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 3px;
+    background: var(--bfu-yellow);
+    box-shadow: 0 0 14px rgba(255, 212, 0, 0.7);
+    animation: bfuEdgePulse 1.2s ease-in-out infinite;
+  }
+
+  .bfuInner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    width: min(100%, 1120px);
+    min-height: 58px;
+    margin: 0 auto;
+    padding: 12px 20px;
+  }
+
+  .bfuIcon {
+    flex: 0 0 auto;
+    color: var(--bfu-yellow);
+    font-size: 19px;
+    line-height: 1;
+    filter: drop-shadow(0 0 5px rgba(255, 212, 0, 0.35));
+    display: inline-block;
+    transform-origin: center;
+    animation: bfuIconShake 0.55s ease-in-out infinite;
+  }
+
+  .bfuText {
+    min-width: 0;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(15px, 2.15vw, 25px);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: 0.045em;
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    transform-origin: center center;
+    will-change: transform, opacity, filter;
+    animation: bfuTextGlow 1.4s ease-in-out infinite;
+  }
+
+  .bfuText.is-changing {
+    animation:
+      bfuSmashIn 0.42s cubic-bezier(0.18, 1.35, 0.35, 1) both,
+      bfuTextGlow 1.4s ease-in-out 0.42s infinite;
+  }
+
+  .bfuRoot.is-ended .bfuFill {
+    background: linear-gradient(90deg, #3c3c3c, #606060);
+  }
+
+  .bfuRoot.is-ended .bfuIcon {
+    color: #d6d6d6;
+    filter: none;
+  }
+
+  .bfuRoot.is-ended .bfuFill,
+  .bfuRoot.is-ended .bfuFill::before,
+  .bfuRoot.is-ended .bfuFill::after,
+  .bfuRoot.is-ended .bfuShimmer,
+  .bfuRoot.is-ended .bfuIcon,
+  .bfuRoot.is-ended .bfuText {
+    animation: none;
+  }
+
+  .bfuSrOnly {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* Loading-bar fill on first paint (width then returns to the section's fill, which still eases between sections) */
+  @keyframes bfuFillUp {
+    0% {
+      width: 0%;
+    }
+    100% {
+      width: var(--bfu-fill);
+    }
+  }
+
+  @keyframes bfuBreathe {
+    0%,
+    100% {
+      filter: brightness(1);
+    }
+    50% {
+      filter: brightness(1.18);
+    }
+  }
+
+  @keyframes bfuStripeMove {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 22.6px 0;
+    }
+  }
+
+  @keyframes bfuShimmer {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 200%;
+    }
+  }
+
+  @keyframes bfuEdgePulse {
+    0%,
+    100% {
+      opacity: 0.65;
+      box-shadow: 0 0 10px rgba(255, 212, 0, 0.5);
+    }
+    50% {
+      opacity: 1;
+      box-shadow: 0 0 20px 3px rgba(255, 212, 0, 0.85);
+    }
+  }
+
+  @keyframes bfuIconShake {
+    0%,
+    100% {
+      transform: rotate(-8deg) scale(1);
+    }
+    25% {
+      transform: rotate(6deg) scale(1.08);
+    }
+    50% {
+      transform: rotate(-4deg) scale(1);
+    }
+    75% {
+      transform: rotate(8deg) scale(1.08);
+    }
+  }
+
+  @keyframes bfuTextGlow {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  /* Text change: slams in from big and blurry with a yellow/red flash */
+  @keyframes bfuSmashIn {
+    0% {
+      opacity: 0;
+      transform: scale(2.2) translateY(-16px);
+      filter: blur(4px);
+      text-shadow: 0 0 0 rgba(255, 212, 0, 0);
+    }
+    45% {
+      opacity: 1;
+      transform: scale(0.88) translateY(2px);
+      filter: blur(0);
+      text-shadow:
+        0 0 18px rgba(255, 212, 0, 0.95),
+        0 0 34px rgba(255, 0, 0, 0.85);
+    }
+    68% {
+      transform: scale(1.1) translateY(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+      text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.5),
+        0 0 16px rgba(255, 212, 0, 0.3);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .bfuWrap,
+    .bfuInner {
+      min-height: 54px;
+    }
+
+    .bfuInner {
+      gap: 7px;
+      padding: 10px 11px;
+    }
+
+    .bfuIcon {
+      font-size: 15px;
+    }
+
+    .bfuText {
+      font-size: clamp(13px, 4.15vw, 17px);
+      letter-spacing: 0.025em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bfuFill,
+    .bfuFill::before,
+    .bfuFill::after,
+    .bfuShimmer,
+    .bfuIcon,
+    .bfuText,
+    .bfuText.is-changing {
+      animation: none;
+    }
+
+    .bfuFill {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="bfuRoot" id="bfuRoot" role="region" aria-label="Black Friday offer update">
+  <p class="bfuSrOnly">The LMCT+ Black Friday offer closes 30 November 2026 at 8:00 PM AEDT.</p>
+  <div class="bfuWrap" aria-hidden="true">
+    <div class="bfuFill"><span class="bfuShimmer"></span></div>
+    <div class="bfuInner">
+      <span class="bfuIcon">&#9889;</span>
+      <p class="bfuText" id="bfuText">CLOSES 30 NOV &bull; 8PM AEDT</p>
+      <span class="bfuIcon">&#9889;</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    "use strict";
+
+    /* ================= CAMPAIGN CONFIG ================= */
+    var END_TS = Date.parse("2026-11-30T09:00:00Z"); // 30 Nov 2026, 8:00 PM AEDT
+    var ENDED_TEXT = "BLACK FRIDAY OFFER HAS CLOSED";
+
+    /*
+      titles: words matched inside ClickFunnels data-title attributes
+      sels: selectors used by black-friday-offer-2.html
+      text: short section-specific copy
+      fill: visual page-progress state, not a countdown percentage
+    */
+    var MESSAGES = [
+      { titles: ["Hero"], sels: ["#top", "header.bf-hero"], text: "ONE PACKAGE. FIVE DRAWS.", fill: "54%" },
+      { titles: ["Packages"], sels: ["#packages"], text: "PICK A PACKAGE. ENTER ALL FIVE.", fill: "64%" },
+      { titles: ["GiveawayDetails"], sels: ["#prizes"], text: "FIVE PRIZES. FIVE DRAWS.", fill: "73%" },
+      { titles: ["CarDetails"], sels: ["#bfCL"], text: "WIN THE PRIZE OR CHOOSE CASH.", fill: "81%" },
+      { titles: ["CashDetails"], sels: [], text: "PRIZE OR CASH — YOU CHOOSE.", fill: "85%" },
+      { titles: ["Proof"], sels: ['section[aria-labelledby="bf-proof-t"]'], text: "1,000+ WINNERS. $160M+ GIVEN.", fill: "89%" },
+      { titles: ["Winners"], sels: ['section[aria-labelledby="bf-win-t"]'], text: "REAL PEOPLE. REAL WINS.", fill: "92%" },
+      { titles: ["FAQ"], sels: ["#faq"], text: "QUESTIONS? START HERE.", fill: "95%" },
+      { titles: ["FinalCTA"], sels: ['section[aria-labelledby="bf-final-t"]'], text: "FINAL CALL: CLOSES 8PM AEDT.", fill: "98%" },
+      { titles: ["Footer"], sels: ["footer.bf-foot"], text: "BLACK FRIDAY CLOSES 8PM AEDT.", fill: "99%" },
+    ];
+    /* =================================================== */
+
+    var tries = 0;
+
+    function normalize(value) {
+      return String(value || "")
+        .toLowerCase()
+        .replace(/[\s_-]+/g, "");
+    }
+
+    function isShown(element) {
+      if (!element || !element.isConnected) return false;
+      var rect = element.getBoundingClientRect();
+      var style = window.getComputedStyle(element);
+      return rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden";
+    }
+
+    function addUnique(list, element) {
+      if (element && list.indexOf(element) === -1) list.push(element);
+    }
+
+    function collectItems() {
+      var titled = Array.prototype.slice.call(document.querySelectorAll("[data-title]"));
+
+      return MESSAGES.map(function (message) {
+        var elements = [];
+
+        message.titles.forEach(function (word) {
+          var target = normalize(word);
+          titled.forEach(function (element) {
+            if (normalize(element.getAttribute("data-title")).indexOf(target) !== -1) addUnique(elements, element);
+          });
+        });
+
+        message.sels.forEach(function (selector) {
+          try {
+            Array.prototype.forEach.call(document.querySelectorAll(selector), function (element) {
+              addUnique(elements, element);
+            });
+          } catch (_) {
+            /* Ignore a malformed optional selector rather than breaking the bar. */
+          }
+        });
+
+        return { text: message.text, fill: message.fill, elements: elements };
+      }).filter(function (item) {
+        return item.elements.length > 0;
+      });
+    }
+
+    function pickActive(tops, triggerY, atBottom) {
+      var passed = -1;
+      var passedTop = -Infinity;
+      var nearest = -1;
+      var nearestTop = Infinity;
+      var lowest = -1;
+      var lowestTop = -Infinity;
+
+      tops.forEach(function (top, index) {
+        if (top === null) return;
+        if (top <= triggerY && top > passedTop) {
+          passed = index;
+          passedTop = top;
+        }
+        if (top < nearestTop) {
+          nearest = index;
+          nearestTop = top;
+        }
+        if (top > lowestTop) {
+          lowest = index;
+          lowestTop = top;
+        }
+      });
+
+      if (atBottom && lowest !== -1) return lowest;
+      return passed !== -1 ? passed : nearest;
+    }
+
+    function boot() {
+      var root = document.getElementById("bfuRoot");
+      var text = document.getElementById("bfuText");
+
+      if (!root || !text) return;
+      if (root.getAttribute("data-bfu-ready") === "true") return;
+
+      var items = collectItems();
+      if (!items.length && tries < 40) {
+        tries += 1;
+        window.setTimeout(boot, 250);
+        return;
+      }
+
+      root.setAttribute("data-bfu-ready", "true");
+
+      var currentText = text.textContent;
+      var animationFrame = 0;
+      var scrollFrame = 0;
+      var collectTimer = 0;
+
+      function setBanner(nextText, nextFill, ended) {
+        root.style.setProperty("--bfu-fill", nextFill);
+        root.classList.toggle("is-ended", !!ended);
+        if (currentText === nextText) return;
+
+        currentText = nextText;
+        window.cancelAnimationFrame(animationFrame);
+        text.classList.remove("is-changing");
+        text.textContent = nextText;
+        animationFrame = window.requestAnimationFrame(function () {
+          text.classList.add("is-changing");
+        });
+      }
+
+      function update() {
+        if (Date.now() >= END_TS) {
+          setBanner(ENDED_TEXT, "100%", true);
+          return;
+        }
+
+        var tops = items.map(function (item) {
+          for (var i = 0; i < item.elements.length; i += 1) {
+            if (isShown(item.elements[i])) return item.elements[i].getBoundingClientRect().top;
+          }
+          return null;
+        });
+
+        var documentElement = document.documentElement;
+        var scrollTop = window.pageYOffset || documentElement.scrollTop || 0;
+        var atBottom = window.innerHeight + scrollTop >= documentElement.scrollHeight - 4;
+        var activeIndex = pickActive(tops, window.innerHeight * 0.42, atBottom);
+
+        if (activeIndex !== -1) setBanner(items[activeIndex].text, items[activeIndex].fill, false);
+      }
+
+      function requestUpdate() {
+        if (scrollFrame) return;
+        scrollFrame = window.requestAnimationFrame(function () {
+          scrollFrame = 0;
+          update();
+        });
+      }
+
+      function recollect() {
+        window.clearTimeout(collectTimer);
+        collectTimer = window.setTimeout(function () {
+          items = collectItems();
+          requestUpdate();
+        }, 120);
+      }
+
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate);
+      window.addEventListener("orientationchange", requestUpdate);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) requestUpdate();
+      });
+
+      if ("MutationObserver" in window && document.body) {
+        var observer = new MutationObserver(function (mutations) {
+          var pageChanged = mutations.some(function (mutation) {
+            return !root.contains(mutation.target);
+          });
+          if (pageChanged) recollect();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+        window.setTimeout(function () {
+          observer.disconnect();
+        }, 15000);
+      }
+
+      var untilClose = END_TS - Date.now();
+      if (untilClose > 0) window.setTimeout(requestUpdate, Math.min(untilClose + 1000, 2147483647));
+
+      update();
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+    else boot();
+  })();
+</script>
