@@ -674,17 +674,13 @@
       }
 
       const access = readSelectedPackage();
-      if (!access) {
-        return '<p class="lmctGeoNote">Access duration depends on the selected package. Participating locations and terms apply.</p>';
-      }
-
-      const duration = `<strong>${access.duration}</strong>`;
+      const title = access ? `Your ${access.label} package includes` : "Package benefits";
       return `
-        <h3 class="lmctGeoAccessTitle">Your ${access.label} package includes</h3>
+        <h3 class="lmctGeoAccessTitle">${title}</h3>
         <ul class="lmctGeoBenefits">
-          <li>${duration} access to the LMCT+ Supermarkets</li>
-          <li>${duration} access to the LMCT+ Petrol Stations</li>
-          <li>${duration} access to 2,000+ Partner Discounts</li>
+          <li>Access to LMCT+ Supermarkets</li>
+          <li>Access to LMCT+ Petrol Stations</li>
+          <li>Access to 2,000+ Partner Discounts</li>
         </ul>
         <p class="lmctGeoNote">Participating locations and terms apply.</p>`;
     }

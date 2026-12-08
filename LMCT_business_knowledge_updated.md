@@ -1,6 +1,6 @@
 # LMCT+ business knowledge and offer audit
 
-Reviewed: 20 October 2026. Status: website-derived working reference; unresolved claims require business confirmation.
+Updated: 7 December 2026. Internal working reference incorporating official published sources and Ali Sanati's business confirmations. Remaining conflicts are explicitly flagged for the team; this is not a replacement for approved promotion terms.
 
 ## Scope and evidence
 
@@ -14,8 +14,14 @@ Sources:
 - S4 — [Membership](https://lmctplus.com/membership/)
 - S5 — [General terms](https://lmctplus.com/terms-and-conditions/). Page describes itself as a source snapshot migrated on 10 August 2026; this is not independent proof that every provision is current.
 - S6 — [Membership terms](https://lmctplus.com/membership-terms-conditions/)
+- S7 — [Fuel Saver terms](https://saver.lmctplus.com/terms), version 2.0, effective April 2025.
+- S8 — [Saver signup](https://saver.lmctplus.com/sign-up).
+- S9 — Internal business knowledge supplied 2 December 2026 (app Help, team messages and draft SA promotion terms).
+- S10 — Ali Sanati's direct business confirmations, 4 December 2026.
+- S11 — [QLD funnel assets and context, updated 25 November 2026](https://chatgpt.com/library?file_id=libfile_c939734581e88191aa57c82d309919fd&account_id=personal), supplied by Ali.
+- S12 — Ali's direct confirmations, 7 December 2026: Deer Park is the only currently operational LMCT+ supermarket; Gold Coast petrol is still coming soon; brand colours, typefaces and one-off package pricing distinctions confirmed.
 
-Classification: OBSERVED means explicitly published, not independently verified operationally. INFERRED means analysis of the business model. CONFLICT means inconsistent published claims. UNKNOWN means the reviewed material does not establish the answer.
+Classification: CONFIRMED means supported by official sources or direct internal confirmation (identify which); OBSERVED means explicitly published, not independently verified operationally; TEAM means internal guidance; INFERRED means analysis; CONFLICT means inconsistent claims; UNKNOWN means evidence is insufficient. Internal confirmations govern working knowledge but do not amend published legal terms.
 
 ## 1. Business model
 
@@ -26,7 +32,7 @@ Classification: OBSERVED means explicitly published, not independently verified 
 | Commercial component | What the pages establish | Sources |
 |---|---|---|
 | Loyalty subscriptions | Entry, Premium and Elite; monthly and yearly options. Ongoing debits until cancellation/termination are stated in membership terms. | S4; S6 §12 |
-| Saver subscriptions/packages | Everyday Saver and Saver + Win are annual-only on home/fuel; a differently described Petrol Saver appears on membership. Product identity is unresolved. | S1, S2, S4 |
+| Saver subscriptions/packages | Everyday Saver is a standalone annual $99 product; Saver + Win is the $199 yearly Entry membership, sometimes bundled with promotional credit. The $99.99 Petrol Saver listing remains inconsistent. | S1, S2, S4, S7–S10 |
 | One-off packages | Time-limited platform access; promotional entries tied to the official campaign link used. | S6 §§4–10 |
 | Fuel and retail | Membership connects to fuel-site pricing and grocery shopping; actual retail margins and ownership arrangements are not disclosed. | S2, S3 |
 | Merchandise | Store links and tier-specific merchandise discounts. | S1, S4 |
@@ -48,6 +54,7 @@ Amounts shown are dollars; S6 §36 specifies Australian dollars for those terms.
 | Merchandise discount | 15% | 20% | 25% | S4, S6 §13 |
 | Fuel fill frequency | One per 48 hours | One per 24 hours | Unlimited fills | S2 FAQ |
 | Fuel-site in-store discount | 5% | 7.5% | 10% | S2 |
+| Fuel-site in-store giveaway entries per $20 | 1 | 5 | 15 | S9 app Help |
 | Coffee price explicitly shown | Not stated | $3 | $1 | S2 |
 | Coffee loyalty reward | 10th free | 7th free | 5th free | S4, S6 §13 |
 | Coins per 50 L | 1 | 5 | 15 | S4, S6 §13 |
@@ -62,23 +69,43 @@ Important interpretation rules:
 - S2's live price board is for Preston only and warns that prices can change. Do not store a displayed pump price as a standing benefit.
 - The reviewed pages do not define a fill's maximum volume, vehicle restrictions, whether 50 L can accumulate across purchases, or how fractional qualifying volumes are treated.
 - Discounted coffee prices and nth-coffee-free rewards may coexist. Their different descriptions are a clarification gap, not proof of contradiction.
-- Annual entry figures and charts are published, but annual issuance, renewal and tier-change mechanics are not fully reconciled by the monthly-oriented policy. Do not invent an annual accrual algorithm.
+- CONFIRMED (S10): yearly members receive the full 12/60/120 accumulating entries upon payment of their first annual invoice, and another 12/60/120 on each subsequent paid annual invoice at the applicable tier. They do not accrue the annual allocation in monthly instalments. Example: an unchanged Elite annual membership has 120 after its first paid invoice and 240 after the second paid invoice.
+- CONFIRMED (S10): upgrading does not retroactively recalculate previous membership months at the higher tier's rate. Do not infer downgrade, proration or annual mid-cycle upgrade mechanics; those details remain unknown.
 
-## 3. Saver offers: keep separate pending confirmation
+## 3. Saver and Saver + Win offers
 
 | Published label | Price | Stated inclusions | Source |
 |---|---:|---|---|
 | Everyday Saver | $99/year | Fuel and grocery member pricing; no bulk purchasing requirement; annual-only billing | S1, S2 |
-| Saver + Win | $199/year | Everyday Saver benefits, 12 bonus entries into each major giveaway and discounts at 2,000+ partners | S2 selected tab |
+| Saver + Win (Save + Win / Save & Win) | $199/year | Same membership as yearly Entry; standard Entry benefits and accumulating entries. Some campaigns include additional location-specific credit. | S2, S8, S10 |
 | Petrol Saver Membership | $99.99/year | Fuel discounts; location-dependent; no additional benefit in its expanded inclusions | S4 |
 
-Do not automatically merge Everyday Saver and Petrol Saver. They share a signup destination, but the reviewed pages do not explicitly establish equivalence. Likewise, Saver + Win and annual Entry both cost $199, but no reviewed statement makes them the same SKU. Saver entry accumulation, partner access percentage, fuel frequency, renewal rules and upgrade mapping remain unresolved.
+CONFIRMED: Everyday Saver costs $99 annually under S7 and the Saver checkout offer; the $99.99 Petrol Saver listing on S4 remains a published discrepancy and exact catalogue naming should be checked. S7 limits benefits to participating outlets and provides annual automatic renewal unless cancelled at least 24 hours before renewal. Everyday Saver has no ordinary fuel or in-store giveaway entries and no tier-based fuel-site in-store percentage discount (S9); separate promotional terms can grant exceptions. Fuel and grocery member pricing is distinct from convenience-store discounts.
+
+CONFIRMED (S10): Saver + Win is the yearly Entry membership, not a separate loyalty tier. Some Saver + Win campaigns add $100 free fuel credit for petrol or $100 free groceries credit for supermarket offers. Credit is a campaign-specific incentive, not an automatic permanent inclusion. Only advertise the credit when that campaign's brief confirms it. Entry's standard reward rates apply subject to location and campaign eligibility.
 
 The words indicating unlimited savings are not sufficient to establish unlimited fills or unlimited litres for Saver.
 
 ## 4. Markets
 
-S3 presents supermarkets as forthcoming, with in-store and online shopping, member grocery pricing and possible coins, XP and giveaway entries on eligible purchases. It does not give a launch date, delivery area, store address, earning rate, minimum spend, redemption value or comprehensive exclusions. S1's markets FAQ also describes a future nationwide rollout.
+CONFIRMED (S11–S12): LMCT+ Market Deer Park is open and is currently the only operational LMCT+ supermarket. Additional supermarkets are a future expansion, not open locations. The earlier S1/S3 website wording describing supermarkets as forthcoming is outdated for Deer Park. Online delivery coverage, grocery reward rates, minimum spend and exclusions remain unconfirmed.
+
+### Location register
+
+| Location | Type | Address | Status / evidence |
+|---|---|---|---|
+| Edwardstown, SA | Petrol | 1112 South Road, Edwardstown SA 5039 (corner of Daws Road) | Operating, S11 |
+| Preston, VIC | Petrol | 343–349 Plenty Road, Preston VIC 3072 | Operating, S11 |
+| Deer Park, VIC | Supermarket | 10/8 Hatchlands Dr, Deer Park VIC 3023 | Operating; only open supermarket, S12 |
+| Gold Coast, QLD | Petrol | Exact address not supplied | Confirmed coming soon as of 7 Dec (S12); opening date and approval status not confirmed. |
+
+Location coordinates (S11): Edwardstown −34.9924211, 138.5744227; Preston −37.7407995, 145.0096396; Deer Park −37.7777577, 144.7559559. For location-specific funnels, show the nearest relevant operating location; the November brief's fallback is to show all three operating locations if location is unknown or distant. Recheck the list before publication. Do not portray Preston or Edwardstown footage as Gold Coast footage.
+
+### Fuel and market funnel asset reference
+
+S11 contains location photos, map links, Petrol/Market logos, media logos, five Preston videos, one media montage, four member testimonial videos and nine savings photos. Reuse these for location-specific social proof with accurate labels; verify any quoted savings and current usage rights. The dated Preston statistics in S11 are not standing promises. S11 also supplies station-specific price endpoints (EDW and PRE, cents/litre); the main website price board remains Preston. The savings leaderboard is not station-specific; do not publish member names without permission.
+
+CONFIRMED (S12): Petrol uses a blue-led colour palette; Market uses a lime-green-led palette. S11 supplies Petrol light blue `#51BCF4` and navy `#05162A`, and Market lime `#A4E045`. Giveaway funnels use Montserrat; websites and non-giveaway landing pages use Barlow Semi Condensed for headings and Jost for body text. These are distinct design systems; refer to section 9 for website-specific tokens.
 
 The Get Early Access CTA goes to the Saver signup route; it is not evidence that a free waitlist is being offered. No form was submitted and the destination checkout was not audited.
 
@@ -87,10 +114,12 @@ S5's market price-beat section describes a conditional 10% reduction from a veri
 ## 5. Membership and promotion rules
 
 - Loyalty subscriptions continue until cancelled/terminated. Trials and sign-up bonuses have their own conditions; S6 §27 describes charging after a trial unless cancelled.
-- S6 distinguishes one-off access packages from loyalty. Listed access periods: Newbie 1 day; Entry/Starter 2 days; Bronze 7 days; Silver 28 days; Gold 182 days; Platinum 365 days. Prices and campaign entry counts are not established by that table.
+- CONFIRMED (S12): Standard giveaway one-off packages start at A$10 (Entry package). Starter one-off packages start at A$1. Neither is a recurring loyalty membership. Standard funnel examples from S11: Entry A$10, Bronze A$30, Silver A$100, Gold A$200, Platinum A$500; confirm the campaign-specific offer before reuse. Do not confuse one-off Entry with recurring Entry membership.
+- S6 distinguishes one-off access packages from loyalty. Listed access periods: Newbie 1 day; Entry/Starter 2 days; Bronze 7 days; Silver 28 days; Gold 182 days; Platinum 365 days. The published Entry/Starter label groups names that current marketing distinguishes; the precise access period of the A$1 Starter offer needs confirmation. Do not infer its duration or promotional entry quantity from its price.
 - One-off access days can accumulate. Where both loyalty and one-off access exist, one-off days are used after loyalty ends. S6 §§6–7.
 - One-off promotional entries apply to the specific promotion associated with the official purchase link and promotion period, not every promotion. S6 §§8–10.
-- Loyalty accumulation is described in terms of continuous membership and current tier, but its worked example conflicts with the stated rate. Treat the algorithm as disputed. S6 §§13,15.
+- Monthly loyalty entries accumulate during continuous membership at the stated tier rates; S10 confirms an upgrade does not retrospectively increase previously earned months. S6 §15's inconsistent example and current-tier wording should be corrected. Exact downgrade/mid-cycle calculations remain unconfirmed.
+- CONFIRMED (S10): accumulated entry recovery window after cancellation is six months. S5 §7 still specifies 30 days while S6 §25 specifies 181 days for benefits (excluding Coins); legal wording needs alignment. Do not equate six calendar months to an exact day count without confirmation.
 - Membership terms list milestone bonuses: 5 entries at six months; 10 at subsequent six-month milestones, for one selected promotion, claimed through support with proof. Do not assume automatic application. S6 §18.
 - Tier-change requests take effect next billing cycle according to S6 §19. Annual proration and other implementation details are not established here.
 - S5 describes account eligibility as 18+. S6 describes Australian-resident promotional eligibility with employee/family exclusions and jurisdictional restrictions. Individual promotion terms still govern eligibility; do not promise universal entry eligibility.
@@ -103,19 +132,19 @@ S5's market price-beat section describes a conditional 10% reduction from a veri
 |---|---|---|---|
 | C01 | High — price/product mismatch | Everyday Saver is $99 on S1/S2; Petrol Saver is $99.99 on S4, sharing a signup route. | Confirm current SKU names, price and whether these are distinct products. |
 | C02 | High — entitlement mismatch | S1/S2 Saver includes groceries; S4 Petrol Saver lists fuel only. Saver + Win is missing from S4's plan comparison. | Publish one complete product catalogue with inclusion mappings. |
-| C03 | High — availability tension | S1/S2 sell immediate access with grocery benefits; S3 and S1 FAQ say supermarkets are coming. | Separate currently operating sites from future rollout, and state when purchased grocery benefits can be used. |
+| C03 | Internally resolved; outdated public copy | S3 and S1 FAQ say supermarkets are coming. | S12 confirms Deer Park is the only operating supermarket. Other sites are future rollout; confirm delivery and location-specific entitlements separately. |
 | C04 | High — scope mismatch | S2 introduction describes Saver + Win entries for every giveaway; its detailed tab limits them to major giveaways. | Define major, mini and fuel-listed promotions and use those labels consistently. |
-| C05 | High — retention conflict | S5 §7 allows entry-history syncing with a new subscription within 30 days; S6 §25 says benefits retained upon re-subscription within 181 days, excluding Coins. | Confirm operative restoration policy, effective date and scope. |
+| C05 | Internally resolved; public conflict | S5 §7 says 30 days; S6 §25 says 181 days. | S10 confirms six months for entry recovery; reconcile published wording and exact cutoff. |
 | C06 | High — payment-retry conflict | S5 §7: four attempts including manual attempts, seven-day intervals, 21-day grace. S6 §24: four further attempts, five-day intervals over 15 days, then refers to four attempts total. | Confirm actual billing schedule and repair both cross-document and internal wording. |
-| C07 | High — entry calculation conflict | S6 §13 gives Premium 5 accumulating entries/month. §15's example gives 16 at four months and 21 at six months after tier changes; its prose says current tier applies to the whole continuous tenure. | Confirm calculation from business/backend owners; replace the example. Five times four is 20, not 16. |
+| C07 | Partially resolved; public conflict | S6 §15 has inconsistent tier-change examples and describes retrospective calculation. | S10 confirms upgrades do not retroactively recalculate previous months. Correct the public example; confirm downgrade/mid-cycle mechanics before promising them. |
 | C08 | High — unconditional duration claim | S4 says entries never expire; S5 §7 says cancellation forfeits accumulated entries for future promotions and describes limited restoration. | Qualify the claim by membership status and confirm restoration rules. |
 | C09 | Medium — cancellation timing unclear | S6 §21 says cancellation is immediate; S5 §§5,7 direct customers to cancel at the billing-period end. Marketing says cancel anytime. | Specify cancellation request time, access-end time, payment stop time and refund effect separately. |
 | C10 | Medium — advertised savings mismatch | S1 displays 15% annual saving. Listed annual prices versus twelve monthly payments calculate to about 17.04%, 16.82% and 16.74%. | Confirm intended baseline; use a consistent percentage or exact dollar saving. |
-| C11 | Medium — two $199 products | Saver + Win and annual Entry have equal advertised prices but different descriptions and checkout routes. | Provide a side-by-side comparison; do not assume equivalence. |
+| C11 | Resolved | Saver + Win and annual Entry have different marketing descriptions. | S10 confirms they are the same membership; selected offers add campaign-specific credits. |
 | C12 | Medium — reward terminology gap | S4 labels 1/5/15 as giveaways per 50 L; S6 describes bonus entries into fuel-listed giveaways. | Name entry quantities and the eligible promotion set explicitly. |
 | C13 | Medium — offer conditions absent | S1 popup advertises 50% off for three months without showing eligible tiers, eligibility, code or later price in the observed dialog. | Store as a separate unverified campaign; inspect its offer terms before reuse. |
 | C14 | Medium — savings/coin claims lack inputs | S1's potential annual savings and +50 coins illustration omit enough inputs to reproduce results or establish an earning rule. | Record assumptions, qualifying spend, eligibility and whether savings are net of membership. |
-| C15 | Medium — annual policy coverage | S4 sells annual plans, while S6's loyalty tier table and accrual rules focus on monthly memberships. | Add explicit yearly renewal, cancellation, upgrade and entry issuance rules. |
+| C15 | Partially resolved | S6 focuses on monthly membership. | S10 confirms full annual entry issuance at first payment and each paid annual renewal; cancellation and mid-cycle tier changes still need clarification. |
 
 Not every omission is a contradiction. In particular, grocery availability may vary by site; coffee schemes may stack; and similarly priced plans may be distinct. The audit does not choose a winning claim without evidence.
 
@@ -130,19 +159,28 @@ Useful relationships include product HAS_BILLING_OPTION, product GRANTS_BENEFIT,
 AI operating rules:
 
 1. Read the approved business reference and campaign brief before generating copy.
-2. Keep Saver, loyalty and one-off packages distinct until an explicit product mapping is approved.
+2. Keep $99 Everyday Saver and one-off packages distinct from loyalty; map $199 Saver + Win to yearly Entry. Treat campaign credits as optional offer-specific benefits.
 3. Never translate partner-network access percentages into purchase discount percentages.
 4. Never generalize a station benefit, pump price, grocery launch or location-specific offer nationally.
 5. Keep major giveaway entries, mini entries, fuel-listed entries, Coins and EXP separate.
 6. Do not use unlimited savings to infer unlimited fuel volume/frequency.
-7. Do not promise permanent entries after cancellation or select a restoration/retry rule from conflicting policies.
+7. Internally use the confirmed six-month entry recovery window; flag conflicting public policy before customer-facing publication. Do not promise permanent entries after cancellation or invent payment-retry rules.
 8. Preserve qualifications on eligibility, actual savings, launch timing and refunds.
 9. Treat popup discounts, deadlines and multipliers as separate dated campaigns; do not promote them to permanent business rules.
 10. Do not assume a later-looking page supersedes another; require an approved rule owner/effective date when sources conflict.
 
 ## 8. Recommended next step
 
-Resolve C01–C08 with the business owner, check the actual signup/checkout SKU mapping and billing configuration, then version the approved decisions. Graphify can index this reference and source-labelled claims; it should help retrieve the conflicts, not decide which business rule is true.
+Resolve remaining gaps with the business owner, especially the public terms conflicts, exact billing retry schedule, cancellation timing, downgrade logic and participating locations. Graphify can index these source-labelled claims and internal confirmations.
+
+### SA Gold Coast waterfront home or cash promotion (campaign-specific)
+
+S9 records draft promotion terms and team guidance; S10 confirms eligibility is strictly new users, not previous or lapsed members. The $99 Everyday Saver first purchase grants five promotional entries once during the entry period; renewals, upgrades and repurchases do not qualify. Everyday Saver does not earn per-litre or per-dollar entries. The draft clauses that grant those entries to any member conflict with team guidance and require corrected approved terms before publication.
+
+- Licence: SA Major Trade Promotion T26/2164; promoter LMCT PETROLEUM EDWARDSTOWN PTY LTD (ABN 74 699 950 313), Edwardstown, SA.
+- Draft entry period: 30 November 2026, midnight ACDT, through 24 December 2026, 7:30 PM ACDT (8 PM AEDT); draw 7:50 PM ACDT (8:20 PM AEDT). Draft first prize: Gold Coast property approx. $2.5M or $2M cash; second $2,500 partner credit; third $1,000 partner credit. Verify final approved terms before reuse.
+- SA residents 18+, new customers only, subject to exclusions in final promotion terms. Do not apply these rules to other Saver campaigns. The app display location of the five entries, corrected terms URL and whether this offer's access extends beyond Edwardstown still need confirmation. The general Saver policy is participating outlets only.
+- Existing funnel guidance: use AEDT with accurate SA equivalence, licence and full terms link, avoid unsupported savings/chance claims, do not show property street address. ClickFunnels Classic custom HTML/JS uses native checkout; verify live IDs and campaign terms.
 
 ## 9. Visual identity and reusable funnel CSS
 
@@ -177,6 +215,8 @@ ADAPTED: Use deep blue with white CTA text. Reserve vivid/sky blue for accents o
 
 ### Typography
 
+CONFIRMED (S12): Use Montserrat for giveaway funnels. Use Barlow Semi Condensed headings and Jost body copy on the website and other landing pages. The observed website fonts below are not an instruction to replace Montserrat on giveaway funnels.
+
 | Family | Observed role | Observed treatment |
 |---|---|---|
 | **Barlow Semi Condensed** | Primary headlines, plan names, navigation and several CTA styles | Headings commonly weight 800, italic, uppercase; selected offer headings 900 |
@@ -202,7 +242,7 @@ Selected exact source typography:
 | Compact plan heading | `clamp(31px, 2.5vw, 38px)` | Barlow, 800 italic, line-height 1.06 |
 | Fuel paragraph | `clamp(16px, 1.3vw, 18px)` | Jost, line-height 1.65, max-width 650px |
 
-ADAPTED: For a compact funnel, reduce oversized homepage typography and loosen headline line-height to about 1–1.06. Use Jost body copy and Barlow headings as the default pairing; add mono labels sparingly. Inter is a valid alternative for a membership comparison, not a requirement to load every family. Keep essential billing/eligibility text at readable sizes; the website's observed 9px notes should not become a funnel default.
+ADAPTED: For a compact non-giveaway landing page, reduce oversized homepage typography and loosen headline line-height to about 1–1.06. Use Jost body copy and Barlow headings as the default pairing; add mono labels sparingly. Giveaway funnels instead use Montserrat. Inter is a valid alternative for a membership comparison, not a requirement to load every family. Keep essential billing/eligibility text at readable sizes; the website's observed 9px notes should not become a funnel default.
 
 ### Layout
 
@@ -235,6 +275,8 @@ ADAPTED: Use 16px cards, 12px inputs and pill CTAs consistently within one funne
 - **Accordions:** The starter uses native details/summary for a usable no-JavaScript FAQ. Do not style a non-interactive div to look like a control.
 
 ### ClickFunnels-ready starter
+
+The following CSS is a website-style/non-giveaway landing-page starter. For giveaway funnels retain Montserrat and the approved campaign styling.
 
 This is an ADAPTED starter using the observed palette and typography. It is not the complete website stylesheet and has not been tested inside a live ClickFunnels checkout. Every style is scoped under `.lmct-funnel`; replace that wrapper with a campaign-specific name if multiple independent blocks need isolation. Keep existing checkout selectors, scripts, IDs, tracking and query handling intact.
 
