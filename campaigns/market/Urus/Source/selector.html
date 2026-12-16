@@ -1,0 +1,32 @@
+<!-- Reusable one-off selector. Keep CF1 product inputs separate. No live IDs or popup links. -->
+<section id="lu-packages" class="lu-offer" aria-labelledby="lu-pick" data-offer>
+  <div class="lu-wrap">
+    <div class="lu-offer-title">
+      <h2 id="lu-pick">Choose your package</h2>
+      <p>{icon:shield} One payment. No auto-renewal.</p>
+    </div>
+    <fieldset aria-labelledby="lu-pick">
+      <!-- OPTIONS -->
+    </fieldset>
+    <div class="lu-order">
+      <div class="lu-recap" aria-live="polite" aria-atomic="true">
+        <b><span data-out="name">@@name</span> package <span>·</span> A$<span data-out="price">@@price</span></b>
+        <span><span data-out="entries">@@entries</span> entries into this giveaway</span>
+      </div>
+      <button class="lu-btn" type="button" data-review aria-haspopup="dialog">Review order {icon:right}</button>
+    </div>
+    <details class="lu-compare">
+      <summary>{icon:compare} Compare all benefits {icon:chevron}</summary>
+      <div class="lu-matrix">
+        <!-- ACCESS -->
+        <p>Partner access is the share of offers you can use. The discount varies by partner. Fuel, coffee and partner benefits depend on location and terms.</p>
+        <!-- TOKENS -->
+        <p><b>Giveaway entries go straight into this draw.</b> You earn rewards Tokens separately through eligible spending. One-off packages don’t add recurring promotion Tokens.</p>
+        <p>Use Tokens for extra discounts, games, giveaways, mini giveaways or the daily $1,000 cash giveaway.</p>
+      </div>
+    </details>
+    <p class="lu-eligibility">Australian residents aged 18+ only, excluding South Australia. <a href="#lu-eligibility">Check eligibility</a></p>
+    <noscript><style>.lmct-urus .lu-order,.lmct-urus .lu-show,.lmct-urus .lu-grid button>span,.lmct-urus .lu-footer .lu-logo{display:none}</style><p>This offline preview needs JavaScript to update your order summary. You can still compare every package above.</p></noscript>
+  </div>
+</section>
+<!-- End reusable selector -->

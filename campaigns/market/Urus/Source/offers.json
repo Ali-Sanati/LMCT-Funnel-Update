@@ -1,0 +1,38 @@
+[
+  {
+    "key": "entry",
+    "name": "Entry",
+    "price": 20,
+    "days": 3,
+    "entries": 2,
+    "partners": 40,
+    "discount": 5,
+    "coffee": "10th",
+    "invite": "Standard",
+    "tokens": 1
+  },
+  {
+    "key": "premium",
+    "name": "Premium",
+    "price": 50,
+    "days": 10,
+    "entries": 10,
+    "partners": 70,
+    "discount": 7.5,
+    "coffee": "7th",
+    "invite": "VIP",
+    "tokens": 5
+  },
+  {
+    "key": "elite",
+    "name": "Elite",
+    "price": 100,
+    "days": 21,
+    "entries": 30,
+    "partners": 100,
+    "discount": 10,
+    "coffee": "5th",
+    "invite": "Priority VIP",
+    "tokens": 15
+  }
+]

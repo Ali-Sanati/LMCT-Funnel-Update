@@ -1,0 +1,253 @@
+/* Scoped to .pw so it can't collide with the live page. Edit CONFIG in the script to change content. */
+.pw {
+  --ink: #0a1f44;
+  --blue: #1d6fe0;
+  --sky: #e6f0ff;
+  --line: #cfdff5;
+  --grey: #5b6b82;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  padding: clamp(64px, 8vw, 110px) 0;
+  background: radial-gradient(90% 50% at 50% 0%, #dbe9ff 0%, #0000 70%), linear-gradient(180deg, #f6f9ff 0%, #eaf2ff 100%);
+}
+.pw *,
+.pw *::before,
+.pw *::after {
+  box-sizing: border-box;
+}
+.pw :where(h2, h3, p, dl, dd) {
+  margin: 0;
+}
+.pw :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.pw-wrap {
+  width: min(92%, 1260px);
+  margin-inline: auto;
+}
+.pw-display {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.98;
+}
+
+.pw-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 44px);
+  text-align: center;
+}
+.pw-title {
+  min-width: 0;
+}
+.pw-laurel {
+  flex: none;
+  height: clamp(64px, 9vw, 128px);
+  width: auto;
+  stroke: none;
+  color: var(--blue);
+}
+.pw-laurel--r {
+  transform: scaleX(-1);
+}
+.pw .pw-tag {
+  margin: clamp(10px, 1.4vw, 18px) auto 0;
+  color: var(--grey);
+  font-size: clamp(0.62rem, 1.35vw, 0.95rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  text-transform: uppercase;
+}
+.pw-head h2 {
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  font-style: italic;
+  text-align: center;
+  transform: translateX(-0.05em);
+} /* nudge back: italic slant sits right of centre */
+.pw-head h2 span {
+  color: var(--blue);
+}
+
+/* Stats */
+.pw-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 1000px;
+  margin: clamp(40px, 5vw, 72px) auto 0;
+}
+.pw-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  text-align: center;
+}
+.pw-stats div + div {
+  border-left: 1px solid var(--line);
+}
+.pw-stats dd {
+  font:
+    clamp(2.8rem, 7vw, 5.6rem)/1 Anton,
+    Impact,
+    sans-serif;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.pw-stats dt {
+  color: var(--grey);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Marquee */
+.pw-sub {
+  margin: clamp(56px, 8vw, 96px) 0 22px;
+  text-align: center;
+}
+.pw-sub h3 {
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  font-style: italic;
+  transform: none;
+}
+.pw-sub p {
+  margin-top: 8px;
+  color: var(--grey);
+}
+.pw-sub--partners {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.pw-marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #0000, #000 7%, #000 93%, #0000);
+  mask-image: linear-gradient(90deg, #0000, #000 7%, #000 93%, #0000);
+}
+.pw-track {
+  display: flex;
+  width: max-content;
+  animation: none;
+}
+.pw-track[data-running] {
+  animation: pw-run var(--dur, 70s) linear infinite;
+}
+.pw-track--rev[data-running] {
+  animation-direction: reverse;
+}
+.pw-marquee:hover .pw-track,
+.pw-marquee:focus-within .pw-track {
+  animation-play-state: paused;
+}
+.pw-set {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+}
+.pw-card {
+  flex: none;
+  height: clamp(300px, 34vw, 440px);
+  aspect-ratio: 2 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 34px #1d6fe01f;
+}
+.pw-card img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.pw-marquee--logos .pw-set {
+  gap: 14px;
+  padding-right: 14px;
+}
+.pw-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(125px, 15vw, 200px);
+
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.pw-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 6px;
+}
+@keyframes pw-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .pw-laurel {
+    height: 52px;
+  }
+  .pw-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .pw-stats div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+}
+/* Reduced motion: no auto-scroll. The row becomes a swipeable, scrollable strip. */
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .pw-marquee {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .pw-track[data-running] {
+    animation: none;
+  }
+  .pw-card {
+    scroll-snap-align: start;
+  }
+  .pw-track [aria-hidden="true"] {
+    display: none;
+  }
+}
+.pw-marquee:focus-visible {
+  overflow-x: auto;
+  mask-image: none;
+}
+.pw-marquee:focus-visible .pw-track[data-running] {
+  animation: none;
+}
+.pw-marquee:focus-visible .pw-track [aria-hidden="true"] {
+  display: none;
+}
+@media (max-width: 380px) {
+  .pw-head h2 {
+    font-size: 2rem;
+  }
+  .pw-laurel {
+    height: 40px;
+  }
+}

@@ -1,0 +1,457 @@
+<!-- PRIZE CAROUSEL MUSTANG FASTBACK CF1 - LAZY LOADED -->
+<style>
+  .pcMustangFbWrap {
+    width: 100%;
+    background: #fff;
+    padding: 20px 0 20px;
+    font-family: "Montserrat", sans-serif;
+    text-align: center;
+  }
+  .pcMustangFbWrap * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .pcMustangFbBadge {
+    display: inline-block;
+    background: #0ea1fd;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 9px 26px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+  }
+  .pcMustangFbTitle {
+    font-size: clamp(28px, 6vw, 46px);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #111;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .pcMustangFbTitleHl {
+    color: #031b2b;
+  }
+  .pcMustangFbSpecs {
+    font-size: clamp(12px, 2.5vw, 14px);
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 8px;
+  }
+  .pcMustangFbImgWrap {
+    position: relative;
+    margin: 20px auto 0 !important;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    box-sizing: border-box;
+    /* Prevent layout shift before image loads */
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f5f5f5;
+  }
+  .pcMustangFbImgWrap img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    z-index: 2;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .pcMustangFbImgWrap img.pcMustangFbImgLoaded {
+    opacity: 1;
+  }
+  @media (max-width: 770px) {
+    .pcMustangFbImgWrap {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  .pcMustangFbYear {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -30%);
+    font-size: clamp(110px, 18vw, 220px);
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: rgba(0, 0, 0, 0.05);
+    text-transform: uppercase;
+    z-index: 0;
+    pointer-events: none;
+    margin: 0 !important;
+  }
+  .pcMustangFbControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .pcMustangFbBtn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+    padding: 0;
+    outline: none;
+  }
+  .pcMustangFbBtn:hover {
+    border-color: #111;
+    background: #111;
+  }
+  .pcMustangFbBtn:hover svg {
+    stroke: #fff;
+  }
+  .pcMustangFbBtn svg {
+    width: 17px;
+    height: 17px;
+    stroke: #333;
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s;
+  }
+  .pcMustangFbDots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .pcMustangFbDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d4d4d4;
+    transition:
+      background 0.25s,
+      width 0.25s,
+      border-radius 0.25s;
+  }
+  .pcMustangFbDotActive {
+    background: #111;
+    width: 20px;
+    border-radius: 4px;
+  }
+</style>
+<div class="pcMustangFbWrap" id="pcMustangFbSection">
+  <span class="pcMustangFbBadge">First Prize</span>
+  <h2 class="pcMustangFbTitle">LAMBORGHINI <span class="pcMustangFbTitleHl">URUS PERFORMANTE</span></h2>
+  <!--
+  <div class="pcMustangFbSpecs">
+    Whipple 3.0L Gen 5 · Twister Orange · PW500+
+  </div>
+  -->
+  <div class="pcMustangFbImgWrap" id="pcMustangFbImgWrap">
+    <p class="pcMustangFbYear"></p>
+    <img id="pcMustangFbImg" alt="Porsche Taycan" loading="lazy" decoding="async" fetchpriority="low" />
+  </div>
+  <div class="pcMustangFbControls">
+    <button class="pcMustangFbBtn" id="pcMustangFbPrev" aria-label="Previous" type="button">
+      <svg viewBox="0 0 24 24">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <div class="pcMustangFbDots" id="pcMustangFbDots"></div>
+    <button class="pcMustangFbBtn" id="pcMustangFbNext" aria-label="Next" type="button">
+      <svg viewBox="0 0 24 24">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </button>
+  </div>
+</div>
+<script>
+  (function () {
+    var pcMustangFbSlides = [
+      "https://images.clickfunnels.com/b0/45c4cb94e845fdba1cae474e758fd3/Urus-14-1-.jpg",
+      "https://images.clickfunnels.com/91/929daf9ccd4bf49b2458ee7c22a717/Urus-16-1-.jpg",
+      "https://images.clickfunnels.com/ae/6e3e7d0c1842a8a42255a902ffcac5/Full-Matt-CARBON-FIBRE-PACKAGE-Carbon-bonnet-roof-and-exterior-.jpg",
+      "https://images.clickfunnels.com/f6/42d0f4a82b4960b6a844c59bd75cde/Adrian-s-Personal-Lambo-PERSONALLY-OWNED-BY-ADRIAN-.jpg",
+      "https://images.clickfunnels.com/03/851884f39240c1a3a81f6215e056b4/Urus-34-1-.jpg",
+      "https://images.clickfunnels.com/bc/f7fc1f1bf44df790881898b3d8a2a8/Alcantara-Performance-Steering-Wheel-FULL-ALCANTARA-WHEEL-WITH-RED-MARKER-.jpg",
+      "https://images.clickfunnels.com/db/2b3d57081a425bbcfbf7382d60f40b/4-Seats-EXCLUSIVE-LUXURY-INTERIOR-Alcantara-massage-seats-and-B-O-audio-.jpg",
+      "https://images.clickfunnels.com/8d/03b8fc3cdc4a43b1c383b925b479e9/Urus-26-1-.jpg",
+      "https://images.clickfunnels.com/f5/de2a61f4c94e55a518999a0adee438/Urus-27-1-.jpg",
+      "https://images.clickfunnels.com/c4/42d745e13e403b84549682843e1d4e/490kW-4.0L-TWIN-TURBO-V8-666-PS-850Nm-torque-.jpg",
+    ];
+    var pcMustangFbAutoMs = 3000;
+    var pcMustangFbResumeMs = 4000;
+    var pcMustangFbCount = pcMustangFbSlides.length;
+    var pcMustangFbIndex = 0;
+    var pcMustangFbSectionEl = document.getElementById("pcMustangFbSection");
+    var pcMustangFbImgEl = document.getElementById("pcMustangFbImg");
+    var pcMustangFbDotsEl = document.getElementById("pcMustangFbDots");
+    var pcMustangFbWrapEl = document.getElementById("pcMustangFbImgWrap");
+    var pcMustangFbPrevEl = document.getElementById("pcMustangFbPrev");
+    var pcMustangFbNextEl = document.getElementById("pcMustangFbNext");
+    if (!pcMustangFbSectionEl || !pcMustangFbImgEl || !pcMustangFbDotsEl || !pcMustangFbWrapEl || !pcMustangFbPrevEl || !pcMustangFbNextEl) {
+      return;
+    }
+    var pcMustangFbTimer = null;
+    var pcMustangFbResumeTimer = null;
+    var pcMustangFbInitialized = false;
+    var pcMustangFbVisible = false;
+    var pcMustangFbHovering = false;
+    /*
+     * Tracks images already requested so we do not
+     * repeatedly preload the same image.
+     */
+    var pcMustangFbPreloaded = {};
+    /* ================================
+     BUILD DOTS
+  ================================= */
+    var pcMustangFbDotsHtml = "";
+    for (var j = 0; j < pcMustangFbCount; j++) {
+      pcMustangFbDotsHtml += '<div class="pcMustangFbDot' + (j === 0 ? " pcMustangFbDotActive" : "") + '"></div>';
+    }
+    pcMustangFbDotsEl.innerHTML = pcMustangFbDotsHtml;
+    /* ================================
+     PRELOAD ONE IMAGE ONLY
+  ================================= */
+    function pcMustangFbPreload(index) {
+      index = ((index % pcMustangFbCount) + pcMustangFbCount) % pcMustangFbCount;
+      if (pcMustangFbPreloaded[index]) {
+        return;
+      }
+      pcMustangFbPreloaded[index] = true;
+      var preloadImg = new Image();
+      preloadImg.decoding = "async";
+      preloadImg.src = pcMustangFbSlides[index];
+    }
+    /* ================================
+     UPDATE DOTS
+  ================================= */
+    function pcMustangFbUpdateDots() {
+      var dots = pcMustangFbDotsEl.children;
+      for (var i = 0; i < pcMustangFbCount; i++) {
+        if (i === pcMustangFbIndex) {
+          dots[i].classList.add("pcMustangFbDotActive");
+        } else {
+          dots[i].classList.remove("pcMustangFbDotActive");
+        }
+      }
+    }
+    /* ================================
+     CHANGE SLIDE
+  ================================= */
+    function pcMustangFbGoTo(target) {
+      pcMustangFbIndex = ((target % pcMustangFbCount) + pcMustangFbCount) % pcMustangFbCount;
+      var newSrc = pcMustangFbSlides[pcMustangFbIndex];
+      pcMustangFbImgEl.classList.remove("pcMustangFbImgLoaded");
+      /*
+       * If already cached/preloaded this normally
+       * swaps almost instantly.
+       */
+      pcMustangFbImgEl.src = newSrc;
+      pcMustangFbUpdateDots();
+      /*
+       * Only preload the NEXT slide.
+       * This is much lighter than downloading all
+       * carousel images immediately.
+       */
+      pcMustangFbPreload(pcMustangFbIndex + 1);
+    }
+    pcMustangFbImgEl.addEventListener("load", function () {
+      pcMustangFbImgEl.classList.add("pcMustangFbImgLoaded");
+    });
+    /* ================================
+     AUTOPLAY
+  ================================= */
+    function pcMustangFbStart() {
+      pcMustangFbStop();
+      if (!pcMustangFbInitialized || !pcMustangFbVisible || pcMustangFbHovering || document.hidden) {
+        return;
+      }
+      pcMustangFbTimer = setInterval(function () {
+        pcMustangFbGoTo(pcMustangFbIndex + 1);
+      }, pcMustangFbAutoMs);
+    }
+    function pcMustangFbStop() {
+      if (pcMustangFbTimer) {
+        clearInterval(pcMustangFbTimer);
+        pcMustangFbTimer = null;
+      }
+    }
+    function pcMustangFbPauseThenResume() {
+      pcMustangFbStop();
+      if (pcMustangFbResumeTimer) {
+        clearTimeout(pcMustangFbResumeTimer);
+      }
+      pcMustangFbResumeTimer = setTimeout(function () {
+        pcMustangFbStart();
+      }, pcMustangFbResumeMs);
+    }
+    /* ================================
+     LAZY INITIALIZE
+  ================================= */
+    function pcMustangFbInitialize() {
+      if (pcMustangFbInitialized) {
+        return;
+      }
+      pcMustangFbInitialized = true;
+      /*
+       * ONLY NOW does the first real image
+       * get requested.
+       */
+      pcMustangFbGoTo(0);
+    }
+    /*
+     * Start loading slightly BEFORE it reaches
+     * the viewport so the visitor usually sees
+     * the image already loaded when scrolling.
+     */
+    if ("IntersectionObserver" in window) {
+      var pcMustangFbObserver = new IntersectionObserver(
+        function (entries) {
+          var entry = entries[0];
+          if (!entry) {
+            return;
+          }
+          if (entry.isIntersecting) {
+            pcMustangFbVisible = true;
+            pcMustangFbInitialize();
+            pcMustangFbStart();
+          } else {
+            pcMustangFbVisible = false;
+            pcMustangFbStop();
+          }
+        },
+        {
+          root: null,
+          /*
+           * Load approximately 300px before
+           * the carousel reaches the screen.
+           */
+          rootMargin: "300px 0px",
+          threshold: 0.01,
+        },
+      );
+      pcMustangFbObserver.observe(pcMustangFbSectionEl);
+    } else {
+      /*
+       * Old-browser fallback.
+       */
+      pcMustangFbVisible = true;
+      pcMustangFbInitialize();
+      pcMustangFbStart();
+    }
+    /* ================================
+     HOVER
+  ================================= */
+    pcMustangFbWrapEl.addEventListener("mouseenter", function () {
+      pcMustangFbHovering = true;
+      pcMustangFbStop();
+    });
+    pcMustangFbWrapEl.addEventListener("mouseleave", function () {
+      pcMustangFbHovering = false;
+      pcMustangFbStart();
+    });
+    /* ================================
+     TAB VISIBILITY
+  ================================= */
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pcMustangFbStop();
+      } else {
+        pcMustangFbStart();
+      }
+    });
+    /* ================================
+     BUTTONS
+  ================================= */
+    pcMustangFbPrevEl.addEventListener("click", function () {
+      pcMustangFbInitialize();
+      pcMustangFbGoTo(pcMustangFbIndex - 1);
+      pcMustangFbPauseThenResume();
+    });
+    pcMustangFbNextEl.addEventListener("click", function () {
+      pcMustangFbInitialize();
+      pcMustangFbGoTo(pcMustangFbIndex + 1);
+      pcMustangFbPauseThenResume();
+    });
+    /* ================================
+     MOUSE DRAG
+  ================================= */
+    var pcMustangFbStartX = 0;
+    var pcMustangFbDragging = false;
+    pcMustangFbWrapEl.addEventListener("mousedown", function (e) {
+      e.preventDefault();
+      pcMustangFbInitialize();
+      pcMustangFbStartX = e.clientX;
+      pcMustangFbDragging = true;
+      pcMustangFbStop();
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!pcMustangFbDragging) {
+        return;
+      }
+      var dist = e.clientX - pcMustangFbStartX;
+      if (Math.abs(dist) > 40) {
+        pcMustangFbGoTo(dist < 0 ? pcMustangFbIndex + 1 : pcMustangFbIndex - 1);
+        pcMustangFbStartX = e.clientX;
+      }
+    });
+    window.addEventListener("mouseup", function () {
+      if (!pcMustangFbDragging) {
+        return;
+      }
+      pcMustangFbDragging = false;
+      pcMustangFbPauseThenResume();
+    });
+    /* ================================
+     TOUCH / SWIPE
+  ================================= */
+    pcMustangFbWrapEl.addEventListener(
+      "touchstart",
+      function (e) {
+        pcMustangFbInitialize();
+        pcMustangFbStartX = e.touches[0].clientX;
+        pcMustangFbDragging = true;
+        pcMustangFbStop();
+      },
+      {
+        passive: true,
+      },
+    );
+    pcMustangFbWrapEl.addEventListener(
+      "touchmove",
+      function (e) {
+        if (!pcMustangFbDragging) {
+          return;
+        }
+        var dist = e.touches[0].clientX - pcMustangFbStartX;
+        if (Math.abs(dist) > 40) {
+          pcMustangFbGoTo(dist < 0 ? pcMustangFbIndex + 1 : pcMustangFbIndex - 1);
+          pcMustangFbStartX = e.touches[0].clientX;
+        }
+      },
+      {
+        passive: true,
+      },
+    );
+    pcMustangFbWrapEl.addEventListener("touchend", function () {
+      if (!pcMustangFbDragging) {
+        return;
+      }
+      pcMustangFbDragging = false;
+      pcMustangFbPauseThenResume();
+    });
+  })();
+</script>
+<!-- PRIZE CAROUSEL MUSTANG FASTBACK CF1 - LAZY LOADED END -->

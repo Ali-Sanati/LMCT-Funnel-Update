@@ -1,0 +1,562 @@
+<!--
+╔══════════════════════════════════════════════════════════════════╗
+║  LMCT+ BLACK FRIDAY COUNTDOWN BANNER                             ║
+║  Separate ClickFunnels Custom JS / HTML element                  ║
+║                                                                  ║
+║  Counts down to the END of Black Friday only                     ║
+║  (30 Nov 8:00PM AEDT). No start date is shown.                   ║
+║                                                                  ║
+║  Rotates through 3 animated views:                               ║
+║   1. "4 DAYS LEFT" (or "ENDS TONIGHT" in the last 24 hours)      ║
+║   2. "ENTRIES CLOSE 30 NOVEMBER AT 8PM AEDT"                     ║
+║   3. Live countdown timer                                        ║
+║                                                                  ║
+║  LMCT_ROTATE = false -> countdown timer ONLY (no text views)     ║
+║  TO EDIT: the settings at the top of the script at the bottom.   ║
+╚══════════════════════════════════════════════════════════════════╝
+-->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  .lmctBannerRoot,
+  .lmctBannerRoot * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .lmctBannerRoot {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+    font-family: "Montserrat", sans-serif;
+    background: linear-gradient(90deg, #0a0a0a 0%, #2a0606 50%, #0a0a0a 100%);
+    border-bottom: 3px solid #ffd400;
+    box-shadow: 0 0 26px rgba(255, 212, 0, 0.25);
+  }
+  .lmctBannerInner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 4vw, 48px);
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 14px clamp(10px, 5vw, 60px);
+  }
+  /* Slow light sweep across the bar */
+  .lmctBannerRoot::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 212, 0, 0.06) 40%, rgba(255, 212, 0, 0.14) 50%, rgba(255, 212, 0, 0.06) 60%, transparent 100%);
+    animation: lmctSweep 7s linear infinite;
+  }
+  @keyframes lmctSweep {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 200%;
+    }
+  }
+  .lmctLogoWrap {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    width: clamp(28px, 6vw, 64px);
+    animation: lmctLogoGlow 2.5s ease-in-out infinite;
+  }
+  .lmctLogoWrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.4));
+  }
+  @keyframes lmctLogoGlow {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 4px rgba(255, 212, 0, 0.2));
+    }
+    50% {
+      filter: drop-shadow(0 0 14px rgba(255, 212, 0, 0.55));
+    }
+  }
+  .lmctTextBlock {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .lmctTextLine1,
+  .lmctTextLine2 {
+    font-weight: 800;
+    font-size: clamp(8px, 2.4vw, 20px);
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  .lmctTextLine1 {
+    color: #ffd400;
+    font-weight: 900;
+  }
+  .lmctTextLine2 {
+    color: #fff;
+  }
+  @media (max-width: 520px) {
+    .lmctTextLine1,
+    .lmctTextLine2 {
+      font-size: clamp(11px, 3.6vw, 18px);
+    }
+  }
+  /* ---------- Countdown digits ---------- */
+  .lmctCountdownWrap {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1.4vw, 16px);
+  }
+  .lmctDigitGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .lmctDigitValue {
+    font-weight: 900;
+    font-size: clamp(20px, 5.8vw, 48px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #ffd400;
+    font-variant-numeric: tabular-nums;
+    text-shadow:
+      0 0 14px rgba(255, 212, 0, 0.45),
+      0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  .lmctDigitLabel {
+    font-weight: 700;
+    font-size: clamp(5px, 1.1vw, 9px);
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .lmctSeparator {
+    font-weight: 900;
+    font-size: clamp(14px, 4.2vw, 36px);
+    line-height: 1;
+    margin-top: clamp(-3px, -0.8vw, -8px);
+    color: rgba(255, 212, 0, 0.6);
+    animation: lmctColonBlink 1s ease-in-out infinite;
+  }
+  @keyframes lmctColonBlink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+  .lmctDigitFlip {
+    animation: lmctFlipIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes lmctFlipIn {
+    0% {
+      transform: translateY(-6px) scale(1.06);
+      opacity: 0.35;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+  /* Last hour: digits turn red and pulse */
+  .lmctBannerRoot.lmctUrgent .lmctDigitValue {
+    color: #ff4d3a;
+    text-shadow:
+      0 0 16px rgba(255, 60, 40, 0.6),
+      0 2px 8px rgba(0, 0, 0, 0.4);
+    animation: lmctUrgentPulse 0.8s ease-in-out infinite;
+  }
+  @keyframes lmctUrgentPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+  }
+  /* ---------- Message views ---------- */
+  .lmctMessage {
+    font-weight: 900;
+    font-size: clamp(18px, 5vw, 42px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow:
+      0 0 14px rgba(255, 212, 0, 0.3),
+      0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  .lmctClose {
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  .lmctCloseLine1 {
+    font-weight: 900;
+    font-size: clamp(14px, 3.6vw, 30px);
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: #ffd400;
+  }
+  .lmctCloseLine2 {
+    margin-top: 3px;
+    font-weight: 800;
+    font-size: clamp(9px, 2.3vw, 18px);
+    line-height: 1.25;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    color: #fff;
+  }
+  /* ---------- Smooth swapping ----------
+     All three views share ONE grid cell, so they crossfade in place.
+     The wrapper is as wide as the widest view, so nothing jumps sideways. */
+  .lmctSwap {
+    flex: 0 0 auto;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+  }
+  .lmctSwap > * {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    filter: blur(4px);
+    pointer-events: none;
+    transition:
+      opacity 0.7s ease,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.7s ease;
+    will-change: opacity, transform, filter;
+  }
+  .lmctBannerRoot[data-view="days"] .lmctMessage,
+  .lmctBannerRoot[data-view="close"] .lmctClose,
+  .lmctBannerRoot[data-view="count"] .lmctCountdownWrap {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    pointer-events: auto;
+  }
+  /* The small "OFFER ENDS IN:" line only shows next to the live countdown.
+     It keeps its space (opacity only) so the banner height never changes,
+     and the headline slides down to stay centred while it is hidden. */
+  .lmctTextLine1 {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lmctTextLine2 {
+    transition: opacity 0.6s ease;
+  }
+  .lmctBannerRoot:not([data-view="count"]) .lmctTextLine1 {
+    transform: translateY(0.625em);
+  }
+  .lmctBannerRoot:not([data-view="count"]) .lmctTextLine2 {
+    opacity: 0;
+  }
+  /* No transitions on first paint */
+  .lmctNoAnim .lmctSwap > *,
+  .lmctNoAnim .lmctTextLine1,
+  .lmctNoAnim .lmctTextLine2 {
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lmctSwap > *,
+    .lmctTextLine1,
+    .lmctTextLine2 {
+      transition: opacity 0.3s ease;
+    }
+    .lmctBannerRoot::after,
+    .lmctLogoWrap,
+    .lmctSeparator,
+    .lmctBannerRoot.lmctUrgent .lmctDigitValue {
+      animation: none;
+    }
+  }
+</style>
+<div class="lmctBannerRoot lmctNoAnim" id="lmctBannerRoot" data-view="days" role="region" aria-label="Black Friday countdown">
+  <div class="lmctBannerInner">
+    <div class="lmctLogoWrap">
+      <img src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="LMCT+" />
+    </div>
+    <!-- BANNER TEXT (edit LMCT_HEAD_TEXT / labels in the script below) -->
+    <div class="lmctTextBlock">
+      <div class="lmctTextLine1" id="lmctHead">BLACK FRIDAY</div>
+      <div class="lmctTextLine2" id="lmctLabel">OFFER ENDS IN:</div>
+    </div>
+    <div class="lmctSwap">
+      <!-- View 1: "4 DAYS LEFT" / "ENDS TONIGHT" -->
+      <div class="lmctMessage" id="lmctMessage"></div>
+      <!-- View 2: "ENTRIES CLOSE 30 NOVEMBER AT 8PM AEDT" -->
+      <div class="lmctClose" id="lmctClose">
+        <div class="lmctCloseLine1" id="lmctCloseLine1">ENTRIES CLOSE</div>
+        <div class="lmctCloseLine2" id="lmctCloseLine2"></div>
+      </div>
+      <!-- View 3: live countdown (hours are the TOTAL hours left) -->
+      <div class="lmctCountdownWrap" id="lmctCountdownWrap">
+        <div class="lmctDigitGroup">
+          <div class="lmctDigitValue" id="lmctHours">00</div>
+          <div class="lmctDigitLabel">Hours</div>
+        </div>
+        <div class="lmctSeparator">:</div>
+        <div class="lmctDigitGroup">
+          <div class="lmctDigitValue" id="lmctMins">00</div>
+          <div class="lmctDigitLabel">Mins</div>
+        </div>
+        <div class="lmctSeparator">:</div>
+        <div class="lmctDigitGroup">
+          <div class="lmctDigitValue" id="lmctSecs">00</div>
+          <div class="lmctDigitLabel">Secs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  /* ==================================================
+     LMCT+ BLACK FRIDAY COUNTDOWN SETTINGS
+     CHANGE THE END DATE HERE ONLY (24-hour time, in LMCT_TIMEZONE).
+  ================================================== */
+  var LMCT_TARGET_DATE = "2026-11-30 20:00:00"; // Black Friday ends: 30 Nov 2026, 8:00 PM AEDT
+  var LMCT_TIMEZONE = "Australia/Sydney";
+  /* ==================================================
+     COPY + ROTATION SETTINGS
+  ================================================== */
+  /* TEXT ROTATION
+     true  = rotates "X DAYS LEFT" -> "ENTRIES CLOSE ..." -> countdown
+             ("ENDS TONIGHT" in the last 24 hours, "OFFER ENDED" after)
+     false = ONLY the countdown timer shows                            */
+  var LMCT_ROTATE = true;
+  var LMCT_TZ_LABEL = "AEDT";
+  var LMCT_HEAD_TEXT = "BLACK FRIDAY"; // small headline next to the timer
+  var LMCT_LABEL_TEXT = "OFFER ENDS IN:"; // small label next to the live countdown
+  var LMCT_CLOSE_HEAD = "ENTRIES CLOSE"; // line above the end date
+  var LMCT_CLOSE_TEXT = "30 November at 8PM AEDT"; // "" = auto-build from LMCT_TARGET_DATE
+  var LMCT_ENDING_TEXT = "ENDS TONIGHT"; // final 24 hours of the offer
+  var LMCT_ENDED_TEXT = "OFFER ENDED"; // after the end time
+  var LMCT_DAYS_SECONDS = 4; // how long "4 DAYS LEFT" shows
+  var LMCT_CLOSE_SECONDS = 4; // how long "ENTRIES CLOSE ..." shows
+  var LMCT_COUNT_SECONDS = 4; // how long the live countdown shows
+  (function () {
+    /* Prevent ClickFunnels from starting the timer twice. */
+    if (window.LMCT_COUNTDOWN_RUNNING) {
+      return;
+    }
+    window.LMCT_COUNTDOWN_RUNNING = true;
+    /* ================================================
+       CONVERT WALL CLOCK IN TIMEZONE TO REAL UTC TIMESTAMP
+    ================================================ */
+    function getTimestamp(dateString, timeZone) {
+      var p = dateString.match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/);
+      if (!p) {
+        console.error("Invalid LMCT date: " + dateString);
+        return Date.now();
+      }
+      var year = +p[1],
+        month = +p[2],
+        day = +p[3],
+        hour = +p[4],
+        minute = +p[5],
+        second = +p[6];
+      var guess = Date.UTC(year, month - 1, day, hour, minute, second);
+      function getParts(timestamp) {
+        var formatter = new Intl.DateTimeFormat("en-AU", {
+          timeZone: timeZone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23",
+        });
+        var result = {};
+        formatter.formatToParts(new Date(timestamp)).forEach(function (part) {
+          if (part.type !== "literal") {
+            result[part.type] = Number(part.value);
+          }
+        });
+        return result;
+      }
+      /* Two passes handle DST transitions correctly. */
+      for (var i = 0; i < 2; i++) {
+        var a = getParts(guess);
+        var actualAsUTC = Date.UTC(a.year, a.month - 1, a.day, a.hour, a.minute, a.second);
+        var desiredAsUTC = Date.UTC(year, month - 1, day, hour, minute, second);
+        guess += desiredAsUTC - actualAsUTC;
+      }
+      return guess;
+    }
+    var endTs = getTimestamp(LMCT_TARGET_DATE, LMCT_TIMEZONE);
+    /* Shared with other blocks so they use the SAME end time. */
+    window.LMCT_TARGET_TS = endTs;
+    /* ================================================
+       "30 NOVEMBER AT 8PM AEDT" TEXT
+    ================================================ */
+    function buildCloseText() {
+      if (LMCT_CLOSE_TEXT) {
+        return LMCT_CLOSE_TEXT;
+      }
+      var p = LMCT_TARGET_DATE.match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/);
+      if (!p) {
+        return "";
+      }
+      var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      var h = +p[4],
+        m = +p[5];
+      var time = (h % 12 || 12) + (m ? ":" + (m < 10 ? "0" + m : m) : "") + (h >= 12 ? "PM" : "AM");
+      return +p[3] + " " + months[+p[2] - 1] + " at " + time + (LMCT_TZ_LABEL ? " " + LMCT_TZ_LABEL : "");
+    }
+    /* ================================================
+       HELPERS
+    ================================================ */
+    function pad(n) {
+      return n < 10 ? "0" + n : "" + n;
+    }
+    function flip(el) {
+      if (!el) {
+        return;
+      }
+      el.classList.remove("lmctDigitFlip");
+      void el.offsetWidth;
+      el.classList.add("lmctDigitFlip");
+    }
+    var headEl = document.getElementById("lmctHead");
+    var labelEl = document.getElementById("lmctLabel");
+    var closeLine1 = document.getElementById("lmctCloseLine1");
+    var closeLine2 = document.getElementById("lmctCloseLine2");
+    var bannerHours = document.getElementById("lmctHours");
+    var bannerMins = document.getElementById("lmctMins");
+    var bannerSecs = document.getElementById("lmctSecs");
+    var bannerRoot = document.getElementById("lmctBannerRoot");
+    var messageEl = document.getElementById("lmctMessage");
+    var previousHours = "",
+      previousMins = "",
+      previousSecs = "";
+    var previousView = "",
+      previousMessage = "";
+    if (headEl) {
+      headEl.textContent = LMCT_HEAD_TEXT;
+    }
+    if (labelEl) {
+      labelEl.textContent = LMCT_LABEL_TEXT;
+    }
+    if (closeLine1) {
+      closeLine1.textContent = LMCT_CLOSE_HEAD;
+    }
+    if (closeLine2) {
+      closeLine2.textContent = buildCloseText();
+    }
+    /* ================================================
+       MASTER TICK
+       ONE countdown calculation updates everything.
+    ================================================ */
+    function tick() {
+      var nowMs = Date.now();
+      var remaining = Math.max(0, Math.floor((endTs - nowMs) / 1000));
+      var hours = Math.floor(remaining / 3600);
+      var mins = Math.floor((remaining % 3600) / 60);
+      var secs = remaining % 60;
+      var hoursString = pad(hours);
+      var minsString = pad(mins);
+      var secsString = pad(secs);
+      /* Extra timer displays (optional, anywhere on the page) */
+      document.querySelectorAll("[data-lmct-hours]").forEach(function (el) {
+        el.textContent = hoursString;
+      });
+      document.querySelectorAll("[data-lmct-minutes]").forEach(function (el) {
+        el.textContent = minsString;
+      });
+      document.querySelectorAll("[data-lmct-seconds]").forEach(function (el) {
+        el.textContent = secsString;
+      });
+      document.querySelectorAll("[data-lmct-days]").forEach(function (el) {
+        el.textContent = pad(Math.floor(remaining / 86400));
+      });
+      /* ---- Countdown digits ---- */
+      if (bannerHours && hoursString !== previousHours) {
+        bannerHours.textContent = hoursString;
+        flip(bannerHours);
+        previousHours = hoursString;
+      }
+      if (bannerMins && minsString !== previousMins) {
+        bannerMins.textContent = minsString;
+        flip(bannerMins);
+        previousMins = minsString;
+      }
+      if (bannerSecs && secsString !== previousSecs) {
+        bannerSecs.textContent = secsString;
+        flip(bannerSecs);
+        previousSecs = secsString;
+      }
+      if (!bannerRoot || !messageEl) {
+        return;
+      }
+      /* ---- Text for the first view ---- */
+      var message;
+      if (remaining <= 0) {
+        message = LMCT_ENDED_TEXT;
+      } else if (remaining <= 24 * 3600) {
+        message = LMCT_ENDING_TEXT;
+      } else {
+        var days = Math.floor(remaining / 86400);
+        message = days + (days === 1 ? " DAY LEFT" : " DAYS LEFT");
+      }
+      if (message !== previousMessage) {
+        messageEl.textContent = message;
+        previousMessage = message;
+      }
+      /* ---- Which view is showing right now? ---- */
+      var view = LMCT_ROTATE ? "days" : "count";
+      if (LMCT_ROTATE && remaining > 0) {
+        var daysMs = LMCT_DAYS_SECONDS * 1000;
+        var closeMs = LMCT_CLOSE_SECONDS * 1000;
+        var countMs = LMCT_COUNT_SECONDS * 1000;
+        var t = nowMs % (daysMs + closeMs + countMs);
+        if (t < daysMs) {
+          view = "days";
+        } else if (t < daysMs + closeMs) {
+          view = "close";
+        } else {
+          view = "count";
+        }
+      }
+      if (view !== previousView) {
+        bannerRoot.setAttribute("data-view", view);
+        previousView = view;
+      }
+      /* ---- Urgency state (last hour only) ---- */
+      if (remaining > 0 && remaining <= 3600) {
+        bannerRoot.classList.add("lmctUrgent");
+      } else {
+        bannerRoot.classList.remove("lmctUrgent");
+      }
+    }
+    /* Initial render (no transition on first paint) */
+    tick();
+    setTimeout(function () {
+      var r = document.getElementById("lmctBannerRoot");
+      if (r) {
+        r.classList.remove("lmctNoAnim");
+      }
+    }, 50);
+    /* ONLY timer interval on the page. */
+    window.LMCT_COUNTDOWN_INTERVAL = setInterval(tick, 1000);
+  })();
+</script>

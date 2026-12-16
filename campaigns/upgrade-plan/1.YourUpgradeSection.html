@@ -1,0 +1,718 @@
+<style>
+  .lmctUpgradeCompare,
+  .lmctUpgradeCompare *,
+  .lmctUpgradeCompare *::before,
+  .lmctUpgradeCompare *::after {
+    box-sizing: border-box;
+  }
+  .lmctUpgradeCompare {
+    --navy: #071b38;
+    --text: #17324f;
+    --muted: #65758b;
+    --border: #dbe6f0;
+    --blue: #0b7df1;
+    --blueDark: #075fd4;
+    --blueSoft: #eef6ff;
+    --green: #159447;
+    --greenDark: #0c7b3b;
+    --greenSoft: #eef9f2;
+    --surface: #ffffff;
+    --bg: #f7fbff;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 58px 22px 62px;
+    border-radius: 26px;
+    background:
+      radial-gradient(circle at 78% 18%, rgba(11, 125, 241, 0.08), transparent 30%), radial-gradient(circle at 24% 38%, rgba(21, 148, 71, 0.06), transparent 28%),
+      linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    color: var(--navy);
+    font-family: Inter, Arial, sans-serif;
+  }
+  .lmctUpgradeCompare .lmctUpgradeSymbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  .lmctUpgradeCompare .lmctUpgradeHeader {
+    max-width: 760px;
+    margin: 0 auto 34px;
+    text-align: center;
+  }
+  .lmctUpgradeCompare .lmctUpgradeEyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #eaf3ff;
+    color: var(--blueDark);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .lmctUpgradeCompare .lmctUpgradeTitle {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 950;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+  }
+  .lmctUpgradeCompare .lmctUpgradeSubtitle {
+    margin: 14px auto 0;
+    color: var(--muted);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .lmctUpgradeCompare .lmctUpgradeSubtitle strong {
+    color: var(--blueDark);
+    font-weight: 800;
+  }
+  .lmctUpgradeCompare .lmctUpgradePlans {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    max-width: 810px;
+    margin: 0 auto 34px;
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanCard {
+    position: relative;
+    min-width: 0;
+    min-height: 210px;
+    padding: 26px 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 18px 42px rgba(7, 27, 56, 0.07);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanCardEntry {
+    border-color: rgba(21, 148, 71, 0.2);
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanCardPremium {
+    border: 2px solid var(--blue);
+    box-shadow:
+      0 20px 48px rgba(7, 95, 212, 0.13),
+      0 0 0 6px rgba(11, 125, 241, 0.04);
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanBadge {
+    display: inline-flex;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanBadgeCurrent {
+    margin-top: 8px;
+    background: var(--greenSoft);
+    color: var(--greenDark);
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanBadgePremium {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 144px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blueDark) 100%);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(7, 95, 212, 0.18);
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanKicker {
+    margin: 0 0 8px;
+    color: var(--greenDark);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanCardPremium .lmctUpgradePlanKicker {
+    color: var(--blueDark);
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanName {
+    margin: 0;
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .lmctUpgradeCompare .lmctUpgradePriceLine {
+    margin-top: 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .lmctUpgradeCompare .lmctUpgradePrice {
+    font-size: 45px;
+    font-weight: 950;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanCardEntry .lmctUpgradePrice {
+    color: var(--greenDark);
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanCardPremium .lmctUpgradePrice {
+    color: var(--blueDark);
+  }
+  .lmctUpgradeCompare .lmctUpgradePer {
+    padding-bottom: 3px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanArrow {
+    width: 58px;
+    height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2ebf4;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--blue);
+    box-shadow: 0 12px 28px rgba(7, 27, 56, 0.07);
+  }
+  .lmctUpgradeCompare .lmctUpgradePlanArrow svg {
+    width: 30px;
+    height: 30px;
+  }
+  .lmctUpgradeCompare .lmctUpgradeBenefitsTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 950;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .lmctUpgradeCompare .lmctUpgradeBenefitsTitle::before,
+  .lmctUpgradeCompare .lmctUpgradeBenefitsTitle::after {
+    content: "";
+    width: 34px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(11, 125, 241, 0.55));
+  }
+  .lmctUpgradeCompare .lmctUpgradeBenefitsTitle::after {
+    background: linear-gradient(90deg, rgba(11, 125, 241, 0.55), transparent);
+  }
+  .lmctUpgradeCompare .lmctUpgradeRows {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 16px 40px rgba(7, 27, 56, 0.06);
+  }
+  .lmctUpgradeCompare .lmctUpgradeRow {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.25fr) minmax(150px, 0.75fr) 42px minmax(170px, 0.82fr) 112px;
+    gap: 14px;
+    align-items: center;
+    min-height: 112px;
+    padding: 18px 22px;
+  }
+  .lmctUpgradeCompare .lmctUpgradeRow + .lmctUpgradeRow {
+    border-top: 1px solid var(--border);
+  }
+  .lmctUpgradeCompare .lmctUpgradeFeature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+  }
+  .lmctUpgradeCompare .lmctUpgradeIconBox {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #f1f7ff;
+    color: var(--blueDark);
+  }
+  .lmctUpgradeCompare .lmctUpgradeRow:nth-child(2) .lmctUpgradeIconBox {
+    background: #f5f1ff;
+    color: #7657e9;
+  }
+  .lmctUpgradeCompare .lmctUpgradeRow:nth-child(3) .lmctUpgradeIconBox {
+    background: #fff7eb;
+    color: #f28c18;
+  }
+  .lmctUpgradeCompare .lmctUpgradeRow:nth-child(4) .lmctUpgradeIconBox {
+    background: #eefbf8;
+    color: #189c87;
+  }
+  .lmctUpgradeCompare .lmctUpgradeFeatureIcon {
+    width: 26px;
+    height: 26px;
+    fill: none;
+  }
+  .lmctUpgradeCompare .lmctUpgradeFeatureText {
+    min-width: 0;
+  }
+  .lmctUpgradeCompare .lmctUpgradeFeatureName {
+    display: block;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .lmctUpgradeCompare .lmctUpgradeFeatureHint {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .lmctUpgradeCompare .lmctUpgradeValue {
+    min-width: 0;
+    text-align: center;
+  }
+  .lmctUpgradeCompare .lmctUpgradeValueMain {
+    display: block;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 950;
+    line-height: 1.15;
+  }
+  .lmctUpgradeCompare .lmctUpgradeValueEntry .lmctUpgradeValueMain {
+    color: var(--greenDark);
+  }
+  .lmctUpgradeCompare .lmctUpgradeValuePremium .lmctUpgradeValueMain {
+    color: var(--blueDark);
+    font-size: 21px;
+  }
+  .lmctUpgradeCompare .lmctUpgradeValueSub {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .lmctUpgradeCompare .lmctUpgradeRowArrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue);
+  }
+  .lmctUpgradeCompare .lmctUpgradeRowArrow svg {
+    width: 26px;
+    height: 26px;
+  }
+  .lmctUpgradeCompare .lmctUpgradeGain {
+    justify-self: end;
+    min-width: 92px;
+    padding: 10px 9px;
+    border-radius: 999px;
+    background: var(--greenSoft);
+    color: var(--greenDark);
+    text-align: center;
+  }
+  .lmctUpgradeCompare .lmctUpgradeGainStrong {
+    display: block;
+    font-size: 18px;
+    font-weight: 950;
+    line-height: 1;
+  }
+  .lmctUpgradeCompare .lmctUpgradeGainLabel {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  @media (max-width: 900px) {
+    .lmctUpgradeCompare {
+      padding: 48px 16px 52px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlans {
+      grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+      gap: 12px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanCard {
+      min-height: 190px;
+      padding: 24px 18px 20px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanName {
+      font-size: 26px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePrice {
+      font-size: 38px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeRow {
+      grid-template-columns: minmax(210px, 1.1fr) minmax(120px, 0.7fr) 34px minmax(140px, 0.8fr) 94px;
+      gap: 10px;
+      padding: 16px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeGain {
+      min-width: 82px;
+    }
+  }
+  @media (max-width: 760px) {
+    .lmctUpgradeCompare {
+      border-radius: 20px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeHeader {
+      margin-bottom: 26px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeSubtitle {
+      font-size: 16px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlans {
+      grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+      margin-bottom: 28px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanCard {
+      min-height: 170px;
+      padding: 22px 12px 18px;
+      border-radius: 16px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanBadgePremium {
+      top: -13px;
+      min-width: 118px;
+      padding: 5px 8px;
+      font-size: 9px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanKicker {
+      font-size: 10px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanName {
+      font-size: 22px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePriceLine {
+      margin-top: 16px;
+      gap: 4px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePrice {
+      font-size: 29px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePer {
+      font-size: 11px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanArrow {
+      width: 38px;
+      height: 38px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanArrow svg {
+      width: 22px;
+      height: 22px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeBenefitsTitle {
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeBenefitsTitle::before,
+    .lmctUpgradeCompare .lmctUpgradeBenefitsTitle::after {
+      width: 20px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeRows {
+      display: grid;
+      gap: 12px;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .lmctUpgradeCompare .lmctUpgradeRow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+      grid-template-areas:
+        "feature feature gain"
+        "entry arrow premium";
+      gap: 12px 8px;
+      min-height: 0;
+      padding: 15px;
+      border: 1px solid var(--border) !important;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(7, 27, 56, 0.055);
+    }
+    .lmctUpgradeCompare .lmctUpgradeFeature {
+      grid-area: feature;
+      gap: 10px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeIconBox {
+      width: 40px;
+      height: 40px;
+      flex-basis: 40px;
+      border-radius: 12px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeFeatureIcon {
+      width: 22px;
+      height: 22px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeFeatureName {
+      font-size: 14px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeFeatureHint {
+      display: none;
+    }
+    .lmctUpgradeCompare .lmctUpgradeValue {
+      display: flex;
+      min-height: 76px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 12px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeValueEntry {
+      grid-area: entry;
+      border: 1px solid rgba(21, 148, 71, 0.15);
+      background: var(--greenSoft);
+    }
+    .lmctUpgradeCompare .lmctUpgradeValuePremium {
+      grid-area: premium;
+      border: 1px solid rgba(11, 125, 241, 0.18);
+      background: var(--blueSoft);
+    }
+    .lmctUpgradeCompare .lmctUpgradeValueMain,
+    .lmctUpgradeCompare .lmctUpgradeValuePremium .lmctUpgradeValueMain {
+      font-size: 15px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeValueSub {
+      font-size: 10px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeRowArrow {
+      grid-area: arrow;
+    }
+    .lmctUpgradeCompare .lmctUpgradeGain {
+      grid-area: gain;
+      justify-self: end;
+      min-width: 76px;
+      padding: 8px 7px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeGainStrong {
+      font-size: 15px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeGainLabel {
+      font-size: 8px;
+    }
+  }
+  @media (max-width: 430px) {
+    .lmctUpgradeCompare {
+      padding: 42px 12px 46px;
+    }
+    .lmctUpgradeCompare .lmctUpgradeTitle {
+      font-size: 34px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlans {
+      grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+      gap: 7px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanCard {
+      padding-inline: 8px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePlanName {
+      font-size: 20px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePrice {
+      font-size: 26px;
+    }
+    .lmctUpgradeCompare .lmctUpgradePer {
+      width: 100%;
+      padding-bottom: 0;
+    }
+  }
+</style>
+<section class="lmctUpgradeCompare" aria-label="Entry to Premium membership upgrade comparison">
+  <svg class="lmctUpgradeSymbols" aria-hidden="true" focusable="false">
+    <symbol id="lmctUpgradeIconEntries" viewBox="0 0 24 24">
+      <path
+        d="M4 7.5A2.5 2.5 0 0 0 6.5 10v4A2.5 2.5 0 0 0 4 16.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2.5a2.5 2.5 0 0 0-2.5-2.5v-4A2.5 2.5 0 0 0 20 7.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1z"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linejoin="round" />
+      <path d="M12 7v2M12 11v2M12 15v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+    </symbol>
+    <symbol id="lmctUpgradeIconTag" viewBox="0 0 24 24">
+      <path d="M4 4h7l9 9-7 7-9-9V4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+    </symbol>
+    <symbol id="lmctUpgradeIconPercent" viewBox="0 0 24 24">
+      <path d="M6 18 18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <circle cx="7.5" cy="7.5" r="2.2" stroke="currentColor" stroke-width="1.8" />
+      <circle cx="16.5" cy="16.5" r="2.2" stroke="currentColor" stroke-width="1.8" />
+    </symbol>
+    <symbol id="lmctUpgradeIconMoney" viewBox="0 0 24 24">
+      <path
+        d="M5 9.5c1.6-2.4 4.1-3.5 7-3.5 4.9 0 8 2.9 8 7.2 0 2.7-1.3 4.8-3.5 6.3H7.2C4.6 18.2 3 15.9 3 13.1c0-1.4.4-2.6 1.1-3.6"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round" />
+      <path d="M8.5 6.5 7 3.5c1.7-.5 3.2-.2 4.4 1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      <path
+        d="M12 9.2v7.2M14.2 10.5c-.6-.6-1.3-.9-2.2-.9-1.1 0-2 .6-2 1.5 0 2.2 4.4 1.2 4.4 3.5 0 .9-.9 1.6-2.2 1.6-1 0-1.9-.4-2.6-1.1"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round" />
+    </symbol>
+    <symbol id="lmctUpgradeIconArrow" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+  <header class="lmctUpgradeHeader">
+    <span class="lmctUpgradeEyebrow">Upgrade comparison</span>
+    <h2 class="lmctUpgradeTitle">YOUR UPGRADE</h2>
+    <p class="lmctUpgradeSubtitle">See what you unlock with <strong>Premium</strong></p>
+  </header>
+  <div class="lmctUpgradePlans">
+    <article class="lmctUpgradePlanCard lmctUpgradePlanCardEntry" aria-label="Current Entry plan">
+      <p class="lmctUpgradePlanKicker">Your current plan</p>
+      <h3 class="lmctUpgradePlanName">Entry</h3>
+      <span class="lmctUpgradePlanBadge lmctUpgradePlanBadgeCurrent">Current plan</span>
+      <div class="lmctUpgradePriceLine">
+        <span class="lmctUpgradePrice">$19.99</span>
+        <span class="lmctUpgradePer">/month</span>
+      </div>
+    </article>
+    <span class="lmctUpgradePlanArrow" aria-hidden="true">
+      <svg focusable="false"><use href="#lmctUpgradeIconArrow"></use></svg>
+    </span>
+    <article class="lmctUpgradePlanCard lmctUpgradePlanCardPremium" aria-label="Premium plan">
+      <span class="lmctUpgradePlanBadge lmctUpgradePlanBadgePremium">Recommended</span>
+      <p class="lmctUpgradePlanKicker">Your upgrade</p>
+      <h3 class="lmctUpgradePlanName">Premium</h3>
+      <div class="lmctUpgradePriceLine">
+        <span class="lmctUpgradePrice">$49.99</span>
+        <span class="lmctUpgradePer">/month</span>
+      </div>
+    </article>
+  </div>
+  <h3 class="lmctUpgradeBenefitsTitle">Everything you'll unlock</h3>
+  <div class="lmctUpgradeRows">
+    <article class="lmctUpgradeRow">
+      <div class="lmctUpgradeFeature">
+        <span class="lmctUpgradeIconBox" aria-hidden="true">
+          <svg class="lmctUpgradeFeatureIcon" focusable="false"><use href="#lmctUpgradeIconEntries"></use></svg>
+        </span>
+        <span class="lmctUpgradeFeatureText">
+          <span class="lmctUpgradeFeatureName">Monthly entries</span>
+          <span class="lmctUpgradeFeatureHint">More chances to win every month</span>
+        </span>
+      </div>
+      <div class="lmctUpgradeValue lmctUpgradeValueEntry">
+        <span class="lmctUpgradeValueMain">1 FREE</span>
+        <span class="lmctUpgradeValueSub">every month</span>
+      </div>
+      <span class="lmctUpgradeRowArrow" aria-hidden="true">
+        <svg focusable="false"><use href="#lmctUpgradeIconArrow"></use></svg>
+      </span>
+      <div class="lmctUpgradeValue lmctUpgradeValuePremium">
+        <span class="lmctUpgradeValueMain">5 FREE</span>
+        <span class="lmctUpgradeValueSub">every month</span>
+      </div>
+      <div class="lmctUpgradeGain">
+        <span class="lmctUpgradeGainStrong">5×</span>
+        <span class="lmctUpgradeGainLabel">more</span>
+      </div>
+    </article>
+    <article class="lmctUpgradeRow">
+      <div class="lmctUpgradeFeature">
+        <span class="lmctUpgradeIconBox" aria-hidden="true">
+          <svg class="lmctUpgradeFeatureIcon" focusable="false"><use href="#lmctUpgradeIconTag"></use></svg>
+        </span>
+        <span class="lmctUpgradeFeatureText">
+          <span class="lmctUpgradeFeatureName">Partner discounts</span>
+          <span class="lmctUpgradeFeatureHint">Better offers from our partners</span>
+        </span>
+      </div>
+      <div class="lmctUpgradeValue lmctUpgradeValueEntry">
+        <span class="lmctUpgradeValueMain">Entry</span>
+        <span class="lmctUpgradeValueSub">discounts</span>
+      </div>
+      <span class="lmctUpgradeRowArrow" aria-hidden="true">
+        <svg focusable="false"><use href="#lmctUpgradeIconArrow"></use></svg>
+      </span>
+      <div class="lmctUpgradeValue lmctUpgradeValuePremium">
+        <span class="lmctUpgradeValueMain">Premium</span>
+        <span class="lmctUpgradeValueSub">discounts</span>
+      </div>
+      <div class="lmctUpgradeGain">
+        <span class="lmctUpgradeGainStrong">★</span>
+        <span class="lmctUpgradeGainLabel">better offers</span>
+      </div>
+    </article>
+    <article class="lmctUpgradeRow">
+      <div class="lmctUpgradeFeature">
+        <span class="lmctUpgradeIconBox" aria-hidden="true">
+          <svg class="lmctUpgradeFeatureIcon" focusable="false"><use href="#lmctUpgradeIconPercent"></use></svg>
+        </span>
+        <span class="lmctUpgradeFeatureText">
+          <span class="lmctUpgradeFeatureName">In-store discount</span>
+          <span class="lmctUpgradeFeatureHint">Save more every time you shop</span>
+        </span>
+      </div>
+      <div class="lmctUpgradeValue lmctUpgradeValueEntry">
+        <span class="lmctUpgradeValueMain">5%</span>
+        <span class="lmctUpgradeValueSub">off</span>
+      </div>
+      <span class="lmctUpgradeRowArrow" aria-hidden="true">
+        <svg focusable="false"><use href="#lmctUpgradeIconArrow"></use></svg>
+      </span>
+      <div class="lmctUpgradeValue lmctUpgradeValuePremium">
+        <span class="lmctUpgradeValueMain">7.5%</span>
+        <span class="lmctUpgradeValueSub">off</span>
+      </div>
+      <div class="lmctUpgradeGain">
+        <span class="lmctUpgradeGainStrong">+50%</span>
+        <span class="lmctUpgradeGainLabel">bigger discount</span>
+      </div>
+    </article>
+    <article class="lmctUpgradeRow">
+      <div class="lmctUpgradeFeature">
+        <span class="lmctUpgradeIconBox" aria-hidden="true">
+          <svg class="lmctUpgradeFeatureIcon" focusable="false"><use href="#lmctUpgradeIconMoney"></use></svg>
+        </span>
+        <span class="lmctUpgradeFeatureText">
+          <span class="lmctUpgradeFeatureName">Potential savings</span>
+          <span class="lmctUpgradeFeatureHint">Estimated potential member savings</span>
+        </span>
+      </div>
+      <div class="lmctUpgradeValue lmctUpgradeValueEntry">
+        <span class="lmctUpgradeValueSub">Up to</span>
+        <span class="lmctUpgradeValueMain">$50,000</span>
+      </div>
+      <span class="lmctUpgradeRowArrow" aria-hidden="true">
+        <svg focusable="false"><use href="#lmctUpgradeIconArrow"></use></svg>
+      </span>
+      <div class="lmctUpgradeValue lmctUpgradeValuePremium">
+        <span class="lmctUpgradeValueSub">Up to</span>
+        <span class="lmctUpgradeValueMain">$150,000</span>
+      </div>
+      <div class="lmctUpgradeGain">
+        <span class="lmctUpgradeGainStrong">3×</span>
+        <span class="lmctUpgradeGainLabel">more savings</span>
+      </div>
+    </article>
+  </div>
+</section>

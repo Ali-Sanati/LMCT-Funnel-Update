@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LMCT+ Prizes section (light)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* Scoped to .pz so it can't collide with the live page. Swap vehicles by editing the CONFIG in the script. */
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .pz {
+        --ink: #0a1f44;
+        --blue: #1d6fe0;
+        --sky: #e6f0ff;
+        --mist: #f4f8ff;
+        --line: #cfdff5;
+        --grey: #465872;
+        --lime: #bdff36;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        color: var(--ink);
+        font-family: Inter, system-ui, sans-serif;
+        padding: clamp(64px, 8vw, 120px) 0;
+        background: radial-gradient(90% 50% at 50% 0%, #cfe2ff 0%, #0000 70%), linear-gradient(180deg, #e3eeff 0%, #f6f9ff 100%);
+      }
+      .pz *,
+      .pz *::before,
+      .pz *::after {
+        box-sizing: border-box;
+      }
+      .pz h2,
+      .pz h3,
+      .pz h4,
+      .pz p,
+      .pz dl,
+      .pz dd,
+      .pz figure,
+      .pz blockquote {
+        margin: 0;
+      }
+      .pz button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .pz :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      .pz-wrap {
+        width: min(92%, 1260px);
+        margin-inline: auto;
+      }
+      .pz-display {
+        font-family: Anton, Impact, sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        line-height: 0.98;
+      }
+      .pz-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        box-shadow: 0 10px 30px #1d6fe014;
+      }
+
+      .pz-intro {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 32px;
+        align-items: end;
+        margin-bottom: clamp(24px, 4vw, 48px);
+      }
+      .pz-intro h2 {
+        font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+        font-style: italic;
+      }
+      .pz-intro h2 span {
+        display: block;
+        color: var(--blue);
+      }
+      .pz-intro p {
+        max-width: 46ch;
+        margin-top: 18px;
+        color: var(--grey);
+        line-height: 1.6;
+      }
+      .pz-quote {
+        border-left: 3px solid var(--blue);
+        padding-left: 16px;
+      }
+      .pz-quote blockquote {
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .pz-quote figcaption {
+        margin-top: 8px;
+        color: var(--grey);
+        font-size: 0.875rem;
+      }
+
+      .pz-story {
+        display: grid;
+        grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr);
+        gap: 20px 40px;
+        align-items: start;
+        margin-top: clamp(24px, 4vw, 40px);
+        padding: clamp(22px, 3vw, 36px);
+      }
+      .pz-story h3 {
+        font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      }
+      .pz-story p {
+        max-width: 62ch;
+        color: var(--grey);
+        line-height: 1.7;
+        font-size: 1.02rem;
+        text-wrap: pretty;
+      }
+      .pz-story p + p {
+        margin-top: 14px;
+      }
+      .pz-more {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.5s var(--ease);
+      }
+      .pz-more > div {
+        overflow: hidden;
+        min-height: 0;
+      }
+      .pz-more[data-open="true"] {
+        grid-template-rows: 1fr;
+      }
+      .pz-more p:first-child {
+        margin-top: 14px;
+      }
+      .pz-story .pz-btn {
+        margin: 18px 0 0;
+        min-height: 44px;
+        padding: 8px 20px;
+      }
+      .pz-story .pz-btn::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) translateY(-2px);
+        transition: transform 0.3s var(--ease);
+      }
+      .pz-story .pz-btn[aria-expanded="true"]::after {
+        transform: rotate(-135deg);
+      }
+
+      /* Light stage */
+      .pz-stage {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: 0 24px 60px #1d6fe01f;
+        background: radial-gradient(55% 70% at 55% 40%, #fff 0%, #e4efff 55%, #cfe1fb 100%);
+      }
+      .pz-name {
+        position: absolute;
+        inset: 5% 0 auto;
+        text-align: center;
+        font-size: clamp(6rem, 22vw, 20rem);
+        line-height: 0.9;
+        color: transparent;
+        -webkit-text-stroke: 1.5px #1d6fe02e;
+        pointer-events: none;
+        user-select: none;
+      }
+      .pz-car {
+        position: relative;
+        width: min(100%, 1100px);
+        margin: clamp(24px, 4vw, 56px) auto 0;
+        aspect-ratio: 1672/941;
+      }
+      .pz-car::before {
+        content: "";
+        position: absolute;
+        left: 5%;
+        right: 1%;
+        bottom: 6%;
+        height: 9%;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, #0a1f4455, #0000);
+        filter: blur(8px);
+      }
+      .pz-car img {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        opacity: 0;
+        transform: translateX(-7%);
+        transition:
+          opacity 0.9s var(--ease),
+          transform 1.3s var(--ease);
+      }
+      .pz-in .pz-car img {
+        opacity: 1;
+        transform: none;
+      }
+      .pz-pin {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        z-index: 2;
+        width: 34px;
+        height: 34px;
+        margin: -17px 0 0 -17px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.8rem;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 14px #0a1f4455;
+        opacity: 0;
+        transform: scale(0.4);
+        transition:
+          opacity 0.4s,
+          transform 0.5s var(--ease),
+          background 0.2s;
+      }
+      .pz-in .pz-pin {
+        opacity: 1;
+        transform: none;
+        transition-delay: calc(0.9s + var(--i) * 0.09s);
+      }
+      .pz-pin[aria-pressed="true"] {
+        background: var(--ink);
+        transition-delay: 0s;
+      }
+      .pz-pin[aria-pressed="true"]::after {
+        content: "";
+        position: absolute;
+        inset: -9px;
+        border-radius: 50%;
+        border: 2px solid var(--blue);
+        animation: pz-ping 1.8s ease-out infinite;
+      }
+      @keyframes pz-ping {
+        from {
+          transform: scale(0.7);
+          opacity: 0.9;
+        }
+        to {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      .pz-explore {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        border-top: 1px solid var(--line);
+        background: #ffffffd9;
+      }
+      .pz-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-right: 1px solid var(--line);
+      }
+      .pz-tabs button {
+        min-height: 64px;
+        padding: 12px 16px;
+        text-align: left;
+        font-weight: 700;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .pz-tabs button:nth-child(3n) {
+        border-right: 0;
+      }
+      .pz-tabs button:hover {
+        background: var(--sky);
+      }
+      .pz-tabs button[aria-pressed="true"] {
+        background: var(--blue);
+        color: #fff;
+      }
+      .pz-detail {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        padding: 20px clamp(16px, 3vw, 32px);
+        min-height: 128px;
+      }
+      .pz-detail img {
+        width: 140px;
+        aspect-ratio: 1.5;
+        object-fit: cover;
+        border-radius: 10px;
+        flex: none;
+      }
+      .pz-detail h3 {
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+      .pz-detail p {
+        margin-top: 6px;
+        color: var(--grey);
+        line-height: 1.55;
+        font-size: 0.95rem;
+      }
+
+      .pz-specrow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 20px clamp(28px, 8vw, 110px);
+        margin-top: clamp(28px, 4vw, 44px);
+      }
+      .pz-specs {
+        display: contents;
+      }
+      .pz-specs div {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      .pz-specs dd {
+        font:
+          clamp(2.6rem, 6vw, 5rem)/1 Anton,
+          Impact,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .pz-specs dd small {
+        margin-left: 6px;
+        font-size: 0.35em;
+        color: var(--blue);
+      }
+      .pz-specs dt {
+        color: var(--grey);
+        font-size: 0.9rem;
+      }
+      .pz-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 10px 22px;
+        border-radius: 99px;
+        font-weight: 800;
+        border: 2px solid var(--ink);
+        background: #fff;
+        margin-left: auto;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .pz-btn:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      /* Car or cash */
+      .pz-choose {
+        margin-top: clamp(56px, 8vw, 110px);
+      }
+      .pz-choose > h3 {
+        font-size: clamp(2rem, 4.4vw, 3.6rem);
+      }
+      .pz-choose > p {
+        margin: 12px 0 24px;
+        color: var(--grey);
+      }
+      .pz-split {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 16px;
+        min-height: 360px;
+        transition: grid-template-columns 0.7s var(--ease);
+      }
+      .pz-split[data-pick="cash"] {
+        grid-template-columns: 1fr 1.5fr;
+      }
+      .pz-opt {
+        position: relative;
+        overflow: hidden;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        text-align: left;
+        padding: clamp(20px, 3vw, 36px);
+        border-radius: 22px;
+        border: 2px solid var(--line);
+        background: #fff;
+        transition:
+          border-color 0.3s,
+          opacity 0.4s;
+      }
+      .pz-opt[aria-pressed="false"] {
+        filter: saturate(0.7);
+      }
+      .pz-opt[aria-pressed="true"] {
+        border-color: var(--blue);
+        box-shadow: 0 22px 50px #1d6fe02e;
+      }
+      .pz-opt-car {
+        background:
+          var(--car) right -3% bottom -8% / auto 84% no-repeat,
+          radial-gradient(70% 80% at 75% 85%, #fff, #0000 70%),
+          linear-gradient(160deg, #fff, #d6e6ff);
+      }
+      .pz-opt-cash {
+        border-color: #1f6b3f;
+        color: #fff;
+        background:
+          radial-gradient(circle at 50% 8%, rgba(67, 255, 119, 0.22), transparent 28%), radial-gradient(circle at 16% 24%, rgba(255, 218, 85, 0.16), transparent 28%),
+          radial-gradient(circle at 84% 18%, rgba(43, 255, 135, 0.14), transparent 30%), linear-gradient(180deg, #082514 0%, #04170d 46%, #020a06 100%);
+      }
+      .pz-opt-cash[aria-pressed="true"] {
+        border-color: var(--lime);
+        box-shadow: 0 22px 50px #0a3a1f66;
+      }
+      .pz-opt-cash i {
+        background: #ffffff22;
+        color: #d6f5e0;
+      }
+      .pz-opt-cash[aria-pressed="true"] i {
+        background: var(--lime);
+        color: var(--ink);
+      }
+      .pz-opt b {
+        position: relative;
+        z-index: 2;
+        font:
+          clamp(2rem, 4.4vw, 3.8rem)/1 Anton,
+          Impact,
+          sans-serif;
+        text-transform: uppercase;
+      }
+      .pz-opt-cash b {
+        color: #c8ffb0;
+      }
+      .pz-opt-cash span {
+        color: #c3e6cf;
+      }
+      .pz-opt span {
+        position: relative;
+        z-index: 2;
+        margin-top: 10px;
+        color: var(--grey);
+        line-height: 1.5;
+        max-width: 30ch;
+      }
+      .pz-opt i {
+        position: absolute;
+        z-index: 3;
+        top: 18px;
+        right: 18px;
+        font-style: normal;
+        font-weight: 800;
+        font-size: 0.8rem;
+        padding: 6px 12px;
+        border-radius: 99px;
+        background: var(--sky);
+        color: var(--blue);
+      }
+      .pz-opt[aria-pressed="true"] i {
+        background: var(--blue);
+        color: #fff;
+      }
+      .pz-confetti {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .pz-money {
+        position: absolute;
+        z-index: 1;
+        right: -6%;
+        bottom: -10%;
+        width: 64%;
+        filter: drop-shadow(0 18px 24px #000a);
+        transition: transform 0.8s var(--ease);
+      }
+      .pz-opt-cash[aria-pressed="true"] .pz-money {
+        transform: scale(1.08) rotate(-2deg);
+      }
+      .pz-note {
+        position: absolute;
+        z-index: 1;
+        top: -20%;
+        left: var(--l);
+        width: var(--w);
+        opacity: 0;
+        pointer-events: none;
+        animation: pz-fall var(--d) linear var(--delay) infinite paused;
+      }
+      .pz-opt-cash[aria-pressed="true"] .pz-note {
+        animation-play-state: running;
+      }
+      @keyframes pz-fall {
+        0% {
+          transform: translate(0, 0) rotate(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.95;
+        }
+        90% {
+          opacity: 0.95;
+        }
+        100% {
+          transform: translate(var(--dx), 480px) rotate(var(--r));
+          opacity: 0;
+        }
+      }
+
+      .pz-runners {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .pz-run {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 26px clamp(20px, 3vw, 36px);
+      }
+      .pz-run em {
+        font:
+          italic 5.4rem/0.8 Anton,
+          Impact,
+          sans-serif;
+        color: transparent;
+        -webkit-text-stroke: 2px var(--tone);
+        flex: none;
+      }
+      .pz-run h3 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--grey);
+      }
+      .pz-run strong {
+        display: block;
+        margin-top: 4px;
+        font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+        font-weight: 800;
+      }
+      .pz-run:nth-child(1) {
+        --tone: #5f6f86;
+        border-color: #b3bfd0;
+        background: linear-gradient(135deg, #f7f9fc 0%, #d3dae5 45%, #f1f4f8 70%, #bcc6d4 100%);
+        box-shadow: 0 10px 30px #5f6f8626;
+      }
+      .pz-run:nth-child(2) {
+        --tone: #8f5f0f;
+        border-color: #dcb44d;
+        background: linear-gradient(135deg, #fff8dc 0%, #f3d675 45%, #fff0b3 70%, #e2b84a 100%);
+        box-shadow: 0 10px 30px #c8951c2e;
+      }
+      .pz-run:nth-child(1) h3,
+      .pz-run:nth-child(2) h3 {
+        color: #3d4a5e;
+      }
+
+      .pz-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: clamp(28px, 4vw, 48px);
+        padding: 22px clamp(20px, 3vw, 40px);
+        border-radius: 22px;
+        background: var(--lime);
+        color: var(--ink);
+        text-decoration: none;
+        box-shadow: 0 14px 34px #bdff3655;
+        transition: transform 0.3s var(--ease);
+      }
+      .pz-cta b {
+        font:
+          clamp(1.8rem, 4vw, 3.2rem)/1 Anton,
+          Impact,
+          sans-serif;
+        text-transform: uppercase;
+      }
+      .pz-cta span {
+        font-weight: 700;
+      }
+      .pz-cta:hover {
+        transform: translateY(-3px);
+      }
+
+      /* Specs dialog */
+      .pz-dialog {
+        width: min(920px, 94vw);
+        max-height: 90vh;
+        padding: 0;
+        border: 0;
+        border-radius: 24px;
+        color: var(--ink);
+        background: #fff;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .pz-dialog::backdrop {
+        background: #0a1f44b3;
+        backdrop-filter: blur(4px);
+      }
+      .pz-dialog[open] {
+        animation: pz-pop 0.35s var(--ease);
+      }
+      @keyframes pz-pop {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.98);
+        }
+      }
+      .pz-dhead {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 28px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .pz-dhead h2 {
+        margin: 0;
+        font:
+          clamp(1.6rem, 3vw, 2.4rem)/1 Anton,
+          Impact,
+          sans-serif;
+        text-transform: uppercase;
+      }
+      .pz-x {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--sky);
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+      .pz-groups {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 36px;
+        padding: 24px 28px 32px;
+      }
+      .pz-groups h3 {
+        margin: 0 0 8px;
+        font-size: 1.1rem;
+        color: var(--blue);
+      }
+      .pz-groups dl > div {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 4px 12px;
+        padding: 9px 0;
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+      .pz-groups dt {
+        font-weight: 700;
+      }
+      .pz-groups dd {
+        margin: 0;
+        color: var(--grey);
+      }
+
+      @media (max-width: 860px) {
+        .pz-intro,
+        .pz-explore,
+        .pz-runners,
+        .pz-groups,
+        .pz-story {
+          grid-template-columns: 1fr;
+        }
+        .pz-tabs {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .pz-split,
+        .pz-split[data-pick="cash"] {
+          grid-template-columns: 1fr;
+          transition: none;
+        }
+        .pz-btn {
+          margin-left: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .pz-pin {
+          display: none;
+        }
+        .pz-tabs {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+        }
+        .pz-tabs button {
+          flex: none;
+          scroll-snap-align: start;
+          border-bottom: 0;
+        }
+        .pz-detail {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .pz-detail img {
+          width: 100%;
+        }
+        .pz-run em {
+          font-size: 4rem;
+        }
+        .pz-cta {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .pz-groups dl > div {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pz *,
+        .pz *::before,
+        .pz *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .pz-car img,
+        .pz-pin {
+          opacity: 1;
+          transform: none;
+        }
+        .pz-note {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="pz" id="prizes" aria-labelledby="pz-title">
+      <div class="pz-wrap">
+        <div class="pz-intro">
+          <div>
+            <h2 id="pz-title" class="pz-display"><span data-k="headline"></span><span data-k="headline2"></span></h2>
+            <p data-k="intro"></p>
+          </div>
+          <figure class="pz-quote">
+            <blockquote data-k="quote"></blockquote>
+            <figcaption data-k="by"></figcaption>
+          </figure>
+        </div>
+
+        <div class="pz-stage" data-stage>
+          <div class="pz-name pz-display" aria-hidden="true" data-k="short"></div>
+          <div class="pz-car">
+            <img data-k="car" width="1672" height="941" alt="" />
+            <div id="pz-pins" role="group" aria-label="Vehicle features"></div>
+          </div>
+          <div class="pz-explore">
+            <div class="pz-tabs" id="pz-tabs" role="group" aria-label="Vehicle feature details"></div>
+            <div class="pz-detail" id="pz-detail" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="pz-specrow">
+          <dl class="pz-specs" id="pz-specs"></dl>
+          <button class="pz-btn" id="pz-open" aria-haspopup="dialog">View full specs</button>
+        </div>
+
+        <div class="pz-choose">
+          <h3 class="pz-display">Your call, if you win first prize</h3>
+          <p>The first prize winner chooses the vehicle or the cash.</p>
+          <div class="pz-split" id="pz-split" data-pick="car" role="group" aria-label="First prize choice">
+            <button class="pz-opt pz-opt-car" data-prize="car" aria-pressed="true">
+              <canvas class="pz-confetti" aria-hidden="true"></canvas><i>Selected</i><b data-k="takeCar"></b><span data-k="carLine"></span>
+            </button>
+            <button class="pz-opt pz-opt-cash" data-prize="cash" aria-pressed="false" id="pz-cash">
+              <i>Preview</i>
+              <img class="pz-money" src="https://images.clickfunnels.com/09/0204de153341edb31b11bf2c36511d/money.png" alt="" loading="lazy" />
+              <b data-k="takeCash"></b><span>Cash alternative, paid instead of the vehicle.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pz-runners">
+          <div class="pz-card pz-run">
+            <em aria-hidden="true">2</em>
+            <div>
+              <h3>2nd prize</h3>
+              <strong>A$2,500 partner credit</strong>
+            </div>
+          </div>
+          <div class="pz-card pz-run">
+            <em aria-hidden="true">3</em>
+            <div>
+              <h3>3rd prize</h3>
+              <strong>A$1,000 partner credit</strong>
+            </div>
+          </div>
+        </div>
+
+        <a class="pz-cta" href="#packages"><b>Enter now</b><span>Packages from A$20</span></a>
+
+        <section class="pz-card pz-story" aria-labelledby="pz-stitle">
+          <h3 id="pz-stitle" class="pz-display" data-k="storyTitle"></h3>
+          <div>
+            <div id="pz-story-now"></div>
+            <div class="pz-more" id="pz-more" data-open="false"><div id="pz-story-more" inert></div></div>
+            <button class="pz-btn" id="pz-toggle" aria-expanded="false" aria-controls="pz-story-more" hidden>Read the full story</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <dialog class="pz pz-dialog" id="pz-dialog" aria-labelledby="pz-dtitle">
+      <div class="pz-dhead">
+        <h2 id="pz-dtitle" data-k="dtitle"></h2>
+        <button class="pz-x" id="pz-close" aria-label="Close specs">×</button>
+      </div>
+      <div class="pz-groups" id="pz-groups"></div>
+    </dialog>
+
+    <script>
+      (() => {
+        "use strict";
+        /* ===== CONFIG: change this object to reuse the section for another vehicle ===== */
+        const CONFIG = {
+          headline: "Three ways to win.",
+          headline2: "One is a Lamborghini.",
+          short: "Urus",
+          intro: "First prize is Adrian’s MY24 Urus Performante in Grigio Keres Matt, or A$300,000 cash if you’d rather. Second and third prizes are partner credit.",
+          quote: "“Whenever I’m back in Australia, this is my daily driver.”",
+          by: "Adrian Portelli",
+          car: "https://images.clickfunnels.com/bf/74026fddf246929e47df4aec3f5ce3/right-side-angle.png",
+          cardCar: "https://images.clickfunnels.com/85/9719d74781483a874caeacdd5d1c4b/Matte-Gray-Lamborghini-Urus-Performante-1-.png",
+          carAlt: "Right-side profile of Adrian’s matte grey Lamborghini Urus Performante",
+          takeCar: "Keep the Urus",
+          takeCash: "Or take A$300,000",
+          carLine: "490 kW, matte carbon fibre and 23-inch Pelope wheels, ready to drive.",
+          // STORY: placeholder copy for the Urus, built only from facts already on this page. Replace per vehicle.
+          // 'preview' = how many paragraphs are visible before "Read the full story". Keep the strongest lines first.
+          story: {
+            title: "Why Adrian loves it",
+            preview: 2,
+            paragraphs: [
+              "This is Adrian’s MY24 Urus Performante in Grigio Keres Matt, and it’s what he drives whenever he’s back in Australia.",
+              "Matte carbon fibre, 23-inch black Pelope wheels and yellow calipers give it a stance that means business. You’ll be looking back at it every time you park it.",
+              "Inside, it’s four Alcantara seats with ventilation, massage and heating up front, and the titanium Akrapovič exhaust finishes it off.",
+              "One of you gets the choice. Good luck!",
+            ],
+          },
+          dtitle: "Urus Performante specs",
+          stats: [
+            ["Power", 490, 0, "kW"],
+            ["0–100 km/h", 3.3, 1, "sec"],
+            ["Top speed", 306, 0, "km/h"],
+          ],
+          // x/y are percentages of the car image
+          features: [
+            { t: "Carbon fibre bonnet", x: 88, y: 44, img: "https://images.clickfunnels.com/ae/6e3e7d0c1842a8a42255a902ffcac5/Full-Matt-CARBON-FIBRE-PACKAGE-Carbon-bonnet-roof-and-exterior-.jpg", d: "Visible carbon fibre on the bonnet, with a matte carbon fibre roof and exterior accents." },
+            { t: "Alcantara cabin", x: 53, y: 31, img: "https://images.clickfunnels.com/db/2b3d57081a425bbcfbf7382d60f40b/4-Seats-EXCLUSIVE-LUXURY-INTERIOR-Alcantara-massage-seats-and-B-O-audio-.jpg", d: "Nero Alcantara with Giallo Taurus stitching, ventilated massage seats up front, and heated rear seats." },
+            { t: "Pelope wheels", x: 81, y: 66, img: "https://images.clickfunnels.com/6f/a47cd9e400411897d01061ce865e4a/23-Inch-Pelope-Wheels-DIAMOND-FINISHED-BLACK-WHEELS-.jpg", d: "23-inch diamond-finished black alloys with titanium bolts, yellow brake calipers and Pirelli P Zero tyres." },
+            { t: "Twin-turbo V8", x: 74, y: 40, img: "https://images.clickfunnels.com/c4/42d745e13e403b84549682843e1d4e/490kW-4.0L-TWIN-TURBO-V8-666-PS-850Nm-torque-.jpg", d: "The 4.0L petrol V8 delivers 490 kW and 850 Nm through an eight-speed automatic and all-wheel drive." },
+            { t: "Titanium exhaust", x: 6, y: 68, img: "https://images.clickfunnels.com/03/851884f39240c1a3a81f6215e056b4/Urus-34-1-.jpg", d: "The Akrapovič titanium sports exhaust exits beneath the rear diffuser." },
+            { t: "Rear view", x: 5, y: 41, img: "https://images.clickfunnels.com/03/851884f39240c1a3a81f6215e056b4/Urus-34-1-.jpg", d: "See the roof spoiler, slim tail lights and sculpted rear diffuser from behind." },
+          ],
+          groups: {
+            Performance: [
+              ["Model", "MY24 Lamborghini Urus Performante"],
+              ["Engine", "4.0L twin-turbo petrol V8"],
+              ["Power and torque", "490 kW (666 PS) and 850 Nm"],
+              ["Acceleration and top speed", "0–100 km/h in 3.3 seconds and 306 km/h top speed"],
+              ["Transmission and drive", "8-speed automatic and all-wheel drive"],
+              ["Exhaust", "Titanium Akrapovič exhaust"],
+            ],
+            Exterior: [
+              ["Paint", "Grigio Keres Matt"],
+              ["Carbon fibre", "Full matte exterior package with a visible carbon fibre bonnet and matte carbon fibre roof"],
+              ["Wheels", "23-inch diamond-finished black Pelope wheels with titanium bolts"],
+              ["Tyres and brakes", "Pirelli P Zero tyres and yellow brake calipers"],
+              ["Wipers", "Integrated washer nozzles"],
+            ],
+            Cabin: [
+              ["Upholstery", "Nero Cosmus and Nero Ade Alcantara with Performante trim and Giallo Taurus stitching"],
+              ["Seats", "Four seats with electric adjustment, ventilation and massage in front and heating in the rear"],
+              ["Steering wheel", "Alcantara sport wheel with a dark chrome bezel, red centre marker and Giallo Taurus stitching"],
+              ["Carbon fibre and trim", "Matte carbon package including kick plates and rear console, plus Rosso Efesto interior door handles"],
+              ["Floor mats", "Nero Ade mats with leather piping and double stitching"],
+              ["Comfort", "Soft-close doors, sunblinds and the Premium Air Quality System"],
+            ],
+            Technology: [
+              ["Audio", "Bang & Olufsen Advanced 3D sound and DAB digital radio"],
+              ["Entertainment", "Rear seat entertainment system"],
+              ["Driver assistance", "Head-up display and night vision"],
+              ["Convenience", "Ambient Light Package and garage door opener"],
+            ],
+          },
+        };
+        const $ = (q, p = document) => p.querySelector(q),
+          $$ = (q, p = document) => [...p.querySelectorAll(q)];
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Fill text and image slots
+        $$("[data-k]").forEach((el) => {
+          const v = CONFIG[el.dataset.k];
+          if (el.tagName === "IMG") {
+            el.src = v;
+            el.alt = CONFIG.carAlt;
+          } else el.textContent = v;
+        });
+        // Story: first N paragraphs always visible, the rest expand inline
+        const st = CONFIG.story,
+          para = (a) => a.map((t) => `<p>${t}</p>`).join("");
+        $("[data-k=storyTitle]").textContent = st.title;
+        $("#pz-story-now").innerHTML = para(st.paragraphs.slice(0, st.preview));
+        $("#pz-story-more").innerHTML = para(st.paragraphs.slice(st.preview));
+        if (st.paragraphs.length > st.preview) {
+          const btn = $("#pz-toggle"),
+            more = $("#pz-more"),
+            body = $("#pz-story-more");
+          btn.hidden = false;
+          btn.onclick = () => {
+            const open = btn.getAttribute("aria-expanded") !== "true";
+            btn.setAttribute("aria-expanded", String(open));
+            more.dataset.open = String(open);
+            body.inert = !open;
+            btn.firstChild.textContent = open ? "Show less" : "Read the full story";
+          };
+        }
+        $(".pz").style.setProperty("--car", `url("${CONFIG.car}")`);
+        $$(".pz-opt-car").forEach((el) => el.style.setProperty("--car", `url("${CONFIG.cardCar}")`));
+
+        // Specs, groups, pins, tabs
+        $("#pz-specs").innerHTML = CONFIG.stats.map(([l, v, d, u]) => `<div><dt>${l}</dt><dd><span data-to="${v}" data-dec="${d}">${v.toFixed(d)}</span><small>${u}</small></dd></div>`).join("");
+        $("#pz-groups").innerHTML = Object.entries(CONFIG.groups)
+          .map(([g, rows]) => `<section><h3>${g}</h3><dl>${rows.map(([t, d]) => `<div><dt>${t}</dt><dd>${d.replace(/&/g, "&amp;")}</dd></div>`).join("")}</dl></section>`)
+          .join("");
+        const pins = $("#pz-pins"),
+          tabs = $("#pz-tabs"),
+          detail = $("#pz-detail");
+        pins.innerHTML = CONFIG.features
+          .map((f, i) => `<button class="pz-pin" style="--x:${f.x}%;--y:${f.y}%;--i:${i}" data-i="${i}" aria-pressed="false" aria-label="${i + 1}. ${f.t}">${i + 1}</button>`)
+          .join("");
+        tabs.innerHTML = CONFIG.features.map((f, i) => `<button data-i="${i}" aria-pressed="false">${f.t}</button>`).join("");
+        function pick(i) {
+          const f = CONFIG.features[i];
+          $$("[data-i]", pins)
+            .concat($$("[data-i]", tabs))
+            .forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+          // The hosted photos hide gracefully if they cannot load.
+          detail.innerHTML = `<img src="${f.img}" alt="" loading="lazy" onerror="this.remove()"><div><h3>${f.t}</h3><p>${f.d}</p></div>`;
+          if (!reduced)
+            detail.animate(
+              [
+                { opacity: 0, transform: "translateY(6px)" },
+                { opacity: 1, transform: "none" },
+              ],
+              { duration: 320, easing: "ease-out" },
+            );
+        }
+        [pins, tabs].forEach((g) =>
+          g.addEventListener("click", (e) => {
+            const b = e.target.closest("[data-i]");
+            if (b) pick(+b.dataset.i);
+          }),
+        );
+        pick(0);
+
+        // Falling notes in the cash panel (only run while Cash is selected)
+        const notes = ["8f/ffe34f15754ddd96c0be6e7320108d/note1-optimized.png", "73/8f8e23ec894d11b801714dfe1e2518/note2.png", "b8/5fc0a4b0344e1ebcd8fe1f439624bf/note3.png"];
+        $("#pz-cash").insertAdjacentHTML(
+          "afterbegin",
+          [8, 24, 44, 62, 78, 90]
+            .map(
+              (l, k) =>
+                `<img class="pz-note" alt="" loading="lazy" src="https://images.clickfunnels.com/${notes[k % 3]}" style="--l:${l}%;--w:${44 + (k % 3) * 10}px;--d:${4.2 + k * 0.4}s;--delay:${-k * 0.8}s;--dx:${k % 2 ? 26 : -26}px;--r:${k % 2 ? 200 : -200}deg">`,
+            )
+            .join(""),
+        );
+
+        // One orchestrated moment: car drives in, then pins appear in sequence
+        const stage = $("[data-stage]");
+        new IntersectionObserver(
+          ([e], o) => {
+            if (e.isIntersecting) {
+              stage.classList.add("pz-in");
+              o.disconnect();
+            }
+          },
+          { threshold: 0.25 },
+        ).observe(stage);
+
+        // Count-up
+        const specs = $("#pz-specs");
+        new IntersectionObserver(
+          ([e], o) => {
+            if (!e.isIntersecting) return;
+            o.disconnect();
+            if (reduced) return;
+            $$("[data-to]", specs).forEach((el) => {
+              const to = +el.dataset.to,
+                dec = +el.dataset.dec,
+                t0 = performance.now();
+              (function step(now) {
+                const p = Math.min(1, (now - t0) / 1400);
+                el.textContent = (to * (1 - Math.pow(1 - p, 4))).toFixed(dec);
+                if (p < 1) requestAnimationFrame(step);
+              })(t0);
+            });
+          },
+          { threshold: 0.6 },
+        ).observe(specs);
+
+        // Car or cash, synced with the hero .switch buttons if the page has them
+        const split = $("#pz-split");
+        function choose(prize, fromHero) {
+          split.dataset.pick = prize;
+          $$(".pz-opt", split).forEach((b) => {
+            const on = b.dataset.prize === prize;
+            b.setAttribute("aria-pressed", String(on));
+            $("i", b).textContent = on ? "Selected" : "Preview";
+          });
+          if (fromHero) return;
+          $(".visual")?.classList.toggle("show-cash", prize === "cash");
+          $$(".switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.prize === prize)));
+        }
+        split.addEventListener("click", (e) => {
+          const b = e.target.closest(".pz-opt");
+          if (b) choose(b.dataset.prize);
+        });
+        document.addEventListener("click", (e) => {
+          const b = e.target.closest(".switch button");
+          if (b && !b.closest(".pz")) choose(b.dataset.prize, true);
+        });
+
+        // Falling confetti inside the Urus card. Self-contained (no library): each click runs it for 3 seconds, then it stops.
+        (() => {
+          const card = $(".pz-opt-car"),
+            canvas = $(".pz-confetti", card),
+            ctx = canvas.getContext("2d");
+          if (!ctx || reduced) return;
+          // Your TY-page palette: brand blues plus silvers and greys
+          const colors = ["#0476c4", "#0C9FFD", "#3fb8ff", "#7dd3ff", "#1a4d80", "#c8ced4", "#8a9099", "#5a6068"];
+          let W = 0,
+            H = 0,
+            parts = [],
+            until = 0,
+            visible = false,
+            running = false,
+            last = 0,
+            acc = 0;
+          const RUN_MS = 3000,
+            live = () => performance.now() < until;
+          const rnd = (a, b) => Math.random() * (b - a) + a;
+          function size() {
+            const r = card.getBoundingClientRect(),
+              d = Math.min(devicePixelRatio || 1, 2);
+            W = r.width;
+            H = r.height;
+            canvas.width = W * d;
+            canvas.height = H * d;
+            ctx.setTransform(d, 0, 0, d, 0, 0);
+          }
+          new ResizeObserver(size).observe(card);
+          size();
+          const spawn = (n) => {
+            for (let i = 0; i < n; i++)
+              parts.push({
+                x: rnd(0, W),
+                y: rnd(-30, -6),
+                w: rnd(6, 11),
+                h: rnd(10, 16),
+                vy: rnd(1.3, 3),
+                vx: rnd(-0.4, 0.4),
+                rot: rnd(0, 6.28),
+                vr: rnd(-0.12, 0.12),
+                sw: rnd(0, 6.28),
+                c: colors[(Math.random() * colors.length) | 0],
+              });
+          };
+          function frame(t) {
+            const dt = Math.min(t - (last || t), 50);
+            last = t;
+            ctx.clearRect(0, 0, W, H);
+            if (live() && visible && !document.hidden) {
+              acc += dt;
+              while (acc > 150) {
+                spawn(3);
+                acc -= 150;
+              }
+            }
+            parts = parts.filter((p) => p.y < H + 24);
+            for (const p of parts) {
+              p.y += (p.vy * dt) / 16;
+              p.x += ((p.vx + Math.sin(p.sw) * 0.5) * dt) / 16;
+              p.rot += p.vr;
+              p.sw += 0.05;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.scale(1, Math.cos(p.sw));
+              ctx.fillStyle = p.c;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+            }
+            if ((live() && visible) || parts.length) requestAnimationFrame(frame);
+            else {
+              running = false;
+              last = 0;
+            }
+          }
+          const kick = () => {
+            if (!running && live() && visible) {
+              running = true;
+              requestAnimationFrame(frame);
+            }
+          };
+          new IntersectionObserver(([e]) => {
+            visible = e.isIntersecting;
+            kick();
+          }).observe(card);
+          card.addEventListener("click", () => {
+            until = performance.now() + RUN_MS;
+            kick();
+          });
+          $(".pz-opt-cash").addEventListener("click", () => {
+            until = 0;
+          });
+        })();
+
+        // Specs dialog: native <dialog> gives focus trap and Esc for free
+        const dlg = $("#pz-dialog");
+        $("#pz-open").onclick = () => {
+          dlg.showModal();
+          dlg.scrollTop = 0;
+        };
+        $("#pz-close").onclick = () => dlg.close();
+        dlg.addEventListener("click", (e) => {
+          const r = dlg.getBoundingClientRect();
+          if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+        });
+      })();
+    </script>
+  </body>
+</html>

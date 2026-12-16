@@ -1,0 +1,302 @@
+<!-- CD BENTO LAMBORGHINI URUS PERFORMANTE - LAZY LOADED -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap");
+  .cdBentoLmctSection {
+    font-family: "Inter", system-ui, sans-serif;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .cdBentoLmctSection *,
+  .cdBentoLmctSection *::before,
+  .cdBentoLmctSection *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  .cdBentoLmctGrid {
+    max-width: 1170px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cdBentoLmctCard {
+    --cdBentoLmctY: 24px;
+    --cdBentoLmctScale: 1;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background-image: none;
+    background-color: #111;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 30vh;
+    box-shadow:
+      0 4px 20px rgba(0, 0, 0, 0.12),
+      0 1px 4px rgba(0, 0, 0, 0.08);
+    transform: translate3d(0, var(--cdBentoLmctY), 0)
+      scale(var(--cdBentoLmctScale));
+    opacity: 0;
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.45s ease,
+      box-shadow 0.25s ease;
+    backface-visibility: hidden;
+  }
+  .cdBentoLmctCard.cdBentoLmctRevealed {
+    --cdBentoLmctY: 0px;
+    opacity: 1;
+  }
+  .cdBentoLmctCard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.35) 45%,
+      transparent 75%
+    );
+    border-radius: 10px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .cdBentoLmctContent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 18px;
+    z-index: 2;
+  }
+  .cdBentoLmctTitle {
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.25;
+    margin: 0 0 5px;
+  }
+  .cdBentoLmctSub {
+    font-size: clamp(12px, 1.5vw, 14px);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.4;
+    margin: 0;
+  }
+  @media (min-width: 900px) {
+    .cdBentoLmctGrid {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: repeat(3, clamp(150px, 30vw, 220px));
+      gap: 18px;
+    }
+    .cdBentoLmctCard {
+      min-height: 0;
+    }
+    .cdBentoLmctCard:hover {
+      --cdBentoLmctScale: 1.02;
+      box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.2),
+        0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .cdBentoLmctC1 {
+      grid-column: 1 / 4;
+      grid-row: 1 / 3;
+    }
+    .cdBentoLmctC2 {
+      grid-column: 4 / 8;
+      grid-row: 1 / 2;
+    }
+    .cdBentoLmctC3 {
+      grid-column: 4 / 6;
+      grid-row: 2 / 3;
+    }
+    .cdBentoLmctC4 {
+      grid-column: 6 / 8;
+      grid-row: 2 / 3;
+    }
+    .cdBentoLmctC5 {
+      grid-column: 1 / 4;
+      grid-row: 3 / 4;
+    }
+    .cdBentoLmctC6 {
+      grid-column: 4 / 8;
+      grid-row: 3 / 4;
+    }
+  }
+  @media (max-width: 600px) {
+    .cdBentoLmctGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cdBentoLmctCard {
+      min-height: 30vh;
+    }
+    .cdBentoLmctContent {
+      padding: 12px;
+    }
+    .cdBentoLmctTitle {
+      font-size: clamp(13px, 3.6vw, 16px);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .cdBentoLmctSub {
+      font-size: clamp(10px, 2.8vw, 12px);
+      line-height: 1.35;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cdBentoLmctCard {
+      transition: box-shadow 0.3s ease;
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>
+<section
+  class="cdBentoLmctSection"
+  id="cdBentoLmctRoot"
+  aria-label="Lamborghini Urus Performante Features"
+>
+  <div class="cdBentoLmctGrid">
+    <!-- CARD 1 -->
+    <div
+      class="cdBentoLmctCard cdBentoLmctC1"
+      data-bg="https://images.clickfunnels.com/ae/6e3e7d0c1842a8a42255a902ffcac5/Full-Matt-CARBON-FIBRE-PACKAGE-Carbon-bonnet-roof-and-exterior-.jpg"
+    >
+      <div class="cdBentoLmctContent">
+        <h3 class="cdBentoLmctTitle">Full Matte Carbon Fibre Package</h3>
+        <p class="cdBentoLmctSub">
+          Carbon bonnet, roof &amp; exterior accents
+        </p>
+      </div>
+    </div>
+    <!-- CARD 2 -->
+    <div
+      class="cdBentoLmctCard cdBentoLmctC2"
+      data-bg="https://images.clickfunnels.com/f6/42d0f4a82b4960b6a844c59bd75cde/Adrian-s-Personal-Lambo-PERSONALLY-OWNED-BY-ADRIAN-.jpg"
+    >
+      <div class="cdBentoLmctContent">
+        <h3 class="cdBentoLmctTitle">Adrian's Personal Lamborghini</h3>
+        <p class="cdBentoLmctSub">
+          Personally owned by Adrian
+        </p>
+      </div>
+    </div>
+    <!-- CARD 3 -->
+    <div
+      class="cdBentoLmctCard cdBentoLmctC3"
+      data-bg="https://images.clickfunnels.com/db/2b3d57081a425bbcfbf7382d60f40b/4-Seats-EXCLUSIVE-LUXURY-INTERIOR-Alcantara-massage-seats-and-B-O-audio-.jpg"
+    >
+      <div class="cdBentoLmctContent">
+        <h3 class="cdBentoLmctTitle">Exclusive 4-Seat Luxury Interior</h3>
+        <p class="cdBentoLmctSub">
+          Alcantara, massage seats &amp; B&amp;O audio
+        </p>
+      </div>
+    </div>
+    <!-- CARD 4 -->
+    <div
+      class="cdBentoLmctCard cdBentoLmctC4"
+      data-bg="https://images.clickfunnels.com/6f/a47cd9e400411897d01061ce865e4a/23-Inch-Pelope-Wheels-DIAMOND-FINISHED-BLACK-WHEELS-.jpg"
+    >
+      <div class="cdBentoLmctContent">
+        <h3 class="cdBentoLmctTitle">23&quot; Pelope Alloy Wheels</h3>
+        <p class="cdBentoLmctSub">
+          Diamond-finished black wheels
+        </p>
+      </div>
+    </div>
+    <!-- CARD 5 -->
+    <div
+      class="cdBentoLmctCard cdBentoLmctC5"
+      data-bg="https://images.clickfunnels.com/c4/42d745e13e403b84549682843e1d4e/490kW-4.0L-TWIN-TURBO-V8-666-PS-850Nm-torque-.jpg"
+    >
+      <div class="cdBentoLmctContent">
+        <h3 class="cdBentoLmctTitle">490kW 4.0L Twin-Turbo V8</h3>
+        <p class="cdBentoLmctSub">
+          666 PS power &amp; 850Nm torque
+        </p>
+      </div>
+    </div>
+    <!-- CARD 6 -->
+    <div
+      class="cdBentoLmctCard cdBentoLmctC6"
+      data-bg="https://images.clickfunnels.com/bc/f7fc1f1bf44df790881898b3d8a2a8/Alcantara-Performance-Steering-Wheel-FULL-ALCANTARA-WHEEL-WITH-RED-MARKER-.jpg"
+    >
+      <div class="cdBentoLmctContent">
+        <h3 class="cdBentoLmctTitle">Alcantara Performance Steering Wheel</h3>
+        <p class="cdBentoLmctSub">
+          Full Alcantara wheel with red marker
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  "use strict";
+  function initUrusBento() {
+    var section = document.getElementById("cdBentoLmctRoot");
+    if (!section || section.dataset.bentoInitialized === "true") return;
+    section.dataset.bentoInitialized = "true";
+    var cards = section.querySelectorAll(".cdBentoLmctCard");
+    if (!cards.length) return;
+    var reducedMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function loadBackground(card) {
+      var url = card.getAttribute("data-bg");
+      if (!url || card.dataset.bgLoading === "true" ||
+          card.dataset.bgLoaded === "true") return;
+      card.dataset.bgLoading = "true";
+      var img = new Image();
+      img.onload = function () {
+        card.style.backgroundImage = 'url("' + url + '")';
+        card.dataset.bgLoaded = "true";
+        card.classList.add("cdBentoLmctBgLoaded");
+      };
+      img.onerror = function () {
+        card.dataset.bgLoading = "false";
+      };
+      img.src = url;
+    }
+    cards.forEach(function (card, index) {
+      if (reducedMotion) {
+        card.classList.add("cdBentoLmctRevealed");
+      } else {
+        card.style.transitionDelay =
+          Math.min(index * 45, 180) + "ms";
+      }
+    });
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach(function (card) {
+        loadBackground(card);
+        card.classList.add("cdBentoLmctRevealed");
+      });
+      return;
+    }
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          loadBackground(entry.target);
+          entry.target.classList.add("cdBentoLmctRevealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "250px 0px 250px 0px"
+      }
+    );
+    cards.forEach(function (card) {
+      observer.observe(card);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initUrusBento);
+  } else {
+    initUrusBento();
+  }
+})();
+</script>

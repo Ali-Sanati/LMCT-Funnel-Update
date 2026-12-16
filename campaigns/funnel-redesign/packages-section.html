@@ -1,0 +1,1075 @@
+<!-- LMCT+ package section for a ClickFunnels Classic Custom HTML/JS element.
+     The funnel's existing checkout must handle css-order-entry, css-order-premium,
+     and css-order-elite. Update the data-title values below if it uses different keys.
+-->
+<div class="lmct-pkg" id="lmct-packages">
+  <style>
+    /* Optional font import if not already loaded in ClickFunnels */
+    @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap");
+
+    /* ------------------------------------------------------------
+       Scoped base (all rules prefixed with .lmct-pkg)
+       ------------------------------------------------------------ */
+    .lmct-pkg {
+      --deep: #030b17;
+      --navy: #061429;
+      --ink: #091934;
+      --lime: #bdff36;
+      --blue: #129efb;
+      --line: #d7e2f1;
+      --grey: #465872;
+      --pale: #ffffff;
+      --wrap: min(88%, 1260px);
+      position: relative;
+      color: var(--ink);
+      font-family: Montserrat, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .lmct-pkg,
+    .lmct-pkg *,
+    .lmct-pkg *::before,
+    .lmct-pkg *::after {
+      box-sizing: border-box;
+    }
+
+    .lmct-pkg svg {
+      width: 1.4em;
+      height: 1.4em;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+      flex: none;
+      display: inline-block;
+    }
+
+    .lmct-pkg .symbols {
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .lmct-pkg button,
+    .lmct-pkg a,
+    .lmct-pkg summary {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .lmct-pkg button,
+    .lmct-pkg a {
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .lmct-pkg button {
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    .lmct-pkg a {
+      text-decoration: none;
+    }
+
+    .lmct-pkg p a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .lmct-pkg :focus-visible {
+      outline: 3px solid #29aaff;
+      outline-offset: 4px;
+    }
+
+    .lmct-pkg h1,
+    .lmct-pkg h2,
+    .lmct-pkg h3,
+    .lmct-pkg b,
+    .lmct-pkg strong,
+    .lmct-pkg p {
+      margin: 0;
+    }
+
+    .lmct-pkg h1,
+    .lmct-pkg h2,
+    .lmct-pkg h3,
+    .lmct-pkg .display {
+      font-family: Montserrat, Arial, sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.12;
+      transform: skew(-7deg);
+      letter-spacing: -0.02em;
+    }
+
+    .lmct-pkg h2 {
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 900;
+    }
+
+    .lmct-pkg .wrap {
+      margin: auto;
+      width: var(--wrap);
+    }
+
+    .lmct-pkg .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.015em;
+      padding: 0 34px;
+      height: 60px;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.24s,
+        background 0.2s,
+        box-shadow 0.25s;
+    }
+
+    .lmct-pkg .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .lmct-pkg .btn:active {
+      transform: scale(0.97);
+    }
+
+    .lmct-pkg .lime {
+      color: #061425;
+      background: var(--lime);
+      box-shadow: 0 5px 26px #a5ff1f14;
+    }
+
+    .lmct-pkg .lime:hover {
+      background: #d0ff65;
+      box-shadow: 0 6px 34px #a5ff1f38;
+    }
+
+    .lmct-pkg .lime svg {
+      transform: rotate(-14deg);
+      stroke-width: 2.1;
+    }
+
+    .lmct-pkg .pale {
+      background: var(--pale);
+      color: var(--ink);
+    }
+
+    .lmct-pkg .center {
+      text-align: center;
+    }
+
+    .lmct-pkg .stripes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .lmct-pkg .stripes::before,
+    .lmct-pkg .stripes::after {
+      content: "";
+      width: 28px;
+      height: 0.57em;
+      transform: skew(-15deg);
+      background: repeating-linear-gradient(90deg, var(--blue) 0 6px, transparent 6px 10px);
+      -webkit-mask-image: linear-gradient(90deg, #0003, #000);
+      mask-image: linear-gradient(90deg, #0003, #000);
+    }
+
+    .lmct-pkg .stripes::after {
+      rotate: 180deg;
+    }
+
+    .lmct-pkg details {
+      border-bottom: 1px solid #ffffff30;
+    }
+
+    .lmct-pkg summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .lmct-pkg summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lmct-pkg summary::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background:
+        linear-gradient(currentColor, currentColor) center/2px 100% no-repeat,
+        linear-gradient(currentColor, currentColor) center/100% 2px no-repeat;
+      flex: none;
+      transition: transform 0.2s;
+    }
+
+    .lmct-pkg details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .lmct-pkg details[open] > *:not(summary) {
+      animation: lmct-pkg-rise 0.32s both;
+    }
+
+    @keyframes lmct-pkg-rise {
+      from {
+        opacity: 0;
+        translate: 0 13px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    /* ------------------------------------------------------------
+       Dialog (scoped)
+       ------------------------------------------------------------ */
+    .lmct-pkg dialog {
+      border: 0;
+      color: var(--ink);
+      max-height: 90dvh;
+      border-radius: 20px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: #fff;
+      padding: 0;
+      width: min(94%, 560px);
+      max-width: none;
+      box-shadow: 0 20px 80px #00112955;
+      font-family: Montserrat, Arial, sans-serif;
+    }
+
+    .lmct-pkg dialog[open] {
+      animation: lmct-pkg-rise 0.3s both;
+    }
+
+    .lmct-pkg dialog::backdrop {
+      background: #000916dc;
+      backdrop-filter: blur(6px);
+    }
+
+    .lmct-pkg .pkg-dismiss {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      z-index: 1;
+      background: #13233d;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      color: #fff;
+      border: 1px solid #ffffff44;
+      border-radius: 50%;
+    }
+
+    .lmct-pkg .pkg-content {
+      padding: 38px 32px;
+      font-size: 14px;
+    }
+
+    .lmct-pkg .pkg-content h2 {
+      font-size: 28px;
+      margin: 0 32px 18px 0;
+    }
+
+    .lmct-pkg .pkg-content .btn {
+      font-size: 14px;
+      padding: 0 16px;
+      width: 100%;
+      margin: 19px 0 0;
+      height: 54px;
+    }
+
+    @media (max-width: 760px) {
+      .lmct-pkg {
+        --wrap: 90%;
+      }
+      .lmct-pkg h2 {
+        font-size: clamp(26px, 6.5vw, 34px);
+      }
+      .lmct-pkg .stripes {
+        gap: 13px;
+      }
+      .lmct-pkg .stripes::before,
+      .lmct-pkg .stripes::after {
+        width: 20px;
+        background: repeating-linear-gradient(90deg, var(--blue) 0 4px, transparent 4px 7px);
+      }
+      .lmct-pkg .pkg-content {
+        padding: 28px 20px;
+      }
+      .lmct-pkg .pkg-content h2 {
+        font-size: 24px;
+      }
+    }
+
+    /* ------------------------------------------------------------
+       Packages section (scoped)
+       ------------------------------------------------------------ */
+
+    .lmct-pkg .packages h2 + p {
+      margin-top: 16px;
+      color: var(--grey);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .lmct-pkg #pkg-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin: 38px auto 30px;
+      text-align: left;
+      max-width: 1140px;
+    }
+
+    .lmct-pkg .package {
+      --a: #344760;
+      --b: #111f35;
+      background: white;
+      border-radius: 19px;
+      box-shadow:
+        0 8px 32px #143f7511,
+        0 2px 5px #1328520a;
+      transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+      border: 1px solid #d1dfef;
+      overflow: hidden;
+    }
+
+    .lmct-pkg .package:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px #183c7322;
+    }
+
+    .lmct-pkg .package:nth-child(2) {
+      --a: #149aff;
+      --b: #0053dc;
+    }
+
+    .lmct-pkg .package:nth-child(3) {
+      --a: #8a58fa;
+      --b: #4420b7;
+    }
+
+    .lmct-pkg .ticket-head {
+      background: linear-gradient(120deg, var(--b), var(--a));
+      padding: 25px 28px 23px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: white;
+    }
+
+    .lmct-pkg .ticket-head::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: repeating-linear-gradient(-60deg, #ffffff15 0 1px, transparent 1px 8px);
+      -webkit-mask-image: linear-gradient(100deg, transparent 20%, #000);
+      mask-image: linear-gradient(100deg, transparent 20%, #000);
+    }
+
+    .lmct-pkg .ticket-head h3 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+
+    .lmct-pkg .ticket-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .lmct-pkg .ticket-head .tag {
+      color: #0c1630;
+      background: var(--lime);
+      padding: 6px 13px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      font-size: 13px;
+      border-radius: 6px;
+    }
+
+    .lmct-pkg .ticket-head .art {
+      position: absolute;
+      width: 119px;
+      height: 90px;
+      bottom: 6px;
+      right: 10px;
+      rotate: -23deg;
+      z-index: -1;
+      color: white;
+      opacity: 0.25;
+      stroke-width: 1;
+      transition:
+        rotate 0.4s,
+        scale 0.4s;
+    }
+
+    .lmct-pkg .package:hover .art {
+      rotate: -12deg;
+      scale: 1.1;
+    }
+
+    .lmct-pkg .count {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+      line-height: 1.28;
+      font-weight: 700;
+      margin-top: 24px;
+    }
+
+    .lmct-pkg .count b {
+      font-family: Montserrat, Arial, sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1;
+    }
+
+    .lmct-pkg .pricing {
+      padding: 24px 26px;
+    }
+
+    .lmct-pkg .price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--grey);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .lmct-pkg .price strong {
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      font-size: 32px;
+      color: var(--ink);
+    }
+
+    .lmct-pkg .packages ul {
+      list-style: none;
+      margin: 18px 0;
+      padding: 0;
+    }
+
+    .lmct-pkg .packages li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      line-height: 1.5;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .lmct-pkg .packages li svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.8;
+      align-self: flex-start;
+      margin-top: 4px;
+      color: var(--b);
+    }
+
+    .lmct-pkg .package details {
+      margin-bottom: 18px;
+      border-block: 1px dashed #cedbed;
+    }
+
+    .lmct-pkg .package summary {
+      padding: 14px 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .lmct-pkg .package .btn,
+    .lmct-pkg .package .btn:hover,
+    .lmct-pkg .package .btn:focus {
+      background: var(--b);
+      color: white;
+      width: 100%;
+      height: 54px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-inline: 0;
+      padding: 0 12px;
+      text-decoration: none;
+    }
+
+    .lmct-pkg .packages .link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #055fc4;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 0 auto 18px;
+    }
+
+    .lmct-pkg .packages .link:hover {
+      text-decoration: underline;
+    }
+
+    .lmct-pkg .packages .fine,
+    .lmct-pkg .pkg-table .fine {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--grey);
+      margin: 7px auto;
+      max-width: 820px;
+    }
+
+    /* ------------------------------------------------------------
+       Compare table (scoped)
+       ------------------------------------------------------------ */
+    .lmct-pkg dialog.pkg-table {
+      width: min(96%, 920px);
+      margin: auto;
+    }
+
+    .lmct-pkg .pkg-table table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 22px;
+      table-layout: fixed;
+    }
+
+    .lmct-pkg .pkg-table td,
+    .lmct-pkg .pkg-table th {
+      padding: 14px 10px;
+      border-bottom: 1px solid #d5e2f2;
+      text-align: center;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    .lmct-pkg .pkg-table th:first-child {
+      text-align: left;
+      width: 36%;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .lmct-pkg .pkg-table thead th {
+      background: #091931;
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .lmct-pkg .pkg-table tbody tr:nth-child(even) {
+      background: #f0f6fd;
+    }
+
+    .lmct-pkg .pkg-table .btn {
+      max-width: 320px;
+      margin-inline: auto;
+    }
+
+    .lmct-pkg .package,
+    .lmct-pkg .pricing {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lmct-pkg .pricing {
+      flex: 1;
+    }
+
+    .lmct-pkg .choose {
+      margin-top: auto;
+    }
+
+    .lmct-pkg .choose[aria-disabled="true"] {
+      cursor: default;
+      opacity: 0.65;
+      transform: none;
+    }
+
+    /* ------------------------------------------------------------
+       Responsive (scoped)
+       ------------------------------------------------------------ */
+    @media (max-width: 1120px) {
+      .lmct-pkg #pkg-cards {
+        gap: 14px;
+      }
+      .lmct-pkg .pricing,
+      .lmct-pkg .ticket-head {
+        padding: 20px;
+      }
+      .lmct-pkg .count b {
+        font-size: 44px;
+      }
+      .lmct-pkg .ticket-head .art {
+        width: 88px;
+        right: 4px;
+        bottom: 0;
+      }
+    }
+
+    @media (max-width: 930px) {
+      .lmct-pkg .pricing,
+      .lmct-pkg .ticket-head {
+        padding: 18px;
+      }
+      .lmct-pkg .ticket-head h3 {
+        font-size: 24px;
+      }
+      .lmct-pkg .ticket-head .art {
+        width: 65px;
+        opacity: 0.16;
+      }
+      .lmct-pkg .price strong {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .lmct-pkg .packages {
+        padding: 38px 0 46px;
+      }
+      .lmct-pkg .packages h2 + p {
+        max-width: 430px;
+        margin: 16px auto 0;
+      }
+      .lmct-pkg #pkg-cards {
+        display: flex;
+        flex-direction: column;
+        margin: 26px auto;
+        max-width: 500px;
+        gap: 20px;
+      }
+      .lmct-pkg .ticket-head,
+      .lmct-pkg .pricing {
+        padding: 22px 24px;
+      }
+      .lmct-pkg .ticket-head h3 {
+        font-size: 26px;
+      }
+      .lmct-pkg .count {
+        margin-top: 16px;
+      }
+      .lmct-pkg .count b {
+        font-size: 44px;
+      }
+      .lmct-pkg .ticket-head .art {
+        width: 105px;
+        opacity: 0.25;
+        bottom: -9px;
+        right: 16px;
+      }
+      .lmct-pkg .price strong {
+        font-size: 28px;
+      }
+      .lmct-pkg .pricing ul {
+        margin: 14px 0;
+      }
+      .lmct-pkg .package details {
+        margin-bottom: 16px;
+      }
+      .lmct-pkg .package summary {
+        padding: 13px 0;
+      }
+      .lmct-pkg .package .btn {
+        height: 56px;
+      }
+      .lmct-pkg .pkg-table .pkg-content {
+        padding: 28px 12px;
+      }
+      .lmct-pkg .pkg-table th,
+      .lmct-pkg .pkg-table td,
+      .lmct-pkg .pkg-table th:first-child {
+        padding: 10px 4px;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .lmct-pkg .pkg-table th:first-child {
+        width: 34%;
+      }
+      .lmct-pkg .packages .wrap {
+        display: flex;
+        flex-direction: column;
+      }
+      .lmct-pkg .packages .wrap > * {
+        order: 1;
+      }
+      .lmct-pkg .packages .wrap h2,
+      .lmct-pkg .packages .wrap h2 + p,
+      .lmct-pkg .packages .wrap .compare {
+        order: 0;
+      }
+      .lmct-pkg .packages .compare {
+        margin: 14px auto 0;
+        min-height: 38px;
+      }
+      .lmct-pkg #pkg-cards {
+        margin-top: 20px;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .lmct-pkg .pkg-dismiss {
+        right: 10px;
+        top: 10px;
+      }
+
+      .lmct-pkg .pkg-table .pkg-content h2 {
+        font-size: 24px;
+        margin-right: 48px;
+      }
+
+      .lmct-pkg .pkg-table th,
+      .lmct-pkg .pkg-table td {
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lmct-pkg,
+      .lmct-pkg *,
+      .lmct-pkg *::before,
+      .lmct-pkg *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="lmct-pkg-ticket" viewBox="0 0 24 24"><path d="M2 6a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6zM15 5v2m0 4v2m0 4v2" /></symbol>
+    <symbol id="lmct-pkg-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+    <symbol id="lmct-pkg-compare" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16m6-16v16M3 10h18" />
+    </symbol>
+    <symbol id="lmct-pkg-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+  </svg>
+
+  <section class="packages pale" id="packages" aria-labelledby="package-title">
+    <div class="wrap center">
+      <h2 class="stripes" id="package-title">Select a package</h2>
+      <p>Pay once. Get entries into this draw and enjoy limited-time member benefits.</p>
+      <div id="pkg-cards">
+        <article class="package">
+          <div class="ticket-head">
+            <div class="ticket-title">
+              <h3>Entry</h3>
+            </div>
+            <div class="count">
+              <b>2</b><span>Featured draw<br />entries</span>
+            </div>
+            <svg class="art" aria-hidden="true"><use href="#lmct-pkg-ticket"></use></svg>
+          </div>
+          <div class="pricing">
+            <div class="price"><strong>$20</strong> one-off</div>
+            <ul>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>3 days</b> of wholesale petrol and market access</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span>Access to <b>40%</b> of partner offers</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>5% off</b> at the petrol station shop</span>
+              </li>
+            </ul>
+            <details>
+              <summary>More inclusions</summary>
+              <ul>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span>Every <b>10th coffee</b> free</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>Standard</b> event and game invitations</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>1 token</b> per 50 L of fuel or $20 spent at the petrol shop or market</span>
+                </li>
+              </ul>
+            </details>
+            <a class="elButton elIMG ximg btn choose" data-title="css-order-entry" href="#open-popup">Select Entry</a>
+          </div>
+        </article>
+        <article class="package">
+          <div class="ticket-head">
+            <div class="ticket-title">
+              <h3>Premium</h3>
+            </div>
+            <div class="count">
+              <b>10</b><span>Featured draw<br />entries</span>
+            </div>
+            <svg class="art" aria-hidden="true"><use href="#lmct-pkg-ticket"></use></svg>
+          </div>
+          <div class="pricing">
+            <div class="price"><strong>$50</strong> one-off</div>
+            <ul>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>10 days</b> of wholesale petrol and market access</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span>Access to <b>70%</b> of partner offers</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>7.5% off</b> at the petrol station shop</span>
+              </li>
+            </ul>
+            <details>
+              <summary>More inclusions</summary>
+              <ul>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span>Every <b>7th coffee</b> free</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>VIP</b> event and game invitations</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>5 tokens</b> per 50 L of fuel or $20 spent at the petrol shop or market</span>
+                </li>
+              </ul>
+            </details>
+            <a class="elButton elIMG ximg btn choose" data-title="css-order-premium" href="#open-popup">Select Premium</a>
+          </div>
+        </article>
+        <article class="package">
+          <div class="ticket-head">
+            <div class="ticket-title">
+              <h3>Elite</h3>
+              <!-- <span class="tag">Best value</span> -->
+            </div>
+            <div class="count">
+              <b>30</b><span>Featured draw<br />entries</span>
+            </div>
+            <svg class="art" aria-hidden="true"><use href="#lmct-pkg-ticket"></use></svg>
+          </div>
+          <div class="pricing">
+            <div class="price"><strong>$100</strong> one-off</div>
+            <ul>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>21 days</b> of wholesale petrol and market access</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span>Access to <b>100%</b> of partner offers</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>10% off</b> at the petrol station shop</span>
+              </li>
+            </ul>
+            <details>
+              <summary>More inclusions</summary>
+              <ul>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span>Every <b>5th coffee</b> free</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>Priority VIP</b> event and game invitations</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#lmct-pkg-check"></use></svg><span><b>15 tokens</b> per 50 L of fuel or $20 spent at the petrol shop or market</span>
+                </li>
+              </ul>
+            </details>
+            <a class="elButton elIMG ximg btn choose" data-title="css-order-elite" href="#open-popup">Select Elite</a>
+          </div>
+        </article>
+      </div>
+      <button class="compare link" type="button">
+        <svg aria-hidden="true"><use href="#lmct-pkg-compare" /></svg>Compare all inclusions
+      </button>
+      <p class="fine">Access ends after the package period. Tokens are earned separately through eligible purchases.</p>
+      <p class="fine">
+        SA excluded from this draw.
+        <a href="https://lmctplus.com/terms-and-conditions/" target="_blank" rel="noopener">Terms and conditions</a> apply.
+      </p>
+    </div>
+  </section>
+
+  <dialog class="pkg-table" id="pkg-popup" aria-labelledby="pkg-modal-title">
+    <button class="pkg-dismiss" type="button" aria-label="Close dialog">
+      <svg aria-hidden="true"><use href="#lmct-pkg-close" /></svg>
+    </button>
+    <div class="pkg-content">
+      <h2 id="pkg-modal-title">Compare packages</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Inclusion</th>
+            <th scope="col">Entry</th>
+            <th scope="col">Premium</th>
+            <th scope="col">Elite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">One-off price</th>
+            <td>$20</td>
+            <td>$50</td>
+            <td>$100</td>
+          </tr>
+          <tr>
+            <th scope="row">Featured draw entries</th>
+            <td>2</td>
+            <td>10</td>
+            <td>30</td>
+          </tr>
+          <tr>
+            <th scope="row">Wholesale petrol and market access</th>
+            <td>3 days</td>
+            <td>10 days</td>
+            <td>21 days</td>
+          </tr>
+          <tr>
+            <th scope="row">Partner offers available</th>
+            <td>40%</td>
+            <td>70%</td>
+            <td>100%</td>
+          </tr>
+          <tr>
+            <th scope="row">Petrol station shop discount</th>
+            <td>5%</td>
+            <td>7.5%</td>
+            <td>10%</td>
+          </tr>
+          <tr>
+            <th scope="row">Free coffee</th>
+            <td>Every 10th</td>
+            <td>Every 7th</td>
+            <td>Every 5th</td>
+          </tr>
+          <tr>
+            <th scope="row">Event and game invitations</th>
+            <td>Standard</td>
+            <td>VIP</td>
+            <td>Priority VIP</td>
+          </tr>
+          <tr>
+            <th scope="row">Tokens per qualifying purchase</th>
+            <td>1</td>
+            <td>5</td>
+            <td>15</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fine">Earn tokens separately for every 50 L of fuel or $20 spent at the petrol shop or market. Your entries go straight into the featured draw.</p>
+      <button class="btn lime" type="button" id="pkg-back">Back to packages</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const root = document.getElementById("lmct-packages");
+      if (!root) return;
+
+      const section = root.querySelector("#packages");
+      const modal = root.querySelector("#pkg-popup");
+      const dismiss = modal.querySelector(".pkg-dismiss");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const wideScreen = matchMedia("(min-width: 761px)");
+
+      section.querySelector(".compare").addEventListener("click", () => {
+        modal.showModal();
+        modal.scrollTop = 0;
+        dismiss.focus({ preventScroll: true });
+      });
+
+      dismiss.addEventListener("click", () => modal.close());
+      modal.querySelector("#pkg-back").addEventListener("click", () => {
+        modal.close();
+        section.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
+      });
+
+      modal.addEventListener("click", (event) => {
+        if (event.target !== modal) return;
+        const bounds = modal.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          modal.close();
+        }
+      });
+
+      const details = [...section.querySelectorAll(".package details")];
+      details.forEach((item) => {
+        item.addEventListener("toggle", () => {
+          item.querySelector("summary").textContent = item.open ? "Fewer inclusions" : "More inclusions";
+          if (wideScreen.matches)
+            details.forEach((other) => {
+              other.open = item.open;
+            });
+        });
+      });
+
+      const checkoutLinks = [...section.querySelectorAll(".choose")];
+      const closing = Date.parse("2026-12-17T09:00:00Z");
+      let closeTimer;
+
+      function closePackages() {
+        clearTimeout(closeTimer);
+        checkoutLinks.forEach((link) => {
+          link.removeAttribute("href");
+          link.setAttribute("aria-disabled", "true");
+          link.textContent = "Draw closed";
+        });
+      }
+
+      document.addEventListener("giveaway:closed", closePackages);
+
+      // Let ClickFunnels handle active links. Block the click if the draw has just closed.
+      section.addEventListener(
+        "click",
+        (event) => {
+          const link = event.target.closest(".choose");
+          if (!link || (link.hasAttribute("href") && Date.now() < closing)) return;
+          event.preventDefault();
+          event.stopPropagation();
+          closePackages();
+        },
+        true,
+      );
+
+      function scheduleClose() {
+        const remaining = closing - Date.now();
+        if (remaining <= 0) {
+          document.dispatchEvent(new Event("giveaway:closed"));
+          return;
+        }
+        closeTimer = setTimeout(scheduleClose, Math.min(remaining, 2147483647));
+      }
+
+      scheduleClose();
+    })();
+  </script>
+</div>

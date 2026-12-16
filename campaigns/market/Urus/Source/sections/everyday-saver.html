@@ -1,0 +1,308 @@
+<!-- LMCT+ Everyday Saver | ClickFunnels Classic Custom HTML (v2: pump + grocery basket, brand fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@1,800;1,900&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  .lmct-es-card,
+  .lmct-es-card * {
+    box-sizing: border-box;
+  }
+  .lmct-es-card {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 14px;
+    background: radial-gradient(ellipse at top right, #2fb8ef 0%, #087bd0 40%, #064c99 100%);
+    color: #fff;
+    font-family:
+      "Jost",
+      system-ui,
+      -apple-system,
+      Arial,
+      sans-serif;
+    box-shadow: 0 6px 24px rgba(10, 29, 58, 0.18);
+  }
+  /* ---------- Marquee ---------- */
+  .lmct-es-card .lmct-es-marquee {
+    overflow: hidden;
+    padding: 12px 0;
+    background: #05162a;
+  }
+  .lmct-es-card .lmct-es-track {
+    display: flex;
+    width: max-content;
+    animation: lmct-es-scroll 35s linear infinite;
+  }
+  .lmct-es-card .lmct-es-marquee:hover .lmct-es-track {
+    animation-play-state: paused;
+  }
+  .lmct-es-card .lmct-es-group {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .lmct-es-card .lmct-es-marquee-text {
+    padding: 0 22px;
+    font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .lmct-es-card .lmct-es-logo {
+    display: block;
+    flex: none;
+    width: auto;
+    height: 20px;
+  }
+  @keyframes lmct-es-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* ---------- Body ---------- */
+  .lmct-es-card .lmct-es-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 26px 20px 20px;
+    text-align: left;
+  }
+  .lmct-es-card .lmct-es-visual {
+    display: none;
+    position: relative;
+    order: -1;
+    justify-self: center;
+    width: min(100%, 300px);
+    aspect-ratio: 1 / 1;
+  }
+  .lmct-es-card .lmct-es-pump,
+  .lmct-es-card .lmct-es-basket {
+    position: absolute;
+    bottom: 0;
+    display: block;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.25));
+  }
+  .lmct-es-card .lmct-es-pump {
+    right: 0;
+    height: 100%;
+    max-width: 80%;
+  }
+  .lmct-es-card .lmct-es-basket {
+    left: 0;
+    height: 58%;
+    max-width: 62%;
+    transform: rotate(-4deg);
+    transform-origin: bottom left;
+  }
+  .lmct-es-card .lmct-es-kicker {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .lmct-es-card .lmct-es-title {
+    margin: 0;
+    color: #fff;
+    font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: clamp(40px, 7vw, 76px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .lmct-es-card .lmct-es-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    margin: 14px 0 4px;
+    color: #fff;
+    font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: clamp(64px, 11vw, 124px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .lmct-es-card .lmct-es-period {
+    font-size: clamp(14px, 1.8vw, 20px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .lmct-es-card .lmct-es-weekly {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #d9ecff;
+  }
+  .lmct-es-card .lmct-es-benefits {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(16px, 1.8vw, 20px);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .lmct-es-card .lmct-es-benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .lmct-es-card .lmct-es-check {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #a6e342;
+    color: #05162a;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  /* ---------- Action + fine print ---------- */
+  .lmct-es-card .lmct-es-action {
+    padding: 0 20px 14px;
+  }
+  .lmct-es-card .lmct-es-button {
+    display: block;
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 999px;
+    background: #a6e342;
+    color: #05162a;
+    font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: clamp(19px, 2.4vw, 26px);
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(5, 22, 42, 0.28);
+    transition:
+      transform 180ms ease,
+      filter 180ms ease;
+  }
+  .lmct-es-card .lmct-es-button:hover {
+    color: #05162a;
+    filter: brightness(1.06);
+  }
+  .lmct-es-card .lmct-es-button:active {
+    transform: scale(0.98);
+  }
+  .lmct-es-card .lmct-es-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .lmct-es-card .lmct-es-fine {
+    margin: 0;
+    padding: 0 20px 22px;
+    color: #e3f0ff;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  /* ---------- Desktop ---------- */
+  @media (min-width: 768px) {
+    .lmct-es-card .lmct-es-body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+      gap: 24px;
+      padding: 36px 40px 26px;
+    }
+    .lmct-es-card .lmct-es-visual {
+      display: block;
+      order: 0;
+      justify-self: end;
+      width: 100%;
+      max-width: 420px;
+    }
+    .lmct-es-card .lmct-es-kicker {
+      font-size: 15px;
+    }
+    .lmct-es-card .lmct-es-action {
+      padding: 0 40px 16px;
+    }
+    .lmct-es-card .lmct-es-button {
+      padding: 20px 24px;
+    }
+    .lmct-es-card .lmct-es-fine {
+      padding: 0 40px 28px;
+    }
+  }
+  @media (hover: none) {
+    .lmct-es-card .lmct-es-marquee:hover .lmct-es-track {
+      animation-play-state: running;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lmct-es-card .lmct-es-track {
+      animation: none;
+    }
+    .lmct-es-card .lmct-es-button {
+      transition: none;
+    }
+  }
+</style>
+<section class="lmct-es-card" aria-label="LMCT+ Everyday Saver membership">
+  <div class="lmct-es-marquee" aria-hidden="true">
+    <div class="lmct-es-track">
+      <div class="lmct-es-group">
+        <span class="lmct-es-marquee-text">Wholesale fuel</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">Wholesale groceries</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">$99/year</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">Wholesale fuel</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">Wholesale groceries</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">$99/year</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+      </div>
+      <div class="lmct-es-group">
+        <span class="lmct-es-marquee-text">Wholesale fuel</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">Wholesale groceries</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">$99/year</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">Wholesale fuel</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">Wholesale groceries</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmct-es-marquee-text">$99/year</span><img class="lmct-es-logo" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+      </div>
+    </div>
+  </div>
+  <div class="lmct-es-body">
+    <div class="lmct-es-copy">
+      <p class="lmct-es-kicker">LMCT+ Membership</p>
+      <h2 class="lmct-es-title">Everyday Saver</h2>
+      <p class="lmct-es-price"><span>$99</span> <span class="lmct-es-period">per year</span></p>
+      <p class="lmct-es-weekly">Billed annually · $1.90/week equivalent</p>
+      <ul class="lmct-es-benefits">
+        <li><span class="lmct-es-check" aria-hidden="true">✓</span>Wholesale fuel</li>
+        <li><span class="lmct-es-check" aria-hidden="true">✓</span>Member pricing on groceries</li>
+        <li><span class="lmct-es-check" aria-hidden="true">✓</span>12 months of access</li>
+      </ul>
+    </div>
+    <div class="lmct-es-visual" aria-hidden="true">
+      <img class="lmct-es-pump" src="https://images.clickfunnels.com/58/98da104e9349829264690b5cf1e74e/pumpp.png" alt="" decoding="async" />
+      <img class="lmct-es-basket" src="https://images.clickfunnels.com/b7/036ed870c34673857a4c5225d6075c/Basket.png" alt="" loading="lazy" decoding="async" />
+    </div>
+  </div>
+  <div class="lmct-es-action">
+    <a class="lmct-es-button" target="_blank" rel="noopener noreferrer" href="https://saver.lmctplus.com/sign-up">Join for $99/year</a>
+  </div>
+</section>

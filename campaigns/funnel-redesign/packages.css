@@ -1,0 +1,434 @@
+.packages {
+  padding: clamp(44px, 4vw, 68px) 0 60px;
+  background: linear-gradient(#fff, var(--pale) 58%);
+}
+
+.packages h2 + p {
+  margin-top: 14px;
+  color: var(--grey);
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 36px auto 28px;
+  text-align: left;
+  max-width: 1140px;
+}
+.package {
+  --a: #344760;
+  --b: #111f35;
+  background: white;
+  border-radius: 19px;
+  box-shadow:
+    0 8px 32px #143f7511,
+    0 2px 5px #1328520a;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  border: 1px solid #d1dfef;
+  overflow: hidden;
+}
+.package:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px #183c7322;
+}
+.package:nth-child(2) {
+  --a: #149aff;
+  --b: #0053dc;
+}
+.package:nth-child(3) {
+  --a: #8a58fa;
+  --b: #4420b7;
+}
+.ticket-head {
+  background: linear-gradient(120deg, var(--b), var(--a));
+  padding: 23px 26px 21px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+}
+.ticket-head:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(-60deg, #ffffff15 0 1px, transparent 1px 8px);
+  mask-image: linear-gradient(100deg, transparent 20%, #000);
+}
+.ticket-head h3 {
+  font-size: 1.8rem;
+  letter-spacing: 0.01em;
+}
+.ticket-head .tag {
+  position: absolute;
+  right: 18px;
+  top: 22px;
+  color: #0c1630;
+  background: var(--lime);
+  padding: 5px 12px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  font-size: 0.75rem;
+  border-radius: 6px;
+}
+.ticket-head .art {
+  position: absolute;
+  width: 119px;
+  height: 90px;
+  bottom: 6px;
+  right: 10px;
+  rotate: -23deg;
+  z-index: -1;
+  color: white;
+  opacity: 0.25;
+  stroke-width: 1;
+  transition:
+    rotate 0.4s,
+    scale 0.4s;
+}
+.package:hover .art {
+  rotate: -12deg;
+  scale: 1.1;
+}
+.count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-top: 24px;
+}
+.count b {
+  font: 3.9rem/1 Anton;
+}
+.pricing {
+  padding: 22px 25px;
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  color: var(--grey);
+  font-size: 0.9rem;
+}
+.price strong {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+  font-size: 2rem;
+  color: var(--ink);
+}
+.packages ul,
+.order ul {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+}
+.packages li,
+.order li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  line-height: 1.45;
+  font-size: 0.95rem;
+  margin-bottom: 11px;
+}
+.packages li svg,
+.order li svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.8;
+  align-self: flex-start;
+  margin-top: 3px;
+  color: var(--b);
+}
+.package details {
+  margin-bottom: 18px;
+  border-block: 1px dashed #cedbed;
+}
+.package summary {
+  padding: 14px 0;
+  font-size: 0.93rem;
+}
+.package .btn {
+  background: var(--b);
+  color: white;
+  width: 100%;
+  height: 51px;
+  font-size: 1rem;
+  padding: 0 8px;
+}
+.packages .link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #055fc4;
+  font-weight: 700;
+  margin: 0 auto 17px;
+}
+.packages .link:hover {
+  text-decoration: underline;
+}
+.packages .fine,
+.table .fine,
+.order .fine {
+  font-size: 0.875rem;
+  color: var(--grey);
+  margin: 5px auto;
+  max-width: 800px;
+}
+
+dialog.table {
+  width: min(96%, 880px);
+}
+.table table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 22px;
+  table-layout: fixed;
+}
+.table td,
+.table th {
+  padding: 14px 8px;
+  border-bottom: 1px solid #d5e2f2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.table th:first-child {
+  text-align: left;
+  width: 36%;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.table thead th {
+  background: #091931;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+.table tbody tr:nth-child(even) {
+  background: #f0f6fd;
+}
+.table .content .btn {
+  max-width: 300px;
+  margin-inline: auto;
+}
+
+.options {
+  display: flex;
+  background: #edf3fb;
+  border-radius: 10px;
+  padding: 5px;
+  margin: 24px 0 20px;
+}
+.options button {
+  flex: 1;
+  font-size: 0.94rem;
+  padding: 10px 0;
+  font-weight: 700;
+  border-radius: 8px;
+}
+.options button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.order h3 {
+  font-size: 1.7rem;
+}
+.order .total,
+.receipt {
+  border-top: 1px dashed #a8bad2;
+  padding-top: 15px;
+  margin-top: 18px;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.total b {
+  font-size: 1.4rem;
+}
+.table .content .fine,
+.order .content .fine {
+  margin-top: 14px;
+}
+.success {
+  text-align: center;
+}
+.success > svg {
+  background: var(--lime);
+  width: 68px;
+  height: 68px;
+  padding: 16px;
+  border-radius: 50%;
+  margin: 8px 0 16px;
+}
+.success h2 {
+  margin-right: 0;
+}
+.success p {
+  margin-top: 12px;
+}
+
+.package,
+.pricing {
+  display: flex;
+  flex-direction: column;
+}
+.pricing {
+  flex: 1;
+}
+.choose {
+  margin-top: auto;
+}
+.choose:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+@media (max-width: 1120px) {
+  #cards {
+    gap: 14px;
+  }
+  .pricing,
+  .ticket-head {
+    padding: 20px;
+  }
+  .count b {
+    font-size: 3.2rem;
+  }
+  .ticket-head .art {
+    width: 88px;
+    right: 4px;
+    bottom: 0;
+  }
+  .ticket-head .tag {
+    font-size: 0.75rem;
+    right: 12px;
+    padding: 5px 9px;
+  }
+}
+
+@media (max-width: 930px) {
+  .pricing,
+  .ticket-head {
+    padding: 16px;
+  }
+  .ticket-head h3 {
+    font-size: 1.55rem;
+  }
+  .ticket-head .tag {
+    top: 16px;
+  }
+  .ticket-head .art {
+    width: 65px;
+    opacity: 0.16;
+  }
+  .price strong {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .packages {
+    padding: 38px 0 46px;
+  }
+}
+
+@media (max-width: 760px) {
+  .packages h2 + p {
+    max-width: 400px;
+    margin: 14px auto 0;
+  }
+  #cards {
+    display: flex;
+    flex-direction: column;
+    margin: 26px auto;
+    max-width: 480px;
+    gap: 18px;
+  }
+  .ticket-head,
+  .pricing {
+    padding: 20px 22px;
+  }
+  .count {
+    margin-top: 16px;
+  }
+  .count b {
+    font-size: 3rem;
+  }
+  .ticket-head .art {
+    width: 105px;
+    opacity: 0.25;
+    bottom: -9px;
+    right: 16px;
+  }
+  .ticket-head .tag {
+    top: 20px;
+    right: 20px;
+  }
+  .price strong {
+    font-size: 1.85rem;
+  }
+  .pricing ul {
+    margin: 12px 0;
+  }
+  .package details {
+    margin-bottom: 15px;
+  }
+  .package summary {
+    padding: 12px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .table .content {
+    padding: 28px 10px;
+  }
+  .table th,
+  .table td,
+  .table th:first-child {
+    padding: 10px 2px;
+    font-size: clamp(0.75rem, 3vw, 0.9rem);
+    line-height: 1.4;
+  }
+  .table th:first-child {
+    width: 33%;
+  }
+}
+
+@media (max-width: 375px) {
+  .table th,
+  .table td {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .packages .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .packages .wrap > * {
+    order: 1;
+  }
+  .packages .wrap h2,
+  .packages .wrap h2 + p,
+  .packages .wrap .compare {
+    order: 0;
+  }
+  .packages .compare {
+    margin: 14px auto 0;
+    min-height: 36px;
+  }
+  #cards {
+    margin-top: 20px;
+    width: 100%;
+  }
+}

@@ -1,0 +1,108 @@
+/* The two first-prize posters share the draw schedule and entry action. */
+.lmct-urus { background: var(--night); }
+.lmct-urus .lu-head { position: relative; inset: auto; height: 62px; gap: 20px; }
+.lmct-urus .lu-head .lu-logo { width: 134px; }
+.lmct-urus .giveaway-mast, .lmct-urus .cash-kicker {
+  font: italic 800 19px/1 var(--display);
+  text-transform: uppercase; letter-spacing: .055em;
+}
+.lmct-urus .giveaway-mast { border-left: 2px solid var(--action); padding-left: 19px; color: var(--ice); }
+.lmct-urus .lu-head nav { margin-left: auto; }
+.lmct-urus .lu-head nav a { display: flex; }
+.lmct-urus .prize-duel {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: 55% 45%;
+  height: clamp(310px,31vw,510px); max-width: 1920px; margin: auto;
+}
+.lmct-urus .car-poster, .lmct-urus .cash-poster { position: relative; overflow: hidden; }
+.lmct-urus .car-poster { background: #101823; }
+.lmct-urus .poster-urus { width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; }
+.lmct-urus .car-poster::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg,#030c1def 0, #030c1db0 19%, transparent 51%);
+}
+.lmct-urus .car-title, .lmct-urus .cash-title {
+  position: absolute; z-index: 1; top: 7%; left: clamp(18px,4vw,68px);
+  font: italic 800 clamp(21px,2.1vw,36px)/1 var(--display); text-transform: uppercase;
+}
+.lmct-urus .car-title strong, .lmct-urus .cash-title strong {
+  display: block; font: inherit; line-height: .96; letter-spacing: -.035em; margin-top: 5px;
+}
+.lmct-urus .car-title strong { font-size: clamp(48px,5.3vw,96px); }
+.lmct-urus .cash-poster {
+  background: repeating-linear-gradient(125deg, transparent 0 26px,#ffffff08 26px 27px),linear-gradient(120deg,#114235,#093e33 45%,#398455);
+}
+.lmct-urus .cash-title { left: 8%; color: #e0ff95; }
+.lmct-urus .cash-title span { color: white; }
+.lmct-urus .cash-title strong { font-size: clamp(66px,7.25vw,128px); text-shadow: 0 3px 0 #174b36; }
+.lmct-urus .poster-adrian { position:absolute; right:-4%; bottom:-22%; height:110%; width:auto; max-width:80%; object-fit:contain; object-position:bottom right; }
+.lmct-urus .cash-poster::before {
+  content:''; position:absolute; inset:43% 44% -7% 1%;
+  background:url("assets/cash-stacks.webp") center/contain no-repeat;
+}
+.lmct-urus .poster-or {
+  position: absolute; left:55%; top:48%; transform:translate(-50%,-50%) rotate(-7deg);
+  z-index:2; display:grid; place-items:center; width:56px;height:56px;
+  background:white;color:var(--navy); border-radius:50%; box-shadow:0 2px 10px #0004;
+  font:italic 800 31px/1 var(--display); text-transform:uppercase;
+}
+.lmct-urus .car-poster .lu-show { top:auto; left: auto; right:14px; bottom:12px; z-index:2; }
+.lmct-urus .draw-bar { background: #0d2446; border-bottom: 4px solid var(--blue); }
+.lmct-urus .draw-bar .lu-wrap { display:flex;align-items:center;gap:clamp(20px,4vw,64px);padding:15px 0; }
+.lmct-urus .draw-date { display:flex;align-items:center;gap:12px; }
+.lmct-urus .draw-date svg { font-size:22px; color:var(--sky); }
+.lmct-urus .draw-date small { display:block; color:var(--sky);font-size:14px; }
+.lmct-urus .draw-date b { font:italic 800 clamp(20px,2vw,29px)/1 var(--display); text-transform:uppercase; }
+.lmct-urus .draw-times { display:flex;gap:32px;font-size:14px; }
+.lmct-urus .draw-times b { display:block;color:white;font-size:17px; }
+.lmct-urus .draw-bar .lu-go { width:auto;margin-left:auto; }
+.lmct-urus .lu-prize,.lmct-urus .lu-faq {background:white}
+.lmct-urus .lu-intro q {display:block;color:var(--navy);font-weight:650;font-size:clamp(17px,1.6vw,23px);line-height:1.35}
+.lmct-urus .lu-intro cite {display:block;font-size:14px;margin-top:6px;font-style:normal}
+.lmct-urus .cash-feature { position:relative;isolation:isolate;overflow:hidden;margin-top:42px;border-radius:18px;color:white;background:linear-gradient(115deg,#083529,#1e6147);display:flex;align-items:center;padding:clamp(24px,4vw,54px); }
+.lmct-urus .cash-feature-copy { width:60%;z-index:1; }
+.lmct-urus .cash-feature h2 { font-size:clamp(44px,6.8vw,104px);color:#e0ff95;margin:8px 0 12px; }
+.lmct-urus .cash-feature p { max-width:44ch; }
+.lmct-urus .cash-feature img { position:absolute;right:0;bottom:-6%;width:41%;height:100%;object-fit:contain; }
+.lmct-urus .cash-link { display:inline-flex;gap:10px;align-items:center;min-height:44px;margin-top:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px; }
+.lmct-urus .lu-pass { background-color:var(--white); }
+.lmct-urus .lu-places {padding-top:32px}
+@media(max-width:850px){
+  .lmct-urus .draw-times {gap:14px}
+  .lmct-urus .draw-bar .lu-wrap {gap:18px}
+  .lmct-urus .poster-adrian {bottom:-12%;height:90%}
+}
+@media(max-width:759px){
+  .lmct-urus .lu-head { height:52px; gap:10px; }
+  .lmct-urus .lu-head .lu-logo { width:88px; }
+  .lmct-urus .giveaway-mast { font-size:14px;padding-left:9px; }
+  .lmct-urus .lu-head nav a:not(:first-child){display:none}
+  .lmct-urus .lu-head nav a:first-child {min-height:44px;padding:0 11px;}
+  .lmct-urus .prize-duel {display:block;height:auto;}
+  .lmct-urus .car-poster {height:clamp(176px,48vw,300px)}
+  .lmct-urus .poster-urus {object-position:50% 48%}
+  .lmct-urus .car-title,.lmct-urus .cash-title {left:5%;top:9%;font-size:clamp(16px,4.5vw,23px)}
+  .lmct-urus .car-title strong {font-size:clamp(32px,8.3vw,59px);margin-top:1px}
+  .lmct-urus .car-poster::after{background:linear-gradient(180deg,#020b19e8,#06112088 29%,transparent 60%)}
+  .lmct-urus .car-poster .lu-show {right:9px;bottom:7px}
+  .lmct-urus .cash-poster {height:clamp(117px,31vw,175px)}
+  .lmct-urus .cash-title {top:50%;transform:translateY(-50%);left:7%}
+  .lmct-urus .cash-title strong {font-size:clamp(54px,15vw,90px);margin:0}
+  .lmct-urus .poster-adrian {right:2%;height:134%;bottom:-35%;max-width:45%}
+  .lmct-urus .cash-poster::before {display:none}
+  .lmct-urus .poster-or {width:32px;height:32px;font-size:19px;left:7%;top:clamp(176px,48vw,300px)}
+  .lmct-urus .draw-bar .lu-wrap {padding:9px 0;justify-content:space-between;gap:9px;}
+  .lmct-urus .draw-date {gap:6px}
+  .lmct-urus .draw-date svg {display:none}
+  .lmct-urus .draw-date b {font-size:clamp(16px,4vw,21px)}
+  .lmct-urus .draw-date small {font-size:13px}
+  .lmct-urus .draw-times {font-size:12px;display:grid;gap:1px}
+  .lmct-urus .draw-times b {display:inline;font-size:inherit}
+  .lmct-urus .draw-bar .lu-go {display:none}
+  .lmct-urus .cash-feature {align-items:start;padding:23px;min-height:260px;}
+  .lmct-urus .cash-feature-copy {width:100%}
+  .lmct-urus .cash-feature p {max-width:62%;font-size:14px}
+  .lmct-urus .cash-feature img {width:45%;height:55%;bottom:0;right:-2%}
+  .lmct-urus .cash-kicker {font-size:15px}
+}
+

@@ -1,0 +1,418 @@
+<!-- LMCT+ LAMBORGHINI URUS PERFORMANTE SPECS -->
+<style>
+  .lmctUrusSpecs {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    font-family: "Montserrat", Arial, sans-serif;
+    color: #111;
+  }
+  .lmctUrusSpecs,
+  .lmctUrusSpecs *,
+  .lmctUrusSpecs *::before,
+  .lmctUrusSpecs *::after {
+    box-sizing: border-box;
+  }
+  .lmctUrusSpecs .cdSpecsLmctToggle {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: #f5f5f5;
+    border: 1px solid #e4e4e4;
+    border-radius: 10px;
+    color: #111;
+    font:
+      800 14px/1.3 "Montserrat",
+      Arial,
+      sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+    transition:
+      background 0.2s,
+      box-shadow 0.2s;
+  }
+  .lmctUrusSpecs details[open] > .cdSpecsLmctToggle {
+    background: #ececec;
+  }
+  .lmctUrusSpecs details[data-closing] > .cdSpecsLmctToggle::after {
+    content: " +";
+  }
+  .lmctUrusSpecs .cdSpecsLmctToggle::-webkit-details-marker {
+    display: none;
+  }
+  .lmctUrusSpecs .cdSpecsLmctToggle::after {
+    content: " +";
+    font-size: 17px;
+  }
+  .lmctUrusSpecs details[open] > .cdSpecsLmctToggle::after {
+    content: " -";
+  }
+  .lmctUrusSpecs .cdSpecsLmctToggle:hover {
+    background: #ececec;
+  }
+  .lmctUrusSpecs .cdSpecsLmctToggle:focus-visible {
+    outline: 3px solid #ff4400;
+    outline-offset: 3px;
+  }
+  .lmctUrusSpecs .cdSpecsLmctInner {
+    overflow: hidden;
+  }
+  .lmctUrusSpecs .cdSpecsLmctBody {
+    padding-top: 24px;
+  }
+  .lmctUrusSpecs .cdSpecsLmctTitle {
+    margin: 0 0 18px;
+    color: #111;
+    font-size: clamp(20px, 3.5vw, 28px);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .lmctUrusSpecs .cdSpecsLmctIntro {
+    margin: 0 0 22px;
+    padding: 14px 16px;
+    background: #fafafa;
+    border-left: 4px solid #ff4400;
+    border-radius: 8px;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .lmctUrusSpecs .cdSpecsLmctKv {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 24px;
+    margin-bottom: 22px;
+    padding: 16px;
+    background: #fafafa;
+    border-radius: 10px;
+  }
+  .lmctUrusSpecs .cdSpecsLmctRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 7px 0;
+    border-bottom: 1px dashed #e4e4e4;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .lmctUrusSpecs .cdSpecsLmctK {
+    flex: 0 1 45%;
+    color: #444;
+    font-weight: 700;
+  }
+  .lmctUrusSpecs .cdSpecsLmctV {
+    flex: 1 1 55%;
+    min-width: 0;
+    color: #111;
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .lmctUrusSpecs .cdSpecsLmctSection {
+    padding: 17px 0;
+    border-top: 1px solid #eee;
+  }
+  .lmctUrusSpecs .cdSpecsLmctH {
+    margin: 0 0 11px;
+    color: #111;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .lmctUrusSpecs .cdSpecsLmctUl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lmctUrusSpecs .cdSpecsLmctUl li {
+    position: relative;
+    padding: 5px 0 5px 18px;
+    color: #333;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .lmctUrusSpecs .cdSpecsLmctUl li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 13px;
+    width: 5px;
+    height: 5px;
+    background: #ff4400;
+    border-radius: 50%;
+  }
+  .lmctUrusSpecs .cdSpecsLmctSummary {
+    padding: 14px 16px;
+    background: #fafafa;
+    border-left: 4px solid #ff4400;
+    border-radius: 8px;
+  }
+  .lmctUrusSpecs .cdSpecsLmctSummary p {
+    margin: 0 0 10px;
+    color: #333;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .lmctUrusSpecs .cdSpecsLmctSummary p:last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 600px) {
+    .lmctUrusSpecs .cdSpecsLmctKv {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 12px;
+    }
+    .lmctUrusSpecs .cdSpecsLmctRow:last-child {
+      border-bottom: none;
+    }
+    .lmctUrusSpecs .cdSpecsLmctIntro,
+    .lmctUrusSpecs .cdSpecsLmctSummary {
+      padding: 12px;
+    }
+  }
+</style>
+<div class="lmctUrusSpecs" id="lmctUrusPerformanteSpecs">
+  <details>
+    <summary class="cdSpecsLmctToggle">View Full Prize Specs</summary>
+    <div class="cdSpecsLmctInner"><div class="cdSpecsLmctBody"></div></div>
+  </details>
+</div>
+<script>
+  (function () {
+    function initUrusSpecs() {
+      var root = document.getElementById("lmctUrusPerformanteSpecs");
+      if (!root) return;
+      if (root.getAttribute("data-ready") === "true") return;
+      var inner = root.querySelector(".cdSpecsLmctInner");
+      if (!inner) return;
+      root.setAttribute("data-ready", "true");
+      var data = {
+        title: "MY24 Lamborghini Urus Performante - Adrian's Personal Lamborghini",
+        intro: "",
+        kv: [
+          ["Model", "Lamborghini Urus Performante"],
+          ["Model Year", "MY24"],
+          ["Engine", "4.0L Twin-Turbo V8"],
+          ["Power", "490kW / 666 PS"],
+          ["Torque", "850Nm"],
+          ["0-100km/h", "3.3 Seconds"],
+          ["Top Speed", "306km/h"],
+          ["Transmission", "8-Speed Automatic"],
+          ["Drivetrain", "All-Wheel Drive"],
+          ["Exhaust", "Titanium Akrapovič Exhaust System"],
+          ["Exterior Colour", "New Grigio Keres Matt"],
+          ["Exterior Carbon", "Full Matte Carbon Package"],
+          ["Bonnet", "Visible Matte Carbon Fibre"],
+          ["Roof", "Matte Carbon Fibre"],
+          ["Wheels", "23-inch Pelope Diamond-Finished"],
+          ["Wheel Finish", "Shiny Black / Titanium Bolts"],
+          ["Tyres", "23-inch Pirelli P Zero"],
+          ["Brake Calipers", "Yellow"],
+          ["Interior", "Nero Alcantara Performante"],
+          ["Contrast Stitching", "Giallo Taurus"],
+          ["Seating", "4-Seat Configuration"],
+          ["Front Seats", "Electric / Ventilation / Massage"],
+          ["Audio", "Bang & Olufsen Advanced 3D"],
+          ["Rear Entertainment", "Rear Seat Entertainment"],
+          ["Driver Assistance", "Night Vision / Head-Up Display"],
+          ["Interior Carbon", "Matt Carbon Package"],
+        ],
+        sections: [
+          {
+            h: "Engine & Performance",
+            list: [
+              "4.0L twin-turbocharged V8 petrol engine",
+              "490kW (666 PS) of maximum power",
+              "850Nm of maximum torque",
+              "0-100km/h acceleration in 3.3 seconds",
+              "306km/h top speed",
+              "8-speed automatic transmission",
+              "All-wheel-drive system",
+              "Titanium Akrapovič exhaust system",
+            ],
+          },
+          {
+            h: "Exterior Paint & Carbon Fibre",
+            list: [
+              "New Grigio Keres Matt exterior paint",
+              "Full Exterior Carbon Fiber Package - Matt",
+              "Roof finished in matte carbon fibre",
+              "Bonnet in visible matte carbon fibre",
+              "Wiper blades with integrated washer nozzles",
+            ],
+          },
+          {
+            h: "Wheels, Tyres & Brakes",
+            list: ["23-inch Pelope alloy wheels", "Diamond-finished shiny black wheel design", "Titanium wheel bolts", "23-inch Pirelli P Zero tyres", "Yellow brake calipers"],
+          },
+          {
+            h: "Interior Design & Upholstery",
+            list: [
+              "Unicolor Alcantara with Performante trim",
+              "Nero Cosmus primary interior colour",
+              "Nero Ade contrasting interior colour",
+              "Giallo Taurus contrast stitching",
+              "Carpeting and floor mats in Nero Ade",
+              "Floor mats with leather piping and double stitching",
+              "Full Alcantara sport steering wheel",
+              "Dark Chrome steering wheel bezel",
+              "Red steering wheel centre marker",
+              "Giallo Taurus steering wheel stitching",
+              "Interior door handles finished in Rosso Efesto",
+            ],
+          },
+          {
+            h: "Seating & Comfort",
+            list: [
+              "Four-seat interior configuration",
+              "Fully electric front seats",
+              "Front seat ventilation",
+              "Front seat massage function",
+              "Heated rear seats",
+              "Soft-close doors",
+              "Sunblinds package",
+              "Premium Air Quality System",
+            ],
+          },
+          {
+            h: "Interior Carbon Fibre Package",
+            list: ["Big Interior Carbon Package - Matt", "Carbon fibre kick plates in matte finish", "Rear console carbon package in matte finish"],
+          },
+          {
+            h: "Technology & Infotainment",
+            list: [
+              "Advanced 3D Bang & Olufsen sound system",
+              "Rear Seat Entertainment system",
+              "Head-Up Display",
+              "Night Vision system",
+              "DAB digital radio",
+              "Ambient Light Package",
+              "Garage Door Opener",
+            ],
+          },
+        ],
+      };
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+      function buildList(items) {
+        var html = '<ul class="cdSpecsLmctUl">';
+        for (var i = 0; i < items.length; i++) {
+          html += "<li>" + esc(items[i]) + "</li>";
+        }
+        return html + "</ul>";
+      }
+      function buildParagraphs(items) {
+        var html = '<div class="cdSpecsLmctSummary">';
+        for (var i = 0; i < items.length; i++) {
+          html += "<p>" + esc(items[i]) + "</p>";
+        }
+        return html + "</div>";
+      }
+      function buildSpecs() {
+        var html = '<h2 class="cdSpecsLmctTitle">' + esc(data.title) + "</h2>";
+        if (data.intro) {
+          html += '<p class="cdSpecsLmctIntro">' + esc(data.intro) + "</p>";
+        }
+        html += '<div class="cdSpecsLmctKv">';
+        for (var i = 0; i < data.kv.length; i++) {
+          html += '<div class="cdSpecsLmctRow">' + '<span class="cdSpecsLmctK">' + esc(data.kv[i][0]) + "</span>" + '<span class="cdSpecsLmctV">' + esc(data.kv[i][1]) + "</span>" + "</div>";
+        }
+        html += "</div>";
+        for (var j = 0; j < data.sections.length; j++) {
+          var section = data.sections[j];
+          html += '<section class="cdSpecsLmctSection">' + '<h3 class="cdSpecsLmctH">' + esc(section.h) + "</h3>";
+          if (section.list) {
+            html += buildList(section.list);
+          }
+          if (section.paragraphs) {
+            html += buildParagraphs(section.paragraphs);
+          }
+          html += "</section>";
+        }
+        return html;
+      }
+      var body = inner.querySelector(".cdSpecsLmctBody");
+      body.innerHTML = buildSpecs();
+      /* Smooth open / close */
+      var details = root.querySelector("details");
+      var summary = details.querySelector("summary");
+      var anim = null;
+      var duration = 450;
+      var easing = "cubic-bezier(.22, .61, .36, 1)";
+      function reduced() {
+        return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      }
+      function finish(open) {
+        anim = null;
+        details.removeAttribute("data-closing");
+        if (!open) details.removeAttribute("open");
+        inner.style.height = "";
+        inner.style.opacity = "";
+      }
+      function run(from, to, fromOp, toOp, open) {
+        inner.style.height = from + "px";
+        anim = inner.animate(
+          [
+            { height: from + "px", opacity: fromOp },
+            { height: to + "px", opacity: toOp },
+          ],
+          { duration: duration, easing: easing },
+        );
+        anim.onfinish = function () {
+          finish(open);
+        };
+        anim.oncancel = function () {
+          anim = null;
+        };
+      }
+      summary.addEventListener("click", function (e) {
+        if (!inner.animate || reduced()) return; /* native toggle fallback */
+        e.preventDefault();
+        var startHeight = inner.getBoundingClientRect().height;
+        var startOpacity = parseFloat(getComputedStyle(inner).opacity) || 0;
+        if (anim) {
+          anim.onfinish = null;
+          anim.cancel();
+        }
+        var isOpen = details.hasAttribute("open") && !details.hasAttribute("data-closing");
+        if (isOpen) {
+          /* close */
+          details.setAttribute("data-closing", "");
+          run(startHeight, 0, startOpacity, 0, false);
+        } else {
+          /* open */
+          details.removeAttribute("data-closing");
+          var wasClosed = !details.hasAttribute("open");
+          details.setAttribute("open", "");
+          var target = body.offsetHeight;
+          if (wasClosed) {
+            startHeight = 0;
+            startOpacity = 0;
+          }
+          run(startHeight, target, startOpacity, 1, true);
+        }
+      });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initUrusSpecs);
+    } else {
+      initUrusSpecs();
+    }
+  })();
+</script>

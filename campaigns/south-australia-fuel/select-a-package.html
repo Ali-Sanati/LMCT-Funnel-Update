@@ -1,0 +1,415 @@
+<style>
+  .lmct-sa-package {
+    --sa-ink: #0d1727;
+    --sa-muted: #46566b;
+    --sa-lime: #d3ff00;
+    --sa-line: #dce3e9;
+
+    max-width: 1170px;
+    color: var(--sa-ink);
+    font-family: Montserrat, Arial, sans-serif;
+    line-height: 1.5;
+    scroll-margin-top: 92px;
+  }
+
+  .lmct-sa-package *,
+  .lmct-sa-package *::before,
+  .lmct-sa-package *::after {
+    box-sizing: border-box;
+  }
+
+  .lmct-sa-package__heading {
+    max-width: 680px;
+    margin: 0 auto clamp(26px, 4vw, 42px);
+    text-align: center;
+  }
+
+  .lmct-sa-package__heading h2 {
+    margin: 0;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+
+  .lmct-sa-package__heading p {
+    margin: 12px 0 0;
+    color: var(--sa-muted);
+    font-size: 15px;
+  }
+
+  .lmct-sa-package__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 376px) minmax(0, 600px);
+    gap: clamp(20px, 5vw, 52px);
+    align-items: start;
+    justify-content: center;
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  .lmct-sa-package__offer {
+    overflow: hidden;
+    border-radius: 13px;
+    background: radial-gradient(ellipse at 88% 21%, #399b33, transparent 57%), linear-gradient(145deg, #07602b, #167433 53%, #08451f);
+    color: #fff;
+    box-shadow: 0 16px 32px rgba(15, 42, 26, 0.18);
+  }
+
+  .lmct-sa-package__ribbon {
+    margin: 0;
+    padding: 10px 18px;
+    background: #c7fa77;
+    color: #153316;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .lmct-sa-package__offer-body {
+    padding: clamp(21px, 3vw, 28px);
+    text-align: center;
+  }
+
+  .lmct-sa-package__logo {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin: 0 auto 15px;
+  }
+
+  .lmct-sa-package__offer h3 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(23px, 4vw, 30px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .lmct-sa-package__bonus {
+    margin: 13px 0 0;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .lmct-sa-package__bonus strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: clamp(58px, 8vw, 75px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .lmct-sa-package__prize {
+    margin: 8px 0 0;
+    color: #eaffd9;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .lmct-sa-package__benefits {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0;
+    padding: 13px 14px;
+    border-radius: 8px;
+    background: rgba(5, 43, 23, 0.68);
+    text-align: left;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .lmct-sa-package__benefits li {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .lmct-sa-package__benefits span {
+    color: #c7fa77;
+  }
+
+  .lmct-sa-package__price {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .lmct-sa-package__price strong {
+    font-size: 51px;
+    line-height: 1;
+    letter-spacing: -0.07em;
+  }
+
+  /* Hide on Desktop above 770px */
+  .lmct-sa-package__select {
+    display: block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #f4ffe9;
+    color: #143617;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .lmct-sa-package__select:hover,
+  .lmct-sa-package__select:focus-visible {
+    background: #dbffb5;
+    color: #143617;
+    text-decoration: none;
+  }
+
+  @media (min-width: 771px) {
+    .lmct-sa-package__select {
+      display: none;
+    }
+  }
+
+  .lmct-sa-package__foot {
+    padding: 13px 19px 16px;
+    background: #073719;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .lmct-sa-package__foot address {
+    margin: 0 0 5px;
+    font-style: normal;
+  }
+  .lmct-sa-package__foot p {
+    margin: 0;
+  }
+  .lmct-sa-package__foot a {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .lmct-sa-package__checkout {
+    min-width: 0;
+    border: 1px solid var(--sa-line);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(13, 23, 39, 0.08);
+    scroll-margin-top: 92px;
+  }
+
+  .lmct-sa-package__checkout-head {
+    padding: 20px clamp(14px, 3vw, 24px) 16px;
+    border-bottom: 1px solid var(--sa-line);
+  }
+
+  .lmct-sa-package__checkout-head p {
+    margin: 0 0 4px;
+    color: #087bba;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .lmct-sa-package__checkout-head h3 {
+    margin: 0;
+    font-size: clamp(21px, 4vw, 27px);
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .lmct-sa-package__mount {
+    padding: 18px clamp(12px, 2vw, 20px) 0;
+  }
+
+  .lmct-sa-package__mount > .row,
+  .lmct-sa-package__mount > [data-sa-package-native-row] {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .lmct-sa-package__mount .order2stepbutton .elButton,
+  .lmct-sa-package__mount .order2stepbuttonOrder .elButton {
+    background: var(--sa-lime) !important;
+    color: #142008 !important;
+    border-radius: 8px !important;
+  }
+
+  .lmct-sa-package__status,
+  .lmct-sa-package__billing {
+    color: var(--sa-muted);
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .lmct-sa-package__status {
+    margin: 0;
+    padding: 14px 0;
+  }
+  .lmct-sa-package__billing {
+    margin: 0;
+    padding: 14px 18px 20px;
+  }
+
+  @media (max-width: 740px) {
+    .lmct-sa-package__grid {
+      grid-template-columns: minmax(0, 442px);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .lmct-sa-package {
+      padding-inline: 12px;
+    }
+  }
+</style>
+
+<section class="lmct-sa-package" id="lmct-ref-membership" aria-labelledby="lmct-sa-package-title" data-checkout-row-id="row--99479" data-checkout-form-id="tmp_order2step-49594-170">
+  <header class="lmct-sa-package__heading">
+    <h2 id="lmct-sa-package-title">Select a package</h2>
+    <p>Join Everyday Saver and get 5 bonus entries into the Gold Coast House or $2M draw.</p>
+  </header>
+
+  <div class="lmct-sa-package__grid">
+    <article class="lmct-sa-package__offer" aria-labelledby="lmct-sa-package-plan">
+      <p class="lmct-sa-package__ribbon">The South Australian offer</p>
+      <div class="lmct-sa-package__offer-body">
+        <img
+          class="lmct-sa-package__logo"
+          src="https://lmctgiveaway.com/hosted/images/9d/e689b69ee84bdba5156761d85e6bf9/LMCT-PETROL-LOGO.svg"
+          alt="LMCT+ Petrol"
+          width="359"
+          height="89"
+          decoding="async" />
+        <h3 id="lmct-sa-package-plan">Everyday Saver</h3>
+        <p class="lmct-sa-package__bonus"><strong>5</strong> Bonus entries</p>
+        <p class="lmct-sa-package__prize">Gold Coast House or $2M</p>
+
+        <ul class="lmct-sa-package__benefits">
+          <li><span aria-hidden="true">✓</span>Instant access</li>
+          <li><span aria-hidden="true">✓</span>Wholesale Fuel</li>
+          <li><span aria-hidden="true">✓</span>Wholesale groceries, no bulk buying</li>
+          <li><span aria-hidden="true">✓</span>5 free entries on your first purchase</li>
+        </ul>
+
+        <p class="lmct-sa-package__price">
+          <strong>$99</strong><span>AUD per year<br />Billed annually</span>
+        </p>
+        <a class="lmct-sa-package__select" href="#lmct-ref-checkout">Select</a>
+      </div>
+
+      <footer class="lmct-sa-package__foot">
+        <address><strong>Edwardstown</strong> · 1112 South Road, Edwardstown SA 5039</address>
+        <p>
+          Bonus entries for eligible new SA customers aged 18+.
+          <a href="https://lmctgiveaway.com/fuel-termsfr4hj7tm" target="_blank" rel="noopener">Terms apply.</a>
+        </p>
+      </footer>
+    </article>
+
+    <div class="lmct-sa-package__checkout" id="lmct-ref-checkout" tabindex="-1" role="region" aria-labelledby="lmct-sa-package-checkout-title">
+      <header class="lmct-sa-package__checkout-head">
+        <p>Get started</p>
+        <h3 id="lmct-sa-package-checkout-title">Join for $99/year</h3>
+      </header>
+
+      <div class="lmct-sa-package__mount" data-sa-package-mount>
+        <p class="lmct-sa-package__status" data-sa-package-status role="status">Loading secure checkout…</p>
+      </div>
+
+      <p class="lmct-sa-package__billing">AUD $99 charged annually. Fuel and groceries are purchased separately.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const section = document.querySelector(".lmct-sa-package[data-checkout-row-id]");
+    if (!section || section.dataset.saPackageInitialised) return;
+
+    const mount = section.querySelector("[data-sa-package-mount]");
+    const status = section.querySelector("[data-sa-package-status]");
+    if (!mount || !status) return;
+    section.dataset.saPackageInitialised = "true";
+
+    let observer;
+    let timeout;
+
+    function stopWatching() {
+      observer?.disconnect();
+      window.clearTimeout(timeout);
+    }
+
+    function mountCheckout() {
+      const row = document.getElementById(section.dataset.checkoutRowId);
+      const form = document.getElementById(section.dataset.checkoutFormId);
+
+      // Match the native row and form together so a different offer cannot mount here.
+      if (!row || !form || !row.contains(form) || row.contains(section)) return false;
+
+      const canMoveInPlace = typeof mount.moveBefore === "function";
+      const hasPaymentFrame = Boolean(form.querySelector("iframe"));
+
+      stopWatching();
+      row.removeAttribute("data-animate");
+      row.removeAttribute("data-delay");
+      row.removeAttribute("hidden");
+      row.classList.remove("hide");
+      row.style.setProperty("display", "block", "important");
+      row.style.setProperty("visibility", "visible", "important");
+      row.style.setProperty("opacity", "1", "important");
+
+      // An ordinary append can reload an existing Stripe iframe. Keep the
+      // native row accessible in place if state-preserving moves are unavailable.
+      if (!canMoveInPlace && hasPaymentFrame) {
+        const link = document.createElement("a");
+        link.href = "#" + row.id;
+        link.textContent = "Continue to secure checkout";
+        status.replaceChildren(link);
+      } else {
+        row.setAttribute("data-sa-package-native-row", "");
+        if (canMoveInPlace) {
+          mount.moveBefore(row, null);
+        } else {
+          mount.appendChild(row);
+        }
+        status.remove();
+      }
+      window.requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+      return true;
+    }
+
+    if (mountCheckout()) return;
+
+    observer = new MutationObserver(mountCheckout);
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["id"],
+    });
+    timeout = window.setTimeout(() => {
+      stopWatching();
+      status.textContent = "Checkout is temporarily unavailable. Please refresh the page.";
+    }, 20000);
+  })();
+</script>

@@ -1,0 +1,4266 @@
+<script>
+  document.documentElement.classList.add("bf-js");
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://images.clickfunnels.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="preload"
+  as="style"
+  href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Montserrat:wght@500;600;700;800;900&display=swap"
+  onload="
+    this.onload = null;
+    this.rel = 'stylesheet';
+  " />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Montserrat:wght@500;600;700;800;900&display=swap" /></noscript>
+
+<style id="bfFunnelStyle">
+  html,
+  html body {
+    background: #0a0a0a !important;
+    overflow-x: clip !important;
+    scroll-behavior: smooth !important;
+  }
+  #bf26-root {
+    --y: #ffd400 !important;
+    --m: clamp(16px, 3vw, 40px) !important;
+    --disp: "Barlow Condensed", Impact, "Arial Narrow", sans-serif !important;
+    --body: "Montserrat", Arial, sans-serif !important;
+    position: relative !important;
+    z-index: 0 !important;
+    isolation: isolate !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    overflow: clip !important;
+    color: #f7f7f2 !important;
+    font-family: var(--body) !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    text-rendering: optimizeLegibility !important;
+  }
+  #bf26-root * {
+    box-sizing: border-box !important;
+  }
+  #bf26-root a:focus-visible,
+  #bf26-root button:focus-visible,
+  #bf26-root summary:focus-visible {
+    outline: 3px solid var(--y) !important;
+    outline-offset: 3px !important;
+  }
+  #bf26-root ::selection {
+    background: var(--y) !important;
+    color: #000 !important;
+  }
+  #bf26-root .bf-bg {
+    position: fixed !important;
+    inset: -10% !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    filter: blur(14px) !important;
+    will-change: transform !important;
+    background:
+      radial-gradient(circle 18vmax at 94% 6%, rgba(255, 190, 40, 0.45) 0%, rgba(255, 130, 0, 0.22) 55%, rgba(255, 110, 0, 0) 100%),
+      radial-gradient(circle 16vmax at 4% 96%, rgba(255, 170, 30, 0.4) 0%, rgba(255, 120, 0, 0.2) 55%, rgba(255, 110, 0, 0) 100%),
+      radial-gradient(circle 6vmax at 8% 24%, rgba(255, 190, 40, 0.35) 0%, rgba(255, 130, 0, 0.15) 60%, rgba(255, 110, 0, 0) 100%),
+      radial-gradient(circle 8vmax at 90% 62%, rgba(255, 190, 40, 0.32) 0%, rgba(255, 130, 0, 0.14) 60%, rgba(255, 110, 0, 0) 100%),
+      radial-gradient(circle 5vmax at 18% 70%, rgba(255, 190, 40, 0.3) 0%, rgba(255, 130, 0, 0.12) 60%, rgba(255, 110, 0, 0) 100%),
+      radial-gradient(circle 7vmax at 70% 12%, rgba(255, 190, 40, 0.28) 0%, rgba(255, 130, 0, 0.12) 60%, rgba(255, 110, 0, 0) 100%),
+      radial-gradient(circle 34vmax at 50% 48%, rgba(255, 32, 32, 0.2) 0%, rgba(200, 10, 10, 0.1) 50%, rgba(150, 0, 0, 0) 100%), #0a0a0a !important;
+    animation: bfDrift 20s ease-in-out infinite alternate !important;
+  }
+  #bf26-root .bf-btn {
+    position: relative !important;
+    overflow: hidden !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 17px 32px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: var(--y) !important;
+    color: #000 !important;
+    font: 900 16px/1.1 var(--body) !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    box-shadow: 0 0 30px rgba(255, 212, 0, 0.4) !important;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease !important;
+  }
+  #bf26-root .bf-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 0 44px rgba(255, 212, 0, 0.65) !important;
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+  #bf26-root .bf-btn::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -60% !important;
+    width: 40% !important;
+    height: 100% !important;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.7), transparent) !important;
+    transform: skewX(-20deg) !important;
+    animation: bfShine 3.4s ease-in-out infinite !important;
+    pointer-events: none !important;
+  }
+  #bf26-root .bf-btn--ghost {
+    background: rgba(0, 0, 0, 0.35) !important;
+    color: #fff !important;
+    border: 2px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: none !important;
+  }
+  #bf26-root .bf-btn--ghost:hover {
+    color: #fff !important;
+    border-color: var(--y) !important;
+    box-shadow: none !important;
+  }
+  #bf26-root .bf-btn--ghost::after {
+    display: none !important;
+  }
+  #bf26-root .bf-btn--sm {
+    padding: 11px 18px !important;
+    font-size: 12px !important;
+  }
+  #bf26-root .bf-nav {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 60 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    padding: 12px var(--m) !important;
+    background: rgba(8, 8, 8, 0.74) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  #bf26-root .bf-logo {
+    margin-right: auto !important;
+    font: italic 900 40px/1 var(--disp) !important;
+    letter-spacing: -0.03em !important;
+    color: #fff !important;
+    text-decoration: none !important;
+  }
+  #bf26-root .bf-logo span {
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-links {
+    display: flex !important;
+    gap: 30px !important;
+  }
+  #bf26-root .bf-links a {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    text-decoration: none !important;
+  }
+  #bf26-root .bf-links a:hover {
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;
+    gap: clamp(26px, 4vw, 64px) !important;
+    align-items: center !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: clamp(38px, 5vw, 76px) var(--m) clamp(46px, 6vw, 86px) !important;
+  }
+  #bf26-root .bf-chip {
+    display: inline-block !important;
+    padding: 9px 18px !important;
+    border-radius: 999px !important;
+    background: var(--y) !important;
+    color: #000 !important;
+    font: 900 12px/1.2 var(--body) !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 0 26px rgba(255, 212, 0, 0.4) !important;
+  }
+  #bf26-root .bf-h1 {
+    margin: 18px 0 0 !important;
+    font: italic 900 clamp(62px, 9vw, 148px)/0.86 var(--disp) !important;
+    letter-spacing: -0.03em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, 0.5) !important;
+  }
+  #bf26-root .bf-h1 span {
+    display: block !important;
+    color: var(--y) !important;
+    text-shadow: 0 0 44px rgba(255, 212, 0, 0.35) !important;
+  }
+  #bf26-root .bf-lead {
+    margin: 20px 0 0 !important;
+    max-width: 520px !important;
+    font-size: clamp(16px, 1.6vw, 19px) !important;
+    font-weight: 600 !important;
+    color: #d6d6d6 !important;
+  }
+  #bf26-root .bf-lead strong {
+    color: #fff !important;
+  }
+  #bf26-root .bf-cta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-top: 26px !important;
+  }
+  #bf26-root .bf-trust {
+    margin: 22px 0 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    color: #a8a8a8 !important;
+  }
+  #bf26-root .bf-trust span {
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-wall {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    aspect-ratio: 1 / 1.02 !important;
+  }
+  #bf26-root .bf-tile {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    background: linear-gradient(135deg, #2b2b2b, #111) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55) !important;
+    animation: bfBob 6s ease-in-out infinite alternate !important;
+  }
+  #bf26-root .bf-tile:nth-child(2) {
+    animation-delay: -1.5s !important;
+  }
+  #bf26-root .bf-tile:nth-child(3) {
+    animation-delay: -3s !important;
+  }
+  #bf26-root .bf-tile:nth-child(4) {
+    animation-delay: -4.5s !important;
+  }
+  #bf26-root .bf-tile img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.2s ease !important;
+  }
+  #bf26-root .bf-tile:hover img {
+    transform: scale(1.05) !important;
+  }
+  #bf26-root .bf-t1 {
+    grid-column: 1 / 4 !important;
+    grid-row: 1 / 3 !important;
+  }
+  #bf26-root .bf-t2 {
+    grid-column: 4 !important;
+    grid-row: 1 !important;
+  }
+  #bf26-root .bf-t3 {
+    grid-column: 4 !important;
+    grid-row: 2 !important;
+  }
+  #bf26-root .bf-t4 {
+    grid-column: 1 / 3 !important;
+    grid-row: 3 !important;
+  }
+  #bf26-root .bf-t5 {
+    grid-column: 3 / 5 !important;
+    grid-row: 3 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 14px 18px !important;
+    background: linear-gradient(135deg, #ffe14d, #ffb800) !important;
+    color: #000 !important;
+    border-color: #ffe14d !important;
+    box-shadow:
+      0 0 40px rgba(255, 212, 0, 0.35),
+      0 18px 44px rgba(0, 0, 0, 0.5) !important;
+  }
+  #bf26-root .bf-t5 b {
+    font: italic 900 clamp(34px, 5vw, 64px)/0.9 var(--disp) !important;
+    letter-spacing: -0.02em !important;
+  }
+  #bf26-root .bf-t5 span {
+    margin-top: 6px !important;
+    font-size: clamp(10px, 1.2vw, 13px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+  }
+  #bf26-root .bf-cap {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding: 34px 12px 10px !important;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0)) !important;
+  }
+  #bf26-root .bf-cap b {
+    display: block !important;
+    font: italic 900 clamp(14px, 1.8vw, 24px)/1 var(--disp) !important;
+    letter-spacing: -0.01em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-cap span {
+    display: block !important;
+    margin-top: 3px !important;
+    font-size: clamp(9px, 1vw, 12px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-no {
+    position: absolute !important;
+    top: 9px !important;
+    left: 9px !important;
+    z-index: 1 !important;
+    padding: 4px 11px !important;
+    border-radius: 3px !important;
+    background: var(--y) !important;
+    color: #000 !important;
+    font: italic 900 15px/1.1 var(--disp) !important;
+    transform: skewX(-12deg) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  }
+  /* #bf26-root .bf-tapewrap {
+    padding: 18px 0 !important;
+  } */
+  #bf26-root .bf-tape {
+    overflow: hidden !important;
+    background: #000 !important;
+    border-top: 3px solid var(--y) !important;
+    border-bottom: 3px solid var(--y) !important;
+    transform: scale(1) !important;
+    box-shadow: 0 0 34px rgba(255, 212, 0, 0.3) !important;
+    padding: 12px 0 !important;
+  }
+  #bf26-root .bf-track {
+    display: flex !important;
+    width: max-content !important;
+    animation: bfTape 38s linear infinite !important;
+  }
+  #bf26-root .bf-group {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+  }
+  #bf26-root .bf-group span {
+    padding: 0 20px !important;
+    font: italic 900 clamp(18px, 2.4vw, 26px)/1 var(--disp) !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    white-space: nowrap !important;
+  }
+  #bf26-root .bf-group span em {
+    font-style: italic !important;
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-group i {
+    font-style: normal !important;
+    color: var(--y) !important;
+    font-size: 18px !important;
+  }
+  #bf26-root .bf-sec {
+    position: relative !important;
+    padding: clamp(58px, 8vw, 108px) var(--m) !important;
+    scroll-margin-top: 70px !important;
+  }
+  #bf26-root .bf-shell {
+    max-width: 1170px !important;
+    margin: 0 auto !important;
+  }
+  #bf26-root .bf-h2 {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(12px, 2.4vw, 28px) !important;
+    margin: 0 !important;
+    font: italic 900 clamp(34px, 5vw, 64px)/0.95 var(--disp) !important;
+    letter-spacing: -0.02em !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5) !important;
+  }
+  #bf26-root .bf-h2::before,
+  #bf26-root .bf-h2::after {
+    content: "" !important;
+    flex: 1 1 0 !important;
+    min-width: 16px !important;
+    height: 4px !important;
+    background: var(--y) !important;
+    box-shadow: 0 0 14px rgba(255, 212, 0, 0.6) !important;
+  }
+  #bf26-root .bf-h2 em {
+    font-style: italic !important;
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-sub {
+    margin: 14px auto 0 !important;
+    max-width: 640px !important;
+    font-size: clamp(14px, 1.8vw, 18px) !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    text-align: center !important;
+    color: #d0d0d0 !important;
+  }
+  #bf26-root .bf-sub strong {
+    color: #fff !important;
+  }
+  #bf26-root .bf-card {
+    position: relative !important;
+    overflow: hidden !important;
+    background: rgba(14, 14, 14, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5) !important;
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease !important;
+  }
+  #bf26-root .bf-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(255, 212, 0, 0.65) !important;
+    box-shadow:
+      0 14px 44px rgba(0, 0, 0, 0.6),
+      0 0 30px rgba(255, 212, 0, 0.2) !important;
+  }
+  #bf26-root .bf-name {
+    margin: 0 !important;
+    font: italic 900 clamp(22px, 2.8vw, 32px)/1.02 var(--disp) !important;
+    letter-spacing: -0.01em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-cash {
+    margin: 6px 0 0 !important;
+    font-size: clamp(12px, 1.6vw, 15px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-link {
+    display: inline-block !important;
+    margin-top: 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+  }
+  #bf26-root .bf-link:hover {
+    color: var(--y) !important;
+    border-bottom-color: var(--y) !important;
+  }
+  #bf26-root .bf-card:focus-within {
+    transform: translateY(-4px) !important;
+    border-color: rgba(255, 212, 0, 0.9) !important;
+    box-shadow:
+      0 14px 44px rgba(0, 0, 0, 0.6),
+      0 0 0 3px rgba(255, 212, 0, 0.35),
+      0 0 30px rgba(255, 212, 0, 0.2) !important;
+  }
+  #bf26-root .bf-link:focus-visible {
+    outline: 3px solid var(--y) !important;
+    outline-offset: 4px !important;
+  }
+  #bf26-root .bf-pz-hero,
+  #bf26-root .bf-pz-tile {
+    cursor: pointer !important;
+  }
+  #bf26-root .bf-pz-hero {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 300px !important;
+    margin-top: 36px !important;
+  }
+  #bf26-root .bf-pz-hero .bf-pimg {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 68% !important;
+    background: linear-gradient(135deg, #2b2b2b, #111) !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%) !important;
+    mask-image: linear-gradient(to right, transparent 0, #000 38%) !important;
+  }
+  #bf26-root .bf-pz-hero .bf-ptxt {
+    position: relative !important;
+    z-index: 1 !important;
+    max-width: 52% !important;
+    padding: 64px 28px 34px 36px !important;
+  }
+  #bf26-root .bf-pz-hero .bf-name {
+    font-size: clamp(32px, 5vw, 58px) !important;
+    line-height: 0.95 !important;
+  }
+  #bf26-root .bf-pz-hero .bf-cash {
+    margin-top: 12px !important;
+    font-size: clamp(14px, 2vw, 20px) !important;
+  }
+  #bf26-root .bf-pimg img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.2s ease !important;
+  }
+  #bf26-root .bf-card:hover .bf-pimg img {
+    transform: scale(1.04) !important;
+  }
+  #bf26-root .bf-pz-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+    margin-top: 16px !important;
+  }
+  #bf26-root .bf-pz-tile {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #bf26-root .bf-pz-tile .bf-pimg {
+    position: relative !important;
+    aspect-ratio: 16 / 9 !important;
+    background: linear-gradient(135deg, #2b2b2b, #111) !important;
+    overflow: hidden !important;
+  }
+  #bf26-root .bf-pz-tile .bf-ptxt {
+    padding: 14px 18px 18px !important;
+    background: linear-gradient(180deg, #1a1a1a, #0e0e0e) !important;
+    flex: 1 !important;
+  }
+  #bf26-root .bf-noimg .bf-pimg img {
+    display: none !important;
+  }
+  #bf26-root .bf-cashband {
+    position: relative !important;
+    overflow: hidden !important;
+    max-width: 1170px !important;
+    margin: 0 auto !important;
+    padding: clamp(34px, 5vw, 62px) clamp(18px, 4vw, 56px) !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 212, 0, 0.35) !important;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 212, 0, 0.2), transparent 45%), radial-gradient(circle at 12% 40%, rgba(255, 32, 32, 0.25), transparent 40%),
+      linear-gradient(180deg, rgba(26, 7, 7, 0.92), rgba(8, 3, 3, 0.94)) !important;
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.55),
+      0 0 50px rgba(255, 212, 0, 0.12) !important;
+  }
+  #bf26-root .bf-rain {
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    z-index: 0 !important;
+  }
+  #bf26-root .bf-coin {
+    position: absolute !important;
+    top: -60px !important;
+    width: var(--s, 22px) !important;
+    height: var(--s, 22px) !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 35% 35%, #fff3a6 0%, #ffd700 38%, #d4a514 72%, #9b7400 100%) !important;
+    box-shadow:
+      inset 0 2px 3px rgba(255, 255, 255, 0.45),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.18) !important;
+    opacity: var(--o, 0.7) !important;
+    animation: bfFall var(--d, 6s) linear infinite !important;
+    animation-delay: var(--l, 0s) !important;
+  }
+  #bf26-root .bf-cashin {
+    position: relative !important;
+    z-index: 1 !important;
+    text-align: center !important;
+  }
+  #bf26-root .bf-big {
+    margin: 18px 0 0 !important;
+    font: italic 900 clamp(60px, 11vw, 150px)/0.9 var(--disp) !important;
+    letter-spacing: -0.03em !important;
+    color: #fff !important;
+    text-shadow:
+      0 6px 34px rgba(0, 0, 0, 0.5),
+      0 0 46px rgba(255, 212, 0, 0.35) !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  #bf26-root .bf-biglbl {
+    margin: 8px 0 0 !important;
+    font-size: clamp(12px, 1.6vw, 16px) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-cashcols {
+    display: grid !important;
+    grid-template-columns: 1.1fr 0.9fr !important;
+    gap: clamp(20px, 4vw, 48px) !important;
+    align-items: center !important;
+    margin-top: 34px !important;
+    text-align: left !important;
+  }
+  #bf26-root .bf-cashlist {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-cashlist li {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    padding: 13px 0 !important;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2) !important;
+  }
+  #bf26-root .bf-cashlist li:last-child {
+    border-bottom: 0 !important;
+  }
+  #bf26-root .bf-cashlist b {
+    font: italic 900 clamp(18px, 2.4vw, 26px)/1.05 var(--disp) !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-cashlist span {
+    font-size: clamp(12px, 1.6vw, 16px) !important;
+    font-weight: 900 !important;
+    color: var(--y) !important;
+    white-space: nowrap !important;
+  }
+  #bf26-root .bf-winner {
+    position: relative !important;
+    margin: 0 !important;
+    transform: rotate(2deg) !important;
+  }
+  #bf26-root .bf-winner img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 420px !important;
+    object-fit: cover !important;
+    border: 6px solid #fff !important;
+    border-radius: 16px !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
+  }
+  #bf26-root .bf-winner figcaption {
+    position: relative !important;
+    width: calc(100% - 28px) !important;
+    margin: -22px auto 0 !important;
+    padding: 11px 14px !important;
+    border-radius: 8px !important;
+    background: var(--y) !important;
+    color: #000 !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.04em !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4) !important;
+  }
+  #bf26-root .bf-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 16px !important;
+    max-width: 1170px !important;
+    margin: 34px auto 0 !important;
+  }
+  #bf26-root .bf-stat {
+    padding: 26px 14px !important;
+    border-radius: 16px !important;
+    background: rgba(14, 14, 14, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    text-align: center !important;
+  }
+  #bf26-root .bf-stat b {
+    display: block !important;
+    font: italic 900 clamp(44px, 7vw, 84px)/0.95 var(--disp) !important;
+    color: var(--y) !important;
+    text-shadow: 0 0 30px rgba(255, 212, 0, 0.3) !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  #bf26-root .bf-stat span {
+    display: block !important;
+    margin-top: 6px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: #d0d0d0 !important;
+  }
+  #bf26-root .bf-bar {
+    position: relative !important;
+    max-width: 720px !important;
+    height: clamp(46px, 7vw, 60px) !important;
+    margin: 30px auto 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: #1a1a1a !important;
+    border: 2px solid rgba(255, 0, 0, 0.4) !important;
+    box-shadow:
+      0 0 22px rgba(255, 0, 0, 0.45),
+      0 0 60px rgba(255, 0, 0, 0.15) !important;
+  }
+  #bf26-root .bf-barfill {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100% !important;
+    width: 0;
+    background: linear-gradient(90deg, #cc0000, #ff0000 40%, #ff1a1a 70%, #ff0000) !important;
+    animation:
+      bfFill 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+      bfFillPulse 2s ease-in-out 3s infinite !important;
+  }
+  #bf26-root .bf-barfill::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 8px, rgba(0, 0, 0, 0.14) 8px, rgba(0, 0, 0, 0.14) 16px) !important;
+    background-size: 22.6px 100% !important;
+    animation: bfStripes 0.8s linear infinite !important;
+  }
+  #bf26-root .bf-barfill::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 4px !important;
+    height: 100% !important;
+    background: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.3) !important;
+  }
+  #bf26-root .bf-bartxt {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    font-weight: 900 !important;
+    font-size: clamp(14px, 2.4vw, 18px) !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
+    white-space: nowrap !important;
+  }
+  #bf26-root .bf-pkgs {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    max-width: 1170px !important;
+    margin: 36px auto 0 !important;
+  }
+  #bf26-root .bf-pkg a {
+    display: block !important;
+    transition: transform 0.25s ease !important;
+  }
+  #bf26-root .bf-pkg a:hover {
+    transform: translateY(-6px) !important;
+  }
+  #bf26-root .bf-pkg img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    /* filter: drop-shadow(0 0 10px rgba(var(--g), 0.6)) drop-shadow(0 0 24px rgba(var(--g), 0.38)) !important; */
+    animation: bfGlow 3.2s ease-in-out infinite alternate !important;
+  }
+  #bf26-root .bf-pkg a:hover img {
+    animation: none !important;
+    filter: drop-shadow(0 0 10px rgba(var(--g), 0.4)) drop-shadow(0 0 24px rgba(var(--g), 0.22)) !important;
+  }
+  #bf26-root .bf-pkg--entry {
+    --g: 10, 168, 255 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-pkg--bronze {
+    --g: 255, 122, 47 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-pkg--bronze img {
+    animation-delay: -0.6s !important;
+  }
+  #bf26-root .bf-pkg--silver {
+    --g: 223, 230, 238 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-pkg--silver img {
+    animation-delay: -1.2s !important;
+  }
+  #bf26-root .bf-pkg--gold {
+    --g: 255, 212, 0 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-pkg--gold img {
+    animation-delay: -1.8s !important;
+  }
+  #bf26-root .bf-pkg--platinum {
+    --g: 176, 76, 255 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-pkg--platinum img {
+    animation-delay: -2.4s !important;
+  }
+  #bf26-root .bf-trustimg {
+    max-width: 720px !important;
+    margin: 34px auto 0 !important;
+    /* padding: 14px 18px !important; */
+    border-radius: 16px !important;
+    /* background: #fff !important; */
+    /* box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5) !important; */
+  }
+  #bf26-root .bf-trustimg img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  #bf26-root .bf-incl {
+    max-width: 1170px !important;
+    margin: 34px auto 0 !important;
+  }
+  #bf26-root .bf-incl > button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    width: 100% !important;
+    min-height: 58px !important;
+    padding: 14px 16px 14px 20px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, rgba(32, 32, 32, 0.98), rgba(13, 13, 13, 0.98)) !important;
+    border: 1px solid rgba(255, 212, 0, 0.48) !important;
+    color: var(--y) !important;
+    font: 800 14px/1.25 var(--body) !important;
+    letter-spacing: 0.055em !important;
+    text-align: left !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28) !important;
+    transition:
+      border-color 0.18s ease,
+      background-color 0.18s ease !important;
+  }
+  #bf26-root .bf-incl > button:hover {
+    border-color: rgba(255, 212, 0, 0.78) !important;
+  }
+  #bf26-root .bf-incl > button i {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 212, 0, 0.12) !important;
+    font-style: normal !important;
+    font-size: 11px !important;
+    transition: transform 0.22s ease !important;
+  }
+  #bf26-root .bf-incl > button[aria-expanded="true"] i {
+    transform: rotate(180deg) !important;
+  }
+  #bf26-root .bf-drawer {
+    display: grid !important;
+    grid-template-rows: 0fr !important;
+    visibility: hidden !important;
+    transition:
+      grid-template-rows 0.2s ease,
+      visibility 0s linear 0.2s !important;
+  }
+  #bf26-root .bf-drawer.is-open {
+    grid-template-rows: 1fr !important;
+    visibility: visible !important;
+    transition:
+      grid-template-rows 0.2s ease,
+      visibility 0s !important;
+  }
+  #bf26-root .bf-drawer > div {
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  #bf26-root .bf-inclgrid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 18px !important;
+    padding-top: 18px !important;
+  }
+  #bf26-root .bf-inc {
+    --tier: 255, 212, 0 !important;
+    --tier-text: #fff !important;
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 22px 22px 20px !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(var(--tier), 0.48) !important;
+    background: radial-gradient(circle at 8% 0%, rgba(var(--tier), 0.2), transparent 34%), linear-gradient(145deg, rgba(21, 21, 21, 0.98), rgba(7, 7, 7, 0.98)) !important;
+    color: #fff !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3) !important;
+  }
+  #bf26-root .bf-inc::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 0 auto !important;
+    height: 3px !important;
+    background: rgb(var(--tier)) !important;
+  }
+  #bf26-root .bf-inc--platinum {
+    grid-column: 1 / -1 !important;
+  }
+  #bf26-root .bf-inc--entry {
+    --tier: 30, 157, 240 !important;
+  }
+  #bf26-root .bf-inc--bronze {
+    --tier: 194, 145, 78 !important;
+  }
+  #bf26-root .bf-inc--silver {
+    --tier: 178, 181, 188 !important;
+  }
+  #bf26-root .bf-inc--gold {
+    --tier: 239, 191, 32 !important;
+    --tier-text: #151000 !important;
+  }
+  #bf26-root .bf-inc--platinum {
+    --tier: 190, 67, 215 !important;
+  }
+  #bf26-root .bf-inc h4 {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 0 10px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13) !important;
+  }
+  #bf26-root .bf-inc h4 span {
+    display: inline-block !important;
+    padding: 6px 13px !important;
+    border-radius: 20px !important;
+    background: rgb(var(--tier)) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--tier-text) !important;
+  }
+  #bf26-root .bf-inc h4 b {
+    display: inline-block !important;
+    padding: 6px 13px !important;
+    border-radius: 20px !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-inc ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-inc--platinum ul {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 28px !important;
+  }
+  #bf26-root .bf-inc li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+    margin: 0 !important;
+    padding: 9px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.085) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.42 !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+  }
+  #bf26-root .bf-inc li:last-child {
+    border-bottom: 0 !important;
+  }
+  #bf26-root .bf-inc li:nth-child(-n + 5) {
+    display: grid !important;
+    grid-template-columns: 18px minmax(100px, 0.78fr) minmax(0, 1.35fr) minmax(96px, 0.75fr) !important;
+    gap: 8px 10px !important;
+    align-items: start !important;
+  }
+  #bf26-root .bf-inc li:nth-child(-n + 5)::before {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  #bf26-root .bf-inc li:nth-child(-n + 5) strong {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+  #bf26-root .bf-inc li:nth-child(-n + 5) em {
+    grid-column: 4 !important;
+    grid-row: 1 !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+  #bf26-root .bf-inc li:nth-child(5) {
+    margin-bottom: 6px !important;
+    padding-bottom: 14px !important;
+    border-bottom-color: rgba(var(--tier), 0.36) !important;
+  }
+  #bf26-root .bf-inc li:nth-child(n + 6) strong {
+    flex: 0 0 76px !important;
+  }
+  #bf26-root .bf-inc li::before {
+    content: "\2713" !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin-top: 1px !important;
+    border-radius: 50% !important;
+    background: rgba(var(--tier), 0.2) !important;
+    border: 1px solid rgba(var(--tier), 0.38) !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 16px !important;
+    text-align: center !important;
+    color: rgb(var(--tier)) !important;
+  }
+  #bf26-root .bf-inc strong {
+    font-weight: 800 !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-steps {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 16px !important;
+    margin-top: 38px !important;
+    counter-reset: s !important;
+  }
+  #bf26-root .bf-step {
+    padding: 30px 26px !important;
+  }
+  #bf26-root .bf-step::before {
+    counter-increment: s !important;
+    content: counter(s) !important;
+    display: block !important;
+    margin-bottom: 10px !important;
+    font: italic 900 72px/0.8 var(--disp) !important;
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-step h3 {
+    margin: 0 !important;
+    font: italic 900 clamp(24px, 3vw, 34px)/1 var(--disp) !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-step p {
+    margin: 10px 0 0 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #d0d0d0 !important;
+  }
+  #bf26-root .bf-step--hot {
+    background: var(--y) !important;
+    border-color: var(--y) !important;
+  }
+  #bf26-root .bf-step--hot::before,
+  #bf26-root .bf-step--hot h3,
+  #bf26-root .bf-step--hot p {
+    color: #000 !important;
+  }
+  #bf26-root .bf-marq {
+    overflow: hidden !important;
+    margin-top: 34px !important;
+    padding: 8px 0 !important;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent) !important;
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent) !important;
+  }
+  #bf26-root .bf-mtrack {
+    display: flex !important;
+    gap: 16px !important;
+    width: max-content !important;
+    animation: bfTape 60s linear infinite !important;
+  }
+  #bf26-root .bf-mtrack:hover {
+    animation-play-state: paused !important;
+  }
+  #bf26-root .bf-mtrack.is-paused,
+  #bf26-root .bf-pkgs.is-paused .bf-pkg img {
+    animation-play-state: paused !important;
+  }
+  #bf26-root .bf-mtrack img {
+    display: block !important;
+    height: clamp(400px, 50vw, 500px) !important;
+    width: auto !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+  }
+  #bf26-root .bf-faq {
+    max-width: 860px !important;
+    margin: 36px auto 0 !important;
+  }
+  #bf26-root .bf-faq details {
+    margin: 0 0 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 14px !important;
+    background: rgba(14, 14, 14, 0.82) !important;
+  }
+  #bf26-root .bf-faq details[open] {
+    border-color: rgba(255, 212, 0, 0.6) !important;
+  }
+  #bf26-root .bf-faq summary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 18px 22px !important;
+    font-size: clamp(15px, 2vw, 18px) !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    list-style: none !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-faq summary::-webkit-details-marker {
+    display: none !important;
+  }
+  #bf26-root .bf-faq summary::after {
+    content: "+" !important;
+    font-size: 26px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-faq details[open] summary::after {
+    content: "\2212" !important;
+  }
+  #bf26-root .bf-faq p {
+    margin: 0 !important;
+    padding: 0 22px 20px !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #cfcfcf !important;
+  }
+  #bf26-root .bf-final {
+    max-width: 1170px !important;
+    margin: 0 auto !important;
+    padding: clamp(40px, 6vw, 76px) clamp(18px, 4vw, 56px) !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 212, 0, 0.4) !important;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 212, 0, 0.22), transparent 55%), rgba(10, 10, 10, 0.85) !important;
+    text-align: center !important;
+    box-shadow: 0 0 60px rgba(255, 212, 0, 0.12) !important;
+  }
+  #bf26-root .bf-final h2 {
+    margin: 0 !important;
+    font: italic 900 clamp(46px, 8vw, 110px)/0.9 var(--disp) !important;
+    letter-spacing: -0.03em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-final h2 span {
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-final p {
+    margin: 14px auto 0 !important;
+    max-width: 560px !important;
+    font-size: clamp(15px, 2vw, 19px) !important;
+    font-weight: 600 !important;
+    color: #d0d0d0 !important;
+  }
+  #bf26-root .bf-final .bf-btn {
+    margin-top: 26px !important;
+  }
+  #bf26-root .bf-foot {
+    padding: 34px var(--m) 110px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    text-align: center !important;
+  }
+  #bf26-root .bf-foot b {
+    display: block !important;
+    font: italic 900 56px/1 var(--disp) !important;
+    letter-spacing: -0.03em !important;
+    color: #fff !important;
+  }
+  #bf26-root .bf-foot b span {
+    color: var(--y) !important;
+  }
+  #bf26-root .bf-foot p {
+    margin: 10px auto 0 !important;
+    max-width: 620px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #9a9a9a !important;
+  }
+  #bf26-root .bf-sticky {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 2 !important;
+    display: none !important;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    background: rgba(8, 8, 8, 0.92) !important;
+    backdrop-filter: blur(10px) !important;
+    border-top: 1px solid rgba(255, 212, 0, 0.4) !important;
+    transform: translateY(110%) !important;
+    transition: transform 0.3s ease !important;
+  }
+  #bf26-root .bf-sticky.is-on {
+    transform: none !important;
+  }
+  #bf26-root .bf-sticky .bf-btn {
+    width: 100% !important;
+  }
+  html.bf-js #bf26-root [data-reveal] {
+    opacity: 0 !important;
+    transform: translateY(10px) !important;
+    transition:
+      opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  html.bf-js #bf26-root [data-reveal].is-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html.bf-js #bf26-root .bf-card[data-reveal].is-in:hover {
+    transform: translateY(-4px) !important;
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease !important;
+  }
+
+  @media (max-width: 900px) {
+    #bf26-root .bf-links {
+      display: none !important;
+    }
+    #bf26-root .bf-hero {
+      grid-template-columns: 1fr !important;
+    }
+    #bf26-root .bf-wall {
+      aspect-ratio: 1 / 0.95 !important;
+    }
+    #bf26-root .bf-cashcols {
+      grid-template-columns: 1fr !important;
+    }
+    #bf26-root .bf-winner {
+      max-width: 420px !important;
+      margin: 0 auto !important;
+    }
+    #bf26-root .bf-steps {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  @media (max-width: 767px) {
+    #bf26-root .bf-bg {
+      filter: blur(10px) !important;
+    }
+    #bf26-root .bf-pkgs {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+    }
+    #bf26-root .bf-pkg:last-child {
+      grid-column: 1 / -1 !important;
+      width: calc(50% - 8px) !important;
+      justify-self: center !important;
+    }
+    #bf26-root .bf-inclgrid {
+      grid-template-columns: 1fr !important;
+    }
+    #bf26-root .bf-inc--platinum ul {
+      grid-template-columns: 1fr !important;
+    }
+    #bf26-root .bf-sticky {
+      display: block !important;
+    }
+    #bf26-root .bf-pkg img {
+      filter: drop-shadow(0 0 5px rgba(var(--g), 0.25)) drop-shadow(0 0 12px rgba(var(--g), 0.12)) !important;
+    }
+  }
+  @media (max-width: 640px) {
+    #bf26-root .bf-nav .bf-btn {
+      display: none !important;
+    }
+    #bf26-root .bf-pz-hero {
+      display: block !important;
+      min-height: 0 !important;
+    }
+    #bf26-root .bf-pz-hero .bf-pimg {
+      position: relative !important;
+      width: 100% !important;
+      aspect-ratio: 16 / 10 !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+    }
+    #bf26-root .bf-pz-hero .bf-ptxt {
+      max-width: none !important;
+      padding: 16px 18px 20px !important;
+    }
+    #bf26-root .bf-pz-grid {
+      grid-template-columns: 1fr !important;
+    }
+    #bf26-root .bf-stats {
+      grid-template-columns: 1fr !important;
+    }
+    #bf26-root .bf-wall {
+      gap: 8px !important;
+    }
+    #bf26-root .bf-tile {
+      border-radius: 12px !important;
+    }
+    #bf26-root .bf-cta .bf-btn {
+      flex: 1 1 100% !important;
+    }
+  }
+  /* Image-only hero: preserve the complete artwork at every screen size. */
+  #bf26-root .bf-hero {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-hero-picture,
+  #bf26-root .bf-hero-picture img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #bf26-root .bf-hero-picture img {
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  #bf26-root .bf-hero {
+    position: relative !important;
+  }
+  #bf26-root .bf-hero-action {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: clamp(16px, 3vw, 48px) !important;
+    z-index: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 0 20px !important;
+    background: transparent !important;
+    pointer-events: none !important;
+  }
+  #bf26-root .bf-hero-action .bf-btn {
+    pointer-events: auto !important;
+  }
+  #bf26-root .bf-hero-action .bf-btn {
+    width: min(100%, 360px) !important;
+    min-height: 54px !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+  #bf26-root .bf-faq a {
+    color: var(--y) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+</style>
+<style id="bfCLStyle">
+  .bfCL {
+    position: relative !important;
+    max-padding: 44px 16px 54px !important;
+    background: linear-gradient(180deg, #191919 0%, #121212 100%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    font-family: "Montserrat", Arial, sans-serif !important;
+    color: #fff !important;
+    text-align: left !important;
+  }
+  .bfCL * {
+    box-sizing: border-box !important;
+    font-family: "Montserrat", Arial, sans-serif !important;
+  }
+  .bfCL__in {
+    max-width: 1170px !important;
+    margin: 0 auto !important;
+  }
+  .bfCL__head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+    margin: 0 0 26px !important;
+  }
+  .bfCL__head::before,
+  .bfCL__head::after {
+    content: "" !important;
+    flex: 1 1 0 !important;
+    height: 3px !important;
+    background: #ffd400 !important;
+    box-shadow: 0 0 14px rgba(255, 212, 0, 0.6) !important;
+  }
+  .bfCL__title {
+    margin: 0 !important;
+    font-size: clamp(24px, 4.6vw, 46px) !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    line-height: 1 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    text-align: center !important;
+  }
+  .bfCL__item {
+    margin: 12px 0 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 14px !important;
+    background: rgba(0, 0, 0, 0.38) !important;
+    scroll-margin-top: 100px !important;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease !important;
+  }
+  .bfCL__item:hover {
+    border-color: rgba(255, 212, 0, 0.45) !important;
+  }
+  .bfCL__item.is-open {
+    border-color: rgba(255, 212, 0, 0.65) !important;
+    box-shadow: 0 0 30px rgba(255, 212, 0, 0.12) !important;
+  }
+  .bfCL__hd {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto auto !important;
+    align-items: center !important;
+    column-gap: 16px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 15px 20px !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    color: #fff !important;
+    text-align: left !important;
+    cursor: pointer !important;
+  }
+  .bfCL__hd:focus-visible {
+    outline: 3px solid #ffd400 !important;
+    outline-offset: 2px !important;
+  }
+  .bfCL__n {
+    min-width: 34px !important;
+    font-size: clamp(18px, 2.4vw, 24px) !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    color: #ffd400 !important;
+  }
+  .bfCL__nm {
+    font-size: clamp(14px, 2vw, 22px) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  .bfCL__cash {
+    font-size: clamp(11px, 1.4vw, 15px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+    color: #ffd400 !important;
+    white-space: nowrap !important;
+  }
+  .bfCL__ic {
+    position: relative !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .bfCL__ic::before,
+  .bfCL__ic::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 18px !important;
+    height: 3px !important;
+    margin: -1.5px 0 0 -9px !important;
+    border-radius: 2px !important;
+    background: #fff !important;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease !important;
+  }
+  .bfCL__ic::after {
+    transform: rotate(90deg) !important;
+  }
+  .bfCL__item.is-open .bfCL__ic::after {
+    transform: rotate(0deg) !important;
+    opacity: 0 !important;
+  }
+  .bfCL__panel {
+    display: grid !important;
+    grid-template-rows: 0fr !important;
+    visibility: hidden !important;
+    transition:
+      grid-template-rows 0.2s ease,
+      visibility 0s linear 0.2s !important;
+  }
+  .bfCL__item.is-open .bfCL__panel {
+    grid-template-rows: 1fr !important;
+    visibility: visible !important;
+    transition:
+      grid-template-rows 0.2s ease,
+      visibility 0s !important;
+  }
+  .bfCL__pin {
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .bfCL__body {
+    padding: 4px 20px 20px !important;
+  }
+  .bfCL__slider {
+    position: relative !important;
+  }
+  .bfCL__track {
+    display: flex !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .bfCL__track::-webkit-scrollbar {
+    display: none !important;
+  }
+  .bfCL__slide {
+    position: relative !important;
+    flex: 0 0 calc((100% - 14px) / 2) !important;
+    aspect-ratio: 16/10 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    background: #222 !important;
+    scroll-snap-align: start !important;
+    cursor: zoom-in !important;
+  }
+  .bfCL__slide:focus-visible {
+    outline: 3px solid #ffd400 !important;
+    outline-offset: 2px !important;
+  }
+  .bfCL__slide img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.2s ease !important;
+  }
+  .bfCL__slide:hover img {
+    transform: scale(1.04) !important;
+  }
+  .bfCL__cap {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding: 26px 14px 10px !important;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0)) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    color: #fff !important;
+  }
+  .bfCL__arr {
+    position: absolute !important;
+    top: 50% !important;
+    z-index: 1 !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin-top: -21px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #ffd400 !important;
+    color: #000 !important;
+    font-size: 22px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+  }
+  .bfCL__arr--p {
+    left: 8px !important;
+  }
+  .bfCL__arr--n {
+    right: 8px !important;
+  }
+  .bfCL__arr[disabled] {
+    opacity: 0.3 !important;
+    cursor: default !important;
+  }
+  .bfCL__arr.bfCL__hide {
+    display: none !important;
+  }
+  .bfCL__soon {
+    padding: 34px 16px !important;
+    border: 1px dashed rgba(255, 255, 255, 0.28) !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #bdbdbd !important;
+  }
+  .bfCLlb {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    padding: 20px !important;
+    background: rgba(0, 0, 0, 0.92) !important;
+  }
+  .bfCLlb.is-open {
+    display: flex !important;
+  }
+  .bfCLlb img {
+    max-width: min(96vw, 1200px) !important;
+    max-height: 78vh !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
+  }
+  .bfCLlb__cap {
+    margin-top: 12px !important;
+    max-width: 90vw !important;
+    font:
+      700 14px/1.4 "Montserrat",
+      Arial,
+      sans-serif !important;
+    color: #fff !important;
+    text-align: center !important;
+  }
+  .bfCLlb__btn {
+    position: absolute !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #ffd400 !important;
+    color: #000 !important;
+    font-size: 24px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .bfCLlb__x {
+    top: 16px !important;
+    right: 16px !important;
+  }
+  .bfCLlb__p {
+    left: 14px !important;
+    top: 50% !important;
+    margin-top: -23px !important;
+  }
+  .bfCLlb__n {
+    right: 14px !important;
+    top: 50% !important;
+    margin-top: -23px !important;
+  }
+  @media (max-width: 640px) {
+    .bfCL {
+      padding: 34px 12px 42px !important;
+    }
+    .bfCL__head {
+      gap: 10px !important;
+    }
+    .bfCL__hd {
+      grid-template-columns: auto 1fr auto !important;
+      padding: 13px 14px !important;
+      column-gap: 12px !important;
+    }
+    .bfCL__cash {
+      grid-column: 2 !important;
+      grid-row: 2 !important;
+      white-space: normal !important;
+      margin-top: 3px !important;
+    }
+    .bfCL__ic {
+      grid-column: 3 !important;
+      grid-row: 1 / span 2 !important;
+    }
+    .bfCL__body {
+      padding: 2px 12px 14px !important;
+    }
+    .bfCL__slide {
+      flex: 0 0 100% !important;
+    }
+    .bfCL__arr {
+      width: 36px !important;
+      height: 36px !important;
+      margin-top: -18px !important;
+      font-size: 18px !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bfCL__panel,
+    .bfCL__item,
+    .bfCL__ic::before,
+    .bfCL__ic::after,
+    .bfCL__slide img {
+      transition: none !important;
+    }
+  }
+</style>
+<style>
+  @keyframes bfDrift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(0, -2.5vh, 0) scale(1.04);
+    }
+  }
+  @keyframes bfShine {
+    0% {
+      left: -60%;
+    }
+    60%,
+    100% {
+      left: 140%;
+    }
+  }
+  @keyframes bfBob {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes bfTape {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes bfFall {
+    0% {
+      transform: translate3d(0, -60px, 0) rotateY(0deg);
+    }
+    100% {
+      transform: translate3d(var(--x, 20px), 110vh, 0) rotateY(720deg);
+    }
+  }
+  @keyframes bfFill {
+    0% {
+      width: 0;
+    }
+    100% {
+      width: 86%;
+    }
+  }
+  @keyframes bfFillPulse {
+    0%,
+    100% {
+      width: 86%;
+    }
+    50% {
+      width: 89%;
+    }
+  }
+  @keyframes bfStripes {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 22.6px 0;
+    }
+  }
+  @keyframes bfGlow {
+    0% {
+      filter: drop-shadow(0 0 5px rgba(var(--g), 0.18)) drop-shadow(0 0 12px rgba(var(--g), 0.08));
+    }
+    100% {
+      filter: drop-shadow(0 0 9px rgba(var(--g), 0.28)) drop-shadow(0 0 22px rgba(var(--g), 0.18));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bf-bg,
+    .bf-tile,
+    .bf-track,
+    .bf-mtrack,
+    .bf-coin,
+    .bf-barfill,
+    .bf-barfill::before,
+    .bf-btn::after,
+    .bf-pkg img {
+      animation: none !important;
+    }
+    .bf-barfill {
+      width: 86% !important;
+    }
+    html.bf-js #bf26-root [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<style id="bfSectionBackgrounds">
+  /* Alternate full-width section bands, starting with plain packages. */
+  #bf26-root > main > section {
+    background: transparent !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    padding: clamp(58px, 8vw, 108px) var(--m) !important;
+  }
+  #bf26-root > main > section:nth-of-type(even) {
+    background: linear-gradient(135deg, rgba(255, 212, 0, 0.025), transparent 65%), #14141485 !important;
+    box-shadow:
+      inset 0 1px rgba(255, 255, 255, 0.045),
+      inset 0 -1px rgba(255, 255, 255, 0.045) !important;
+  }
+</style>
+
+<style id="bfSectionRefinements">
+  #bf26-root .bf-desktop-cta {
+    display: none !important;
+  }
+  @media (min-width: 1024px) {
+    #bf26-root .bf-desktop-cta {
+      display: flex !important;
+      justify-content: center !important;
+      margin-top: 38px !important;
+    }
+    #bf26-root .bf-bounce-btn {
+      animation: bfCtaBounce 2s ease-in-out infinite !important;
+    }
+    #bf26-root .bf-bounce-btn:hover,
+    #bf26-root .bf-bounce-btn:focus-visible {
+      animation-play-state: paused !important;
+    }
+  }
+  @keyframes bfCtaBounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @media (max-width: 640px) {
+    #bf26-root .bf-h2 {
+      display: block !important;
+      font-size: clamp(20px, 5.5vw, 34px) !important;
+      line-height: 1.12 !important;
+      text-wrap: balance;
+    }
+    #bf26-root .bf-h2::before,
+    #bf26-root .bf-h2::after {
+      display: none !important;
+    }
+    #bf26-root .bfCL__title {
+      font-size: clamp(20px, 5.5vw, 34px) !important;
+      line-height: 1.12 !important;
+      text-wrap: balance;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #bf26-root .bf-bounce-btn {
+      animation: none !important;
+    }
+  }
+</style>
+
+<style id="bfMobileReadability">
+  @media (max-width: 900px) {
+    #bf26-root {
+      --m: clamp(16px, 4vw, 28px) !important;
+    }
+    #bf26-root > main > section {
+      padding: clamp(36px, 7vw, 60px) var(--m) !important;
+    }
+    #bf26-root .bf-shell,
+    #bf26-root .bfCL__in {
+      min-width: 0 !important;
+    }
+    #bf26-root .bf-h2 {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      font-size: clamp(26px, 9vw, 42px) !important;
+      line-height: 1.12 !important;
+      letter-spacing: -0.015em !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+      text-wrap: balance;
+    }
+    #bf26-root .bf-h2 em {
+      display: block !important;
+      margin-top: 3px !important;
+    }
+    #bf26-root .bf-h2 .kir {
+      display: inline !important;
+    }
+    #bf26-root .bf-h2::before,
+    #bf26-root .bf-h2::after {
+      display: none !important;
+    }
+    #bf26-root .bfCL__head {
+      display: block !important;
+    }
+    #bf26-root .bfCL__head::before,
+    #bf26-root .bfCL__head::after {
+      display: none !important;
+    }
+    #bf26-root .bfCL__title {
+      font-size: clamp(23px, 5.8vw, 38px) !important;
+      line-height: 1.15 !important;
+      text-wrap: balance;
+    }
+    #bf26-root .bf-sub,
+    #bf26-root .bf-lead,
+    #bf26-root .bf-final p {
+      font-size: clamp(14px, 3.6vw, 17px) !important;
+      line-height: 1.55 !important;
+      text-wrap: pretty;
+    }
+    #bf26-root .bfCL__hd {
+      grid-template-columns: 26px minmax(0, 1fr) 20px !important;
+      gap: 4px 9px !important;
+      padding: 14px 12px !important;
+    }
+    #bf26-root .bfCL__nm {
+      min-width: 0 !important;
+      font-size: clamp(13px, 3.4vw, 18px) !important;
+      line-height: 1.35 !important;
+    }
+    #bf26-root .bfCL__n {
+      min-width: 0 !important;
+      /* font-size: 19px !important; */
+    }
+    #bf26-root .bfCL__cash {
+      grid-column: 2 !important;
+      grid-row: 2 !important;
+      white-space: normal !important;
+      line-height: 1.4 !important;
+    }
+    #bf26-root .bfCL__ic {
+      grid-column: 3 !important;
+      grid-row: 1 / span 2 !important;
+    }
+    html.bf-js #bf26-root [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    #bf26-root .bf-bg {
+      animation: none !important;
+    }
+    #bf26-root .bf-pkg img {
+      animation: none !important;
+    }
+  }
+  @media (max-width: 640px) {
+    #bf26-root .bf-h1 {
+      font-size: clamp(42px, 11vw, 70px) !important;
+      line-height: 1 !important;
+    }
+    #bf26-root .bf-final {
+      padding: 28px 16px !important;
+    }
+    #bf26-root .bf-final h2 {
+      font-size: clamp(34px, 9vw, 56px) !important;
+      line-height: 1.05 !important;
+    }
+    #bf26-root .bf-pz-hero .bf-name {
+      font-size: clamp(26px, 7vw, 36px) !important;
+      line-height: 1.1 !important;
+    }
+    #bf26-root .bf-inclgrid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    #bf26-root .bf-inc {
+      padding: 20px 16px !important;
+    }
+    #bf26-root .bf-incl > button {
+      min-height: 54px !important;
+      padding: 12px 12px 12px 16px !important;
+      font-size: 13px !important;
+      letter-spacing: 0.055em !important;
+      text-align: left !important;
+    }
+    #bf26-root .bf-inc li:nth-child(-n + 5) {
+      grid-template-columns: 18px minmax(82px, 0.8fr) minmax(0, 1.2fr) !important;
+      gap: 5px 8px !important;
+    }
+    #bf26-root .bf-inc li:nth-child(-n + 5) em {
+      grid-column: 3 !important;
+      grid-row: 2 !important;
+      padding-top: 1px !important;
+      font-size: 12.5px !important;
+    }
+    #bf26-root .bf-inc li {
+      font-size: 13.5px !important;
+    }
+    #bf26-root .bf-faq summary {
+      font-size: clamp(14px, 3.7vw, 17px) !important;
+      line-height: 1.45 !important;
+    }
+    #bf26-root .bf-faq p {
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+    }
+  }
+</style>
+
+<style id="bfUrgencyAnimation">
+  #bf26-root .bf-barfill {
+    width: 85%;
+    border-radius: inherit !important;
+    overflow: hidden !important;
+    animation:
+      bfUrgencyFill 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards,
+      bfUrgencyPulse 2s ease-in-out 3s infinite !important;
+  }
+  #bf26-root .bf-barshimmer {
+    position: absolute !important;
+    top: 0 !important;
+    left: -100%;
+    width: 50% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent) !important;
+    animation: bfUrgencyShimmer 2s ease-in-out 1s infinite !important;
+  }
+  #bf26-root .bf-barfill::after {
+    animation: bfUrgencyEdge 1.2s ease-in-out infinite !important;
+  }
+  #bf26-root .bf-bartxt {
+    z-index: 2 !important;
+    gap: clamp(4px, 1.2vw, 10px) !important;
+    padding: 0 8px !important;
+    font-size: clamp(10px, 2.8vw, 18px) !important;
+    letter-spacing: clamp(0.01em, 0.15vw, 0.08em) !important;
+    pointer-events: none !important;
+  }
+  #bf26-root .bf-bartxt span:nth-child(2) {
+    animation: bfUrgencyText 1.5s ease-in-out infinite !important;
+  }
+  #bf26-root .bf-bartxt span[aria-hidden] {
+    flex-shrink: 0 !important;
+    font-size: clamp(13px, 2.6vw, 20px) !important;
+    filter: drop-shadow(0 0 4px rgba(255, 200, 0, 0.5)) !important;
+    animation: bfUrgencyIcon 1s ease-in-out infinite !important;
+  }
+  @keyframes bfUrgencyFill {
+    from {
+      width: 0%;
+    }
+    to {
+      width: 85%;
+    }
+  }
+  @keyframes bfUrgencyPulse {
+    0%,
+    100% {
+      width: 85%;
+    }
+    50% {
+      width: 88%;
+    }
+  }
+  @keyframes bfUrgencyShimmer {
+    from {
+      left: -100%;
+    }
+    to {
+      left: 200%;
+    }
+  }
+  @keyframes bfUrgencyEdge {
+    0%,
+    100% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes bfUrgencyText {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.82;
+    }
+  }
+  @keyframes bfUrgencyIcon {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.12);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #bf26-root .bf-barfill,
+    #bf26-root .bf-barfill::before,
+    #bf26-root .bf-barfill::after,
+    #bf26-root .bf-barshimmer,
+    #bf26-root .bf-bartxt span {
+      animation: none !important;
+    }
+    #bf26-root .bf-barfill {
+      width: 85% !important;
+    }
+    #bf26-root .bf-barshimmer {
+      display: none !important;
+    }
+  }
+</style>
+
+<div id="bf26-root">
+  <div class="bf-bg" aria-hidden="true"></div>
+
+  <!-- <nav class="bf-nav" aria-label="Black Friday navigation">
+    <a class="bf-logo" href="#top" aria-label="LMCT Plus Black Friday">LMCT<span>+</span></a>
+    <div class="bf-links"><a href="#prizes">Prizes</a><a href="#packages">Packages</a><a href="#faq">FAQ</a></div>
+    <a class="bf-btn bf-btn--sm" href="#packages">Choose a package</a>
+  </nav> -->
+
+  <header class="bf-hero" id="top">
+    <picture class="bf-hero-picture">
+      <source media="(max-width: 767px)" srcset="https://images.clickfunnels.com/47/bb6870bb7143928433441695ffc54a/bf-hero-normal-mobile-optimized.jpg" width="1086" height="1448" />
+      <img
+        src="https://images.clickfunnels.com/3e/0d444680bd457e9ad4018929c2f212/Black-Friday-luxury-car-giveaway-desktop-optimized.jpg"
+        alt="LMCT+ Black Friday — one package, five giveaways."
+        width="1672"
+        height="941"
+        fetchpriority="high"
+        loading="eager" />
+    </picture>
+    <div class="bf-hero-action">
+      <a class="bf-btn" href="#packages">Choose your package <span aria-hidden="true">&#8595;</span></a>
+    </div>
+  </header>
+
+  <div class="bf-tapewrap" aria-hidden="true">
+    <div class="bf-tape">
+      <div class="bf-track">
+        <div class="bf-group">
+          <span>Gold Coast House <em>or $2,000,000</em></span
+          ><i>&#10022;</i><span>Landcruiser Sahara + Patriot Camper <em>or $150,000</em></span
+          ><i>&#10022;</i><span>Lamborghini Urus <em>or $300,000</em></span
+          ><i>&#10022;</i><span>Chevrolet Camaro <em>or $130,000</em></span
+          ><i>&#10022;</i><span>Jeep Trackhawk <em>or $70,000</em></span
+          ><i>&#10022;</i><span>Gold Coast House <em>or $2,000,000</em></span
+          ><i>&#10022;</i><span>Landcruiser Sahara + Patriot Camper <em>or $150,000</em></span
+          ><i>&#10022;</i><span>Lamborghini Urus <em>or $300,000</em></span
+          ><i>&#10022;</i><span>Chevrolet Camaro <em>or $130,000</em></span
+          ><i>&#10022;</i><span>Jeep Trackhawk <em>or $70,000</em></span
+          ><i>&#10022;</i>
+        </div>
+        <div class="bf-group">
+          <span>Gold Coast House <em>or $2,000,000</em></span
+          ><i>&#10022;</i><span>Landcruiser Sahara + Patriot Camper <em>or $150,000</em></span
+          ><i>&#10022;</i><span>Lamborghini Urus <em>or $300,000</em></span
+          ><i>&#10022;</i><span>Chevrolet Camaro <em>or $130,000</em></span
+          ><i>&#10022;</i><span>Jeep Trackhawk <em>or $70,000</em></span
+          ><i>&#10022;</i><span>Gold Coast House <em>or $2,000,000</em></span
+          ><i>&#10022;</i><span>Landcruiser Sahara + Patriot Camper <em>or $150,000</em></span
+          ><i>&#10022;</i><span>Lamborghini Urus <em>or $300,000</em></span
+          ><i>&#10022;</i><span>Chevrolet Camaro <em>or $130,000</em></span
+          ><i>&#10022;</i><span>Jeep Trackhawk <em>or $70,000</em></span
+          ><i>&#10022;</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="bf-sec" id="packages" aria-labelledby="bf-pk-t">
+      <div class="bf-shell">
+        <h2 class="bf-h2" id="bf-pk-t">Choose your Black Friday <em>package</em></h2>
+        <p class="bf-sub">Every package includes entry into all five giveaways.</p>
+        <div class="bf-bar" role="note">
+          <div class="bf-barfill" aria-hidden="true"><span class="bf-barshimmer"></span></div>
+          <div class="bf-bartxt"><span aria-hidden="true">&#9888;</span><span>PICK A PACKAGE. ENTER ALL FIVE.</span><span aria-hidden="true">&#9888;</span></div>
+        </div>
+
+        <div class="bf-pkgs">
+          <article class="bf-pkg bf-pkg--entry elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-basic" href="#open-popup" aria-label="Select the Entry package: 1 free bonus entries for $10"
+              ><img
+                src="https://images.clickfunnels.com/58/7d0528251d4e0684bf8e6f27e87729/Entry.svg"
+                alt="Entry package: 1 free bonus entry for $10"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
+            /></a>
+          </article>
+          <article class="bf-pkg bf-pkg--bronze elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-bronze" href="#open-popup" aria-label="Select the Bronze package: 5 free bonus entries for $30"
+              ><img
+                src="https://images.clickfunnels.com/72/30ad042f124a1ca11969f70117baa2/Bronze.svg"
+                alt="Bronze package: 5 free bonus entries for $30"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
+            /></a>
+          </article>
+          <article class="bf-pkg bf-pkg--silver elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-silver" href="#open-popup" aria-label="Select the Silver package: 25 free bonus entries for $100"
+              ><img
+                src="https://images.clickfunnels.com/30/3142f2bff741ebab1de561cd961acc/Silver.svg"
+                alt="Silver package: 25 free bonus entries for $100"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
+            /></a>
+          </article>
+          <article class="bf-pkg bf-pkg--gold elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-gold" href="#open-popup" aria-label="Select the Gold package: 100 free bonus entries for $200"
+              ><img
+                src="https://images.clickfunnels.com/a4/236efdbcde499ba019c219bc137c38/Gold.svg"
+                alt="Gold package: 100 free bonus entries for $200"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
+            /></a>
+          </article>
+          <article class="bf-pkg bf-pkg--platinum elButton elIMG ximg" data-reveal>
+            <a data-title="css-order-platinum" href="#open-popup" aria-label="Select the Platinum package: 500 free bonus entries for $500"
+              ><img
+                src="https://images.clickfunnels.com/b8/16b5be259e41d7b5a76b6fbb46e5d9/Platinum.svg"
+                alt="Platinum package: 500 free bonus entries for $500"
+                width="353"
+                height="586"
+                loading="lazy"
+                decoding="async"
+            /></a>
+          </article>
+        </div>
+        <div class="bf-incl">
+          <button type="button" id="bfInclBtn" aria-expanded="false" aria-controls="bfInclDrawer"><span>View full package inclusions</span><i aria-hidden="true">&#9660;</i></button>
+          <div class="bf-drawer" id="bfInclDrawer">
+            <div>
+              <div class="bf-inclgrid">
+                <article class="bf-inc bf-inc--entry">
+                  <h4><span>Entry</span><b>$10</b></h4>
+                  <ul>
+                    <li><strong>1 free entry</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>1 free entry</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>1 free entry</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
+                    <li><strong>1 free entry</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>1 free entry</strong> into Jeep Trackhawk <em>or $70,000</em></li>
+                    <li><strong>2 Days</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>2 Days</strong> access to the LMCT+ Petrol Stations</li>
+                    <li><strong>2 Days</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
+                  </ul>
+                </article>
+                <article class="bf-inc bf-inc--bronze">
+                  <h4><span>Bronze</span><b>$30</b></h4>
+                  <ul>
+                    <li><strong>5 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>5 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>5 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
+                    <li><strong>5 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>5 free entries</strong> into Jeep Trackhawk <em>or $70,000</em></li>
+                    <li><strong>1 Week</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>1 Week</strong> access to the LMCT+ Petrol Stations</li>
+                    <li><strong>1 Week</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
+                    <!-- <li><strong>500 XP</strong> in-app and <strong style="text-wrap: nowrap">500 LMCT+ Coins</strong></li> -->
+                  </ul>
+                </article>
+                <article class="bf-inc bf-inc--silver">
+                  <h4><span>Silver</span><b>$100</b></h4>
+                  <ul>
+                    <li><strong>25 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>25 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>25 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
+                    <li><strong>25 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>25 free entries</strong> into Jeep Trackhawk <em>or $70,000</em></li>
+                    <li><strong>1 Month</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>1 Month</strong> access to the LMCT+ Petrol Stations</li>
+                    <li><strong>1 Month</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
+                    <!-- <li><strong>1,000 XP</strong> in-app and <strong style="text-wrap: nowrap">1,000 LMCT+ Coins</strong></li> -->
+                  </ul>
+                </article>
+                <article class="bf-inc bf-inc--gold">
+                  <h4><span>Gold</span><b>$200</b></h4>
+                  <ul>
+                    <li><strong>100 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>100 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>100 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
+                    <li><strong>100 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>100 free entries</strong> into Jeep Trackhawk <em>or $70,000</em></li>
+                    <li><strong>6 Months</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>6 Months</strong> access to the LMCT+ Petrol Stations</li>
+                    <li><strong>6 Months</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
+                    <!-- <li><strong>2,500 XP</strong> in-app and <strong style="text-wrap: nowrap">2,500 LMCT+ Coins</strong></li> -->
+                  </ul>
+                </article>
+                <article class="bf-inc bf-inc--platinum">
+                  <h4><span>Platinum</span><b>$500</b></h4>
+                  <ul>
+                    <li><strong>500 free entries</strong> into Gold Coast House <em>or $2,000,000</em></li>
+                    <li><strong>500 free entries</strong> into Lamborghini Urus <em>or $300,000</em></li>
+                    <li><strong>500 free entries</strong> into Landcruiser Sahara + Patriot Camper <em>or $150,000</em></li>
+                    <li><strong>500 free entries</strong> into Chevrolet Camaro <em>or $130,000</em></li>
+                    <li><strong>500 free entries</strong> into Jeep Trackhawk <em>or $70,000</em></li>
+                    <li><strong>12 Months</strong> access to the LMCT+ Supermarkets</li>
+                    <li><strong>12 Months</strong> access to the LMCT+ Petrol Stations</li>
+                    <li><strong>12 Months</strong> access to 2,000+ Partner Discounts</li>
+                    <li><strong>VIP</strong> invitation to all events</li>
+                    <!-- <li><strong>5,000 XP</strong> in-app and <strong style="text-wrap: nowrap">5,000 LMCT+ Coins</strong></li> -->
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bf-trustimg">
+          <img
+            src="https://images.clickfunnels.com/ce/5d805d8cd0452f9eb7c885e887820a/stats-image.png"
+            alt="Australia's most trusted, secure and trusted for 9 years, real winners every day"
+            loading="lazy"
+            decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <section class="bf-sec" id="prizes" aria-labelledby="bf-prizes-t">
+      <div class="bf-shell">
+        <h2 class="bf-h2" id="bf-prizes-t">Five prizes. <em>One big weekend.</em></h2>
+        <p class="bf-sub">Buy <strong>one package</strong> and you&rsquo;re in <strong>all five</strong> giveaways.</p>
+        <article class="bf-card bf-pz-hero" data-reveal>
+          <div class="bf-pimg"><img src="https://images.clickfunnels.com/e9/4e022284b74b2c89c209a3f0f045ad/IMG_7695.png" alt="Gold Coast House" loading="lazy" decoding="async" /></div>
+          <span class="bf-no">01</span>
+          <div class="bf-ptxt">
+            <h3 class="bf-name">Gold Coast House</h3>
+            <p class="bf-cash">or $2,000,000 cash</p>
+            <a class="bf-link" href="#prize-1">View prize details &rsaquo;</a>
+          </div>
+        </article>
+        <div class="bf-pz-grid">
+          <article class="bf-card bf-pz-tile" data-reveal>
+            <div class="bf-pimg">
+              <img src="https://images.clickfunnels.com/94/1438e842d04a56b0ad8e48cdb04f8a/PTW_5902.jpg" alt="Toyota LandCruiser Sahara with Patriot Camper" loading="lazy" decoding="async" />
+            </div>
+            <span class="bf-no">02</span>
+            <div class="bf-ptxt">
+              <h3 class="bf-name">Landcruiser Sahara + Patriot Camper</h3>
+              <p class="bf-cash">or $150,000 cash</p>
+              <a class="bf-link" href="#prize-2">View prize details &rsaquo;</a>
+            </div>
+          </article>
+          <article class="bf-card bf-pz-tile" data-reveal>
+            <div class="bf-pimg"><img src="https://images.clickfunnels.com/b0/45c4cb94e845fdba1cae474e758fd3/Urus-14-1-.jpg" alt="Lamborghini Urus" loading="lazy" decoding="async" /></div>
+            <span class="bf-no">03</span>
+            <div class="bf-ptxt">
+              <h3 class="bf-name">Lamborghini Urus</h3>
+              <p class="bf-cash">or $300,000 cash</p>
+              <a class="bf-link" href="#prize-3">View prize details &rsaquo;</a>
+            </div>
+          </article>
+          <article class="bf-card bf-pz-tile" data-reveal>
+            <div class="bf-pimg"><img src="https://images.clickfunnels.com/ec/a593c60b35484cb81f7d3c5d60ff34/camaro-36-optimized.jpg" alt="Chevrolet Camaro" loading="lazy" decoding="async" /></div>
+            <span class="bf-no">04</span>
+            <div class="bf-ptxt">
+              <h3 class="bf-name">Chevrolet Camaro</h3>
+              <p class="bf-cash">or $130,000 cash</p>
+              <a class="bf-link" href="#prize-4">View prize details &rsaquo;</a>
+            </div>
+          </article>
+          <article class="bf-card bf-pz-tile" data-reveal>
+            <div class="bf-pimg">
+              <img src="https://images.clickfunnels.com/ea/335f9cf8c64c8bbfc32dd29074e507/White-Jeep-Trackhawk-in-Daylight-optimized.jpg" alt="Jeep Trackhawk" loading="lazy" decoding="async" />
+            </div>
+            <span class="bf-no">05</span>
+            <div class="bf-ptxt">
+              <h3 class="bf-name">Jeep Trackhawk</h3>
+              <p class="bf-cash">or $70,000 cash</p>
+              <a class="bf-link" href="#prize-5">View prize details &rsaquo;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="bf-desktop-cta">
+        <a class="bf-btn bf-bounce-btn" href="#packages">Choose your package <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </section>
+
+    <section class="bf-sec" style="padding-top: 0" aria-labelledby="bf-how-t">
+      <div class="bf-shell">
+        <h2 class="bf-h2" id="bf-how-t">How it <em class="kir">works</em></h2>
+        <div class="bf-steps">
+          <article class="bf-card bf-step" data-reveal>
+            <h3>Choose</h3>
+            <p>Pick any Black Friday package and complete your purchase.</p>
+          </article>
+          <article class="bf-card bf-step bf-step--hot" data-reveal>
+            <h3>You&rsquo;re in all five</h3>
+            <p>Your package puts you into every giveaway: house, LandCruiser + Camper, Urus, Camaro and Jeep.</p>
+          </article>
+          <article class="bf-card bf-step" data-reveal>
+            <h3>Keep an eye on the draw dates</h3>
+            <p>Each giveaway has its own closing and draw dates. The Black Friday offer ends on 30 November at 08:00 PM AEDT.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bfCL" id="bfCL" aria-label="Take a closer look at the prizes"></section>
+
+    <section class="bf-sec" style="padding-top: 0; padding-bottom: 0" aria-labelledby="bf-proof-t">
+      <div class="bf-shell">
+        <h2 class="bf-h2" id="bf-proof-t">A track record of <em>real wins</em></h2>
+        <div class="bf-stats" id="bfStats" data-reveal>
+          <div class="bf-stat"><b data-target="1000" data-prefix="" data-suffix="+">1,000+</b><span>Giveaway winners</span></div>
+          <div class="bf-stat"><b data-target="160" data-prefix="$" data-suffix="M+">$160M+</b><span>Given away</span></div>
+          <div class="bf-stat"><b data-target="47" data-prefix="" data-suffix="">47</b><span>Millionaires made</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bf-sec" aria-labelledby="bf-win-t">
+      <div class="bf-shell">
+        <h2 class="bf-h2" id="bf-win-t">Real people. <em class="kir">Real wins.</em></h2>
+      </div>
+      <div class="bf-marq" aria-label="LMCT Plus winner stories">
+        <div class="bf-mtrack" id="bfMtrack">
+          <img src="https://2cmo9hk6p6.ufs.sh/f/J4bl3lD7Uzj7pDSr4aPZgv1kJD30T9NQePfUAGWSMclO4H6Y" alt="LMCT Plus winner story" loading="lazy" decoding="async" /><img
+            src="https://images.clickfunnels.com/db/bc9a3c646744dbab4dd939052967ff/blue4.png"
+            alt="LMCT Plus winner story"
+            loading="lazy"
+            decoding="async" /><img src="https://2cmo9hk6p6.ufs.sh/f/J4bl3lD7Uzj7xGfqRjkBzYjZmc57PK8w21URG4Ch0XToDJeS" alt="LMCT Plus winner story" loading="lazy" decoding="async" /><img
+            src="https://images.clickfunnels.com/41/d97975da9b489d93b9777dd6811248/blue2.png"
+            alt="LMCT Plus winner story"
+            loading="lazy"
+            decoding="async" /><img src="https://2cmo9hk6p6.ufs.sh/f/J4bl3lD7Uzj7PvBOPTUmW1RDn5t4coJuQizbKhg8I6LUqCl0" alt="LMCT Plus winner story" loading="lazy" decoding="async" /><img
+            src="https://images.clickfunnels.com/5e/141045b046417aa4ac8a483facd4fa/blue3.png"
+            alt="LMCT Plus winner story"
+            loading="lazy"
+            decoding="async" /><img src="https://images.clickfunnels.com/3d/eeaa1276464f378565e54258287dfe/blue7.png" alt="LMCT Plus winner story" loading="lazy" decoding="async" /><img
+            src="https://2cmo9hk6p6.ufs.sh/f/J4bl3lD7Uzj7qMVBqJFU76cpQJVvWnijGFBACl8K5RuDNOhb"
+            alt="LMCT Plus winner story"
+            loading="lazy"
+            decoding="async" /><img src="https://images.clickfunnels.com/07/a0c713e21b4cdcafbf8ebac09fd761/blue5.png" alt="LMCT Plus winner story" loading="lazy" decoding="async" /><img
+            src="https://2cmo9hk6p6.ufs.sh/f/J4bl3lD7Uzj7NgIMZuWJiy5ROjDXnvZI2Y9LfsExCk1eTFuU"
+            alt="LMCT Plus winner story"
+            loading="lazy"
+            decoding="async" /><img src="https://images.clickfunnels.com/01/5981348342400ab25a747671df37e3/blue6.png" alt="LMCT Plus winner story" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <section class="bf-sec" id="faq" aria-labelledby="bf-faq-t">
+      <div class="bf-shell">
+        <h2 class="bf-h2" id="bf-faq-t">Any <em class="kir">questions</em></h2>
+        <div class="bf-faq">
+          <details open>
+            <summary>Does one package enter me into all five giveaways?</summary>
+            <p>
+              Yes. Every package, from Entry to Platinum, puts you into all five giveaways: the Gold Coast House, the LandCruiser Sahara + Patriot Camper, the Lamborghini Urus, the Chevrolet Camaro
+              and the Jeep Trackhawk.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I take the cash instead of the prize?</summary>
+            <p>
+              Every giveaway has a cash alternative and the winner decides: $2,000,000 for the Gold Coast House, $150,000 for the LandCruiser + Camper, $300,000 for the Lamborghini Urus, $130,000 for
+              the Chevrolet Camaro and $70,000 for the Jeep Trackhawk.
+            </p>
+          </details>
+          <details>
+            <summary>When does the Black Friday offer end?</summary>
+            <p>The offer ends on Monday 30 November at 08:00 PM AEDT.</p>
+          </details>
+          <details>
+            <summary>When are the winners drawn?</summary>
+            <p>Each giveaway has its own draw date. Check the individual giveaway terms for the relevant draw dates and details.</p>
+          </details>
+          <details>
+            <summary>Where can I read the full terms?</summary>
+            <p>
+              Individual giveaway terms and eligibility conditions apply. Please read the
+              <a style="color: #007bff; text-decoration: underline" href="https://lmctgiveaway.com/vip-terms-black-friday-5-in-1" target="_blank" rel="noopener">official terms</a> before you purchase.
+            </p>
+          </details>
+          <details>
+            <summary>Is This Promotion Valid Australia Wide?</summary>
+            <p>
+              Yes, we have LMCT+ partners Australia wide in every state, and they can be used by all of our customers. With regard to our giveaways, please refer to your state&#x27;s laws on receiving
+              prizes.
+            </p>
+          </details>
+          <details>
+            <summary>Is this an ongoing payment?</summary>
+            <p>
+              No, this is a one off purchase based on the package you&#x27;ve selected. There are no additional charges to be paid by you, the purchaser, unless you specifically purchase our Loyalty
+              Rewards Club membership from the Loyalty Rewards Club page.
+            </p>
+          </details>
+          <details>
+            <summary>Do I receive entries?</summary>
+            <p>
+              Yes, once you make a purchase, your name goes into the draw for the number of entries you have. You&#x27;ll receive an email stating your total number of entries. You can also view your
+              entries by downloading the LMCT+ app and logging into your account.
+            </p>
+            <p>
+              Download the app here:<br /><a href="https://play.google.com/store/apps/details?id=com.lmctmembers&amp;pli=1" target="_blank" rel="noopener">Google Play</a> |
+              <a href="https://apps.apple.com/au/app/lmct/id1621538736" target="_blank" rel="noopener">App Store</a>
+            </p>
+          </details>
+          <details>
+            <summary>How do we receive the cash?</summary>
+            <p>Funds will be transferred into your account within 48 hours (refer to T&amp;Cs).</p>
+          </details>
+          <details>
+            <summary>Is the cash tax free?</summary>
+            <p>It is completely tax free! How good is that?</p>
+          </details>
+          <details>
+            <summary>Do I need to be watching the live draw or answer my phone to win?</summary>
+            <p>
+              No. As with all our previous events, we will contact the winner ASAP using the details they provided during registration, which will be presented to us upon entering the winning
+              combination into our system. If we cannot contact the winner on the live feed, we will wait and try again later. As per our permits, we cannot redraw unless the prize remains unclaimed
+              for three months.
+            </p>
+          </details>
+          <details>
+            <summary>Where can we watch the event?</summary>
+            <p>We will be streaming the draw live from the LMCT+ Facebook page. Be sure to follow us and turn on your notifications so you are notified when we start the stream!</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="bf-sec" style="padding-top: 0" aria-labelledby="bf-final-t">
+      <div class="bf-final" data-reveal>
+        <h2 id="bf-final-t">One package.<br /><span>Five chances.</span></h2>
+        <p>Choose your Black Friday package before the offer closes on 30 November at 08:00 PM AEDT.</p>
+        <a class="bf-btn" href="#packages">Choose your package</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bf-foot">
+    <b aria-hidden="true"><img style="width: 200px" src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="LMCT+" loading="lazy" decoding="async" /></b>
+    <p>
+      Individual giveaway terms and eligibility conditions apply.
+      <a style="color: #007bff; text-decoration: underline" href="https://lmctgiveaway.com/vip-terms-black-friday-5-in-1" target="_blank">TERMS</a>
+    </p>
+  </footer>
+
+  <div class="bf-sticky" id="bfSticky"><a class="bf-btn" href="#packages">Choose your package</a></div>
+</div>
+
+<script>
+  (function () {
+    "use strict";
+    /* ================= CONFIG ================= */
+    var CHECKOUT_URL = "#open-popup"; // your order-form URL. {package} is replaced with entry, bronze, silver, gold or platinum
+    /* ========================================== */
+
+    var root = document.getElementById("bf26-root");
+    if (!root) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function $$(s, r) {
+      return Array.prototype.slice.call((r || root).querySelectorAll(s));
+    }
+
+    // Package links
+    // $$("[data-package]").forEach(function (a) {
+    //   a.setAttribute("href", CHECKOUT_URL.replace("{package}", encodeURIComponent(a.getAttribute("data-package"))));
+    // });
+
+    // Reveals (with a safety net so nothing stays hidden)
+    var rev = $$("[data-reveal]");
+    if (reduce || window.matchMedia("(max-width: 900px)").matches || !("IntersectionObserver" in window)) {
+      rev.forEach(function (e) {
+        e.classList.add("is-in");
+      });
+    } else {
+      var ro = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-in");
+              ro.unobserve(e.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px 100px 0px", threshold: 0.01 },
+      );
+      rev.forEach(function (e) {
+        ro.observe(e);
+      });
+      setTimeout(function () {
+        rev.forEach(function (e) {
+          e.classList.add("is-in");
+        });
+      }, 1200);
+    }
+
+    // Count-up numbers
+    function fmt(n) {
+      return n.toLocaleString("en-US");
+    }
+    function countUp(el, target, prefix, suffix) {
+      if (reduce) {
+        el.textContent = prefix + fmt(target) + suffix;
+        return;
+      }
+      var t0 = null,
+        dur = 1500;
+      function f(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur),
+          e = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + fmt(Math.round(target * e)) + suffix;
+        if (p < 1) requestAnimationFrame(f);
+      }
+      requestAnimationFrame(f);
+    }
+    function observeOnce(el, fn) {
+      if (!("IntersectionObserver" in window)) {
+        fn();
+        return;
+      }
+      var o = new IntersectionObserver(
+        function (es) {
+          if (es[0].isIntersecting) {
+            fn();
+            o.disconnect();
+          }
+        },
+        { threshold: 0.3 },
+      );
+      o.observe(el);
+    }
+    var stats = document.getElementById("bfStats");
+    if (stats)
+      observeOnce(stats, function () {
+        $$(".bf-stat b").forEach(function (b) {
+          countUp(b, +b.getAttribute("data-target"), b.getAttribute("data-prefix") || "", b.getAttribute("data-suffix") || "");
+        });
+      });
+    // Inclusions drawer
+    var ib = document.getElementById("bfInclBtn"),
+      idr = document.getElementById("bfInclDrawer"),
+      ibl = ib && ib.querySelector("span");
+    if (ib && idr)
+      ib.addEventListener("click", function () {
+        var o = !idr.classList.contains("is-open");
+        idr.classList.toggle("is-open", o);
+        ib.setAttribute("aria-expanded", o ? "true" : "false");
+        if (ibl) ibl.textContent = o ? "Hide package inclusions" : "View full package inclusions";
+      });
+
+    // Prize tiles: a missing/broken photo falls back to a clean panel
+    $$(".bf-pz-tile, .bf-pz-hero").forEach(function (c) {
+      var link = c.querySelector(".bf-link");
+      if (link)
+        c.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("a")) return;
+          link.click();
+        });
+      var img = c.querySelector("img");
+      if (!img) return;
+      function bad() {
+        c.classList.add("bf-noimg");
+      }
+      if (!img.getAttribute("src")) {
+        bad();
+        return;
+      }
+      img.addEventListener("error", bad);
+      if (img.complete && img.naturalWidth === 0) bad();
+    });
+
+    // Winner stories marquee: duplicate once for a seamless loop
+    var mt = document.getElementById("bfMtrack");
+    if (mt && !reduce) {
+      Array.prototype.slice.call(mt.children).forEach(function (im) {
+        var c = im.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        c.alt = "";
+        mt.appendChild(c);
+      });
+    } else if (mt) {
+      mt.parentNode.style.overflowX = "auto";
+    }
+
+    // Pause decorative motion while it is off screen to avoid needless paint/composite work.
+    if (!reduce && "IntersectionObserver" in window) {
+      [root.querySelector(".bf-pkgs"), mt].forEach(function (motionGroup) {
+        if (!motionGroup) return;
+        motionGroup.classList.add("is-paused");
+        new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              entry.target.classList.toggle("is-paused", !entry.isIntersecting);
+            });
+          },
+          { rootMargin: "200px 0px", threshold: 0 },
+        ).observe(motionGroup);
+      });
+    }
+
+    // Mobile sticky CTA: shows after the hero, hides while the packages are on screen
+    var st = document.getElementById("bfSticky"),
+      hero = document.getElementById("top"),
+      pk = document.getElementById("packages");
+    if (st && "IntersectionObserver" in window) {
+      var heroOut = false,
+        pkIn = false;
+      function upd() {
+        st.classList.toggle("is-on", heroOut && !pkIn);
+      }
+      new IntersectionObserver(
+        function (es) {
+          heroOut = !es[0].isIntersecting;
+          upd();
+        },
+        { threshold: 0 },
+      ).observe(hero);
+      new IntersectionObserver(
+        function (es) {
+          pkIn = es[0].isIntersecting;
+          upd();
+        },
+        { threshold: 0.15 },
+      ).observe(pk);
+    }
+  })();
+</script>
+
+<script>
+  (function () {
+    /* ================= CONFIG ================= */
+    var CONFIG = {
+      title: "Take a Closer Look",
+      openFirst: true,
+      soonText: "Photos coming soon",
+      prizes: [
+        {
+          n: "01",
+          name: "Gold Coast House",
+          cash: "or $2,000,000 cash alternative",
+          // [image URL, optional caption]
+          imgs: [
+            ["https://images.clickfunnels.com/e9/4e022284b74b2c89c209a3f0f045ad/IMG_7695.png", "Gold Coast waterfront estate"],
+            ["https://images.clickfunnels.com/7e/72068fb4b5440ebe19fb80f626beca/Modern-waterfront-living.jpg", "Modern waterfront living"],
+            ["https://images.clickfunnels.com/d6/9da6b425d848bd8134f860c622e177/Generous-light-filled-interiors.jpg", "Generous light-filled interiors"],
+            ["https://images.clickfunnels.com/12/ba849fd03d42e7a620bfc85451fdb9/kitchen-made-for-entertaining.jpg", "Kitchen made for entertaining"],
+            ["https://images.clickfunnels.com/a8/09526f91eb40909ae76d44c13d84bd/Polished-architectural-floorplan-rendering.png", "Architectural floorplan"],
+          ],
+        },
+        {
+          n: "02",
+          name: "Landcruiser Sahara + Patriot Camper",
+          cash: "or $150,000 cash alternative",
+          // [image URL, optional caption]
+          imgs: [
+            ["https://images.clickfunnels.com/fe/a66dcabb1b4c80b08badb7ed16995a/PTW_5942.jpg", ""],
+            ["https://images.clickfunnels.com/90/9b7f5741844cc2a7f0ca1750fe5d66/PTW_5965-copy-1-.jpg", ""],
+            ["https://images.clickfunnels.com/30/55edf8471548758f5c1e9db8e0e6fa/PTW_5951.jpg", ""],
+            ["https://images.clickfunnels.com/ed/e8abb082ee432fb158f70af2fabb8d/PTW_5918.jpg", ""],
+            ["https://images.clickfunnels.com/94/1438e842d04a56b0ad8e48cdb04f8a/PTW_5902.jpg", ""],
+            ["https://images.clickfunnels.com/fe/fbf4c0fc4a495fac313f981eb65302/PTW_5949.jpg", ""],
+            ["https://images.clickfunnels.com/6e/5c20fab2f24773864318fa2a73296f/PTW_5913.jpg", ""],
+            ["https://images.clickfunnels.com/ab/2d68a2e5fe4cf3a6f686a51204be1c/PTW_5931.jpg", ""],
+            ["https://images.clickfunnels.com/1d/b3b75e3764489984be673d8fd6b591/PTW_5934.jpg", ""],
+            ["https://images.clickfunnels.com/ac/05ceba66424e598d39696945c47b0d/PTW_5935.jpg", ""],
+          ],
+        },
+        {
+          n: "03",
+          name: "Lamborghini Urus",
+          cash: "or $300,000 cash alternative",
+          // [image URL, optional caption]
+          imgs: [
+            ["https://images.clickfunnels.com/b0/45c4cb94e845fdba1cae474e758fd3/Urus-14-1-.jpg", ""],
+            ["https://images.clickfunnels.com/91/929daf9ccd4bf49b2458ee7c22a717/Urus-16-1-.jpg", ""],
+            ["https://images.clickfunnels.com/ae/6e3e7d0c1842a8a42255a902ffcac5/Full-Matt-CARBON-FIBRE-PACKAGE-Carbon-bonnet-roof-and-exterior-.jpg", "Full matte carbon fibre package"],
+            ["https://images.clickfunnels.com/f6/42d0f4a82b4960b6a844c59bd75cde/Adrian-s-Personal-Lambo-PERSONALLY-OWNED-BY-ADRIAN-.jpg", ""],
+            ["https://images.clickfunnels.com/03/851884f39240c1a3a81f6215e056b4/Urus-34-1-.jpg", ""],
+            [
+              "https://images.clickfunnels.com/bc/f7fc1f1bf44df790881898b3d8a2a8/Alcantara-Performance-Steering-Wheel-FULL-ALCANTARA-WHEEL-WITH-RED-MARKER-.jpg",
+              "Alcantara performance steering wheel",
+            ],
+            ["https://images.clickfunnels.com/db/2b3d57081a425bbcfbf7382d60f40b/4-Seats-EXCLUSIVE-LUXURY-INTERIOR-Alcantara-massage-seats-and-B-O-audio-.jpg", "Exclusive 4-seat luxury interior"],
+            ["https://images.clickfunnels.com/8d/03b8fc3cdc4a43b1c383b925b479e9/Urus-26-1-.jpg", ""],
+            ["https://images.clickfunnels.com/f5/de2a61f4c94e55a518999a0adee438/Urus-27-1-.jpg", ""],
+            ["https://images.clickfunnels.com/c4/42d745e13e403b84549682843e1d4e/490kW-4.0L-TWIN-TURBO-V8-666-PS-850Nm-torque-.jpg", "490kW 4.0L twin-turbo V8"],
+          ],
+        },
+        {
+          n: "04",
+          name: "Chevrolet Camaro",
+          cash: "or $130,000 cash alternative",
+          // [image URL, optional caption]
+          imgs: [
+            ["https://images.clickfunnels.com/e6/ab0585a3c1420dbbb08bdd47a20b16/1-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/b6/6b328d94874859a87d706c59ab3ef1/2-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/f1/f63c7da20c4a3297567f9ca86e5947/3-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/05/f8da9b69a948feb5d95a57996b43d4/4-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/2a/6ee59f4b3240c1a20366f7a679202e/5-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/31/75a22196794352b09faea507fb2f05/6-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/a3/55bac29951428c9afbbd3313532341/7-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/7b/d88930d4c849aa8a68f569b5f4740c/8-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/64/f20d96c7ed484baea426f47d47168c/9-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/27/c2926379c6433b8b734a8398dacca5/10-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/f0/6b46cf226a4003b0bcc15973bb3b23/11-optimized.jpg", ""],
+          ],
+        },
+        {
+          n: "05",
+          name: "Jeep Trackhawk",
+          cash: "or $70,000 cash alternative",
+          // [image URL, optional caption]
+          imgs: [
+            ["https://images.clickfunnels.com/c0/fa2b159acd438fb40b301535371b58/1-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/f6/b878cb8c2a494db3a8ef154f67a99a/2-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/3d/4d2ad963b24c94b1dbee0f1a22b957/3-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/76/d19a4031134986bbdaa52d69608c21/Quad_Exhaust_SUP__ERCHARGED_V8_SOUNDTRACK.jpg_63c03622.jpg", "Quad exhaust and supercharged V8 soundtrack"],
+            ["https://images.clickfunnels.com/da/714fbd68a04f8fa19e1d43291acb9f/4-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/09/99da273e804c3f9d340d0790d03a90/Brembo-Brakes-SIGNATURE-YELLOW-CALIPERS-optimized.jpg", "Brembo brakes with signature yellow calipers"],
+            ["https://images.clickfunnels.com/6e/c0855708c941558da0c63cf2600938/522kW-868Nm-6.2L-SUPERCHARGED-HELLCAT-V8--optimized.jpg", "522kW, 868Nm 6.2L supercharged Hellcat V8"],
+            ["https://images.clickfunnels.com/11/c1e26885aa423a951419eade4c4129/Premium-Seating-HEATED-VENTILATED-FRONT-SEATS-optimized.jpg", "Premium heated and ventilated front seats"],
+            ["https://images.clickfunnels.com/7c/9c3222f6ca4cd9b524b98dea569415/10-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/c5/b0a12f19fb4030a102736412b36dcc/8-Speed-Automatic-PADDLE-SHIFT-CONTROL-optimized.jpg", "8-speed automatic with paddle-shift control"],
+            ["https://images.clickfunnels.com/8d/41dd2d3ed54174837a7669d5736a7e/7-optimized.jpg", ""],
+            ["https://images.clickfunnels.com/ef/cac445e8254c149589588b4b2b4647/8-optimized.jpg", ""],
+          ],
+        },
+      ],
+    };
+    /* ========================================== */
+
+    var root = document.getElementById("bfCL");
+    if (!root) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var behavior = reduce ? "auto" : "smooth";
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    /* ---------- Build ---------- */
+    var h = '<div class="bfCL__in"><div class="bfCL__head"><h2 class="bfCL__title">' + esc(CONFIG.title) + "</h2></div>";
+    CONFIG.prizes.forEach(function (p, i) {
+      var body;
+      if (p.imgs && p.imgs.length) {
+        body =
+          '<div class="bfCL__slider"><button type="button" class="bfCL__arr bfCL__arr--p" aria-label="Previous photos">&#8249;</button>' +
+          '<div class="bfCL__track">' +
+          p.imgs
+            .map(function (im, k) {
+              return (
+                '<button type="button" class="bfCL__slide" data-k="' +
+                k +
+                '" aria-label="Enlarge photo ' +
+                (k + 1) +
+                " of " +
+                p.imgs.length +
+                '">' +
+                '<img data-src="' +
+                esc(im[0]) +
+                '" alt="' +
+                esc(im[1] || p.name + " photo " + (k + 1)) +
+                '" loading="lazy" decoding="async">' +
+                (im[1] ? '<span class="bfCL__cap">' + esc(im[1]) + "</span>" : "") +
+                "</button>"
+              );
+            })
+            .join("") +
+          '</div><button type="button" class="bfCL__arr bfCL__arr--n" aria-label="Next photos">&#8250;</button></div>';
+      } else {
+        body = '<div class="bfCL__soon">' + esc(CONFIG.soonText) + "</div>";
+      }
+      h +=
+        '<div class="bfCL__item" id="prize-' +
+        (i + 1) +
+        '" data-i="' +
+        i +
+        '">' +
+        '<button type="button" class="bfCL__hd" id="bfCLh' +
+        i +
+        '" aria-expanded="false" aria-controls="bfCLp' +
+        i +
+        '">' +
+        '<span class="bfCL__n">' +
+        esc(p.n) +
+        '</span><span class="bfCL__nm">' +
+        esc(p.name) +
+        "</span>" +
+        '<span class="bfCL__cash">' +
+        esc(p.cash) +
+        '</span><span class="bfCL__ic" aria-hidden="true"></span></button>' +
+        '<div class="bfCL__panel" id="bfCLp' +
+        i +
+        '" role="region" aria-labelledby="bfCLh' +
+        i +
+        '"><div class="bfCL__pin"><div class="bfCL__body">' +
+        body +
+        "</div></div></div></div>";
+    });
+    root.innerHTML = h + '<div class="bf-desktop-cta"><a class="bf-btn bf-bounce-btn" href="#packages">Choose your package <span aria-hidden="true">&uarr;</span></a></div></div>';
+
+    var items = root.querySelectorAll(".bfCL__item");
+
+    /* ---------- Slider arrows ---------- */
+    function updateArrows(item) {
+      var track = item.querySelector(".bfCL__track");
+      if (!track) return;
+      var p = item.querySelector(".bfCL__arr--p"),
+        n = item.querySelector(".bfCL__arr--n");
+      var max = track.scrollWidth - track.clientWidth;
+      var none = max <= 2;
+      p.classList.toggle("bfCL__hide", none);
+      n.classList.toggle("bfCL__hide", none);
+      p.disabled = track.scrollLeft <= 2;
+      n.disabled = track.scrollLeft >= max - 2;
+    }
+    Array.prototype.forEach.call(items, function (item) {
+      var track = item.querySelector(".bfCL__track");
+      if (!track) return;
+      function step(dir) {
+        var s = track.querySelector(".bfCL__slide");
+        track.scrollBy({ left: dir * (s.getBoundingClientRect().width + 14), behavior: behavior });
+      }
+      item.querySelector(".bfCL__arr--p").addEventListener("click", function () {
+        step(-1);
+      });
+      item.querySelector(".bfCL__arr--n").addEventListener("click", function () {
+        step(1);
+      });
+      track.addEventListener(
+        "scroll",
+        function () {
+          updateArrows(item);
+        },
+        { passive: true },
+      );
+    });
+    window.addEventListener("resize", function () {
+      Array.prototype.forEach.call(items, updateArrows);
+    });
+
+    /* ---------- Accordion ---------- */
+    function setOpen(item, open) {
+      var btn = item.querySelector(".bfCL__hd");
+      item.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        Array.prototype.forEach.call(item.querySelectorAll("img[data-src]"), function (img) {
+          img.src = img.getAttribute("data-src");
+          img.removeAttribute("data-src");
+        });
+        setTimeout(function () {
+          updateArrows(item);
+        }, 450);
+      }
+    }
+    function openOnly(i) {
+      Array.prototype.forEach.call(items, function (it, k) {
+        setOpen(it, k === i);
+      });
+    }
+    Array.prototype.forEach.call(items, function (item, i) {
+      item.querySelector(".bfCL__hd").addEventListener("click", function () {
+        if (item.classList.contains("is-open")) setOpen(item, false);
+        else openOnly(i);
+      });
+    });
+
+    // Any link to #prize-N opens that row
+    function goTo(n, scroll) {
+      var i = n - 1;
+      if (!items[i]) return;
+      openOnly(i);
+      if (scroll)
+        setTimeout(function () {
+          items[i].scrollIntoView({ behavior: behavior, block: "start" });
+        }, 60);
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#prize-"]');
+      if (!a) return;
+      var n = parseInt(a.getAttribute("href").replace("#prize-", ""), 10);
+      if (n) {
+        e.preventDefault();
+        goTo(n, true);
+      }
+    });
+    var m = /^#prize-(\d+)$/.exec(location.hash || "");
+    if (m) goTo(parseInt(m[1], 10), true);
+    else if (CONFIG.openFirst) openOnly(0);
+
+    /* ---------- Lightbox ---------- */
+    var lb = document.createElement("div");
+    lb.className = "bfCLlb";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Photo viewer");
+    lb.innerHTML =
+      '<button type="button" class="bfCLlb__btn bfCLlb__x" aria-label="Close">&times;</button>' +
+      '<button type="button" class="bfCLlb__btn bfCLlb__p" aria-label="Previous photo">&#8249;</button>' +
+      '<img alt=""><div class="bfCLlb__cap"></div>' +
+      '<button type="button" class="bfCLlb__btn bfCLlb__n" aria-label="Next photo">&#8250;</button>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector("img"),
+      lbCap = lb.querySelector(".bfCLlb__cap"),
+      lbX = lb.querySelector(".bfCLlb__x");
+    var cur = { p: 0, k: 0 },
+      lastFocus = null;
+    function show() {
+      var list = CONFIG.prizes[cur.p].imgs,
+        im = list[cur.k];
+      lbImg.src = im[0];
+      lbImg.alt = im[1] || CONFIG.prizes[cur.p].name;
+      lbCap.textContent = (im[1] ? im[1] + "  ·  " : "") + (cur.k + 1) + " / " + list.length;
+    }
+    function openLb(p, k) {
+      cur.p = p;
+      cur.k = k;
+      lastFocus = document.activeElement;
+      show();
+      lb.classList.add("is-open");
+      document.documentElement.style.overflow = "hidden";
+      lbX.focus();
+    }
+    function closeLb() {
+      lb.classList.remove("is-open");
+      document.documentElement.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function move(d) {
+      var n = CONFIG.prizes[cur.p].imgs.length;
+      cur.k = (cur.k + d + n) % n;
+      show();
+    }
+    root.addEventListener("click", function (e) {
+      var s = e.target.closest && e.target.closest(".bfCL__slide");
+      if (!s) return;
+      openLb(parseInt(s.closest(".bfCL__item").getAttribute("data-i"), 10), parseInt(s.getAttribute("data-k"), 10));
+    });
+    lbX.addEventListener("click", closeLb);
+    lb.querySelector(".bfCLlb__p").addEventListener("click", function () {
+      move(-1);
+    });
+    lb.querySelector(".bfCLlb__n").addEventListener("click", function () {
+      move(1);
+    });
+    lb.addEventListener("mousedown", function (e) {
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") move(-1);
+      else if (e.key === "ArrowRight") move(1);
+    });
+  })();
+</script>
+
+<style id="bfPrizeDetailsStyle">
+  .bfPD,
+  .bfPD * {
+    box-sizing: border-box;
+  }
+  .bfPD {
+    width: min(960px, calc(100% - 24px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #51481f;
+    border-radius: 18px;
+    background: #131313;
+    color: #fff;
+    font:
+      15px/1.65 Arial,
+      sans-serif;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .bfPD::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .bfPD-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: #191919;
+    border-bottom: 1px solid #383838;
+  }
+  .bfPD .bfPD-head h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(19px, 4vw, 28px);
+    line-height: 1.25;
+  }
+  .bfPD-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background: #252525;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+  }
+  .bfPD-body {
+    padding: clamp(16px, 4vw, 32px);
+  }
+  .bfPD h3 {
+    font-size: clamp(18px, 4vw, 24px);
+    color: #fff;
+    line-height: 1.3;
+  }
+  .bfPD p {
+    color: #ccc;
+    margin: 10px 0 18px;
+  }
+  .bfPD-draw {
+    padding: 18px;
+    border-left: 4px solid #ffd400;
+    background: #25220f;
+    border-radius: 8px;
+  }
+  .bfPD-draw strong {
+    color: #ffd400;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  .bfPD-draw p {
+    color: #fff;
+    margin: 6px 0 0;
+  }
+  .bfPD-video {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #000;
+    margin: 24px 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .bfPD-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .bfPD dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    margin: 20px 0;
+    background: #1c1c1c;
+    padding: 16px;
+    border-radius: 10px;
+  }
+  .bfPD dl > div {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px;
+    border-bottom: 1px solid #343434;
+    padding: 12px 0;
+    font-size: 13px;
+  }
+  .bfPD dt {
+    color: #bbb;
+  }
+  .bfPD dd {
+    margin: 0;
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+  .bfPD details {
+    border-top: 1px solid #383838;
+    padding: 14px 0;
+  }
+  .bfPD summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    min-height: 28px;
+  }
+  .bfPD li {
+    margin: 8px 0;
+    color: #ccc;
+  }
+  .bfPD .bfPD-note {
+    font-size: 13px;
+    color: #aaa;
+  }
+  .bfPD .bfPD-terms {
+    display: inline-block;
+    color: #ffd400;
+    text-decoration: underline;
+    margin: 20px 0;
+  }
+  #bfCL .bfPD-open {
+    display: block;
+    margin: 20px auto 4px;
+    padding: 14px 24px;
+    min-height: 48px;
+    border: 1px solid #ffd400;
+    border-radius: 8px;
+    background: #ffd400;
+    color: #111;
+    font:
+      800 14px/1.4 Arial,
+      sans-serif;
+    cursor: pointer;
+  }
+  .bfPD :focus-visible,
+  #bfCL .bfPD-open:focus-visible {
+    outline: 3px solid #ffd400;
+    outline-offset: 4px;
+  }
+  .bfPD-spec + .bfPD-spec {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 2px solid #51481f;
+  }
+  @media (max-width: 600px) {
+    .bfPD dl {
+      grid-template-columns: 1fr;
+      padding: 12px;
+    }
+    .bfPD-head {
+      padding: 14px 16px;
+    }
+  }
+</style>
+
+<template id="bfPD-template-0"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>24 December 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02138</p>
+  <div class="bfPD-video">
+    <iframe
+      data-src="https://player.vimeo.com/video/1247225496?vimeo_logo=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;loop=1&amp;dnt=1"
+      title="Gold Coast House showcase"
+      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+  <section class="bfPD-spec">
+    <h3>Gold Coast Waterfront House</h3>
+    <p>A two-storey waterfront home in Helensvale on the Gold Coast, with approximately 353 m² of internal floor area, five bedrooms, four bathrooms, a large in-ground pool and private pontoon.</p>
+    <dl>
+      <div>
+        <dt>Property</dt>
+        <dd>Two-storey waterfront house</dd>
+      </div>
+      <div>
+        <dt>Built</dt>
+        <dd>2020</dd>
+      </div>
+      <div>
+        <dt>Land</dt>
+        <dd>480 m²</dd>
+      </div>
+      <div>
+        <dt>Internal / Floor Area</dt>
+        <dd>Approximately 353 m²</dd>
+      </div>
+      <div>
+        <dt>Bedrooms</dt>
+        <dd>5</dd>
+      </div>
+      <div>
+        <dt>Bathrooms</dt>
+        <dd>4</dd>
+      </div>
+      <div>
+        <dt>Garage</dt>
+        <dd>2 cars</dd>
+      </div>
+      <div>
+        <dt>Office</dt>
+        <dd>Yes</dd>
+      </div>
+      <div>
+        <dt>Aspect</dt>
+        <dd>North to rear / waterfront</dd>
+      </div>
+      <div>
+        <dt>Pool</dt>
+        <dd>Large in-ground pool</dd>
+      </div>
+      <div>
+        <dt>Pontoon</dt>
+        <dd>Power + water</dd>
+      </div>
+      <div>
+        <dt>Solar</dt>
+        <dd>20 kW system</dd>
+      </div>
+      <div>
+        <dt>Air-conditioning</dt>
+        <dd>Multi-zone ducted reverse-cycle</dd>
+      </div>
+      <div>
+        <dt>Body Corporate</dt>
+        <dd>None</dd>
+      </div>
+      <div>
+        <dt>Lot / Plan</dt>
+        <dd>857 / SP208792</dd>
+      </div>
+    </dl>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms11788489487710" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<template id="bfPD-template-1"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>30 November 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02687</p>
+  <div class="bfPD-video">
+    <iframe
+      data-src="https://player.vimeo.com/video/1245479651?h=3ebec7e7a1"
+      title="Toyota LandCruiser Sahara + Patriot Camper showcase"
+      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+  <section class="bfPD-spec">
+    <h3>2026 Toyota LandCruiser 300 Series Sahara</h3>
+    <p>
+      The 2026 Toyota LandCruiser Sahara combines powerful twin-turbo diesel performance with premium seven-seat comfort and serious four-wheel-drive capability. With 227kW, 700Nm, a 10-speed
+      automatic transmission and 3500kg braked towing capacity, it is built for Australian touring and adventure.
+    </p>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>LandCruiser 300 Series Sahara</dd>
+      </div>
+      <div>
+        <dt>Year</dt>
+        <dd>2026</dd>
+      </div>
+      <div>
+        <dt>Engine</dt>
+        <dd>3.3L Twin-Turbo Diesel V6</dd>
+      </div>
+      <div>
+        <dt>Power</dt>
+        <dd>227kW</dd>
+      </div>
+      <div>
+        <dt>Torque</dt>
+        <dd>700Nm</dd>
+      </div>
+      <div>
+        <dt>Transmission</dt>
+        <dd>10-Speed Automatic</dd>
+      </div>
+      <div>
+        <dt>Drivetrain</dt>
+        <dd>Dual-Range 4WD</dd>
+      </div>
+      <div>
+        <dt>Fuel Capacity</dt>
+        <dd>110L</dd>
+      </div>
+      <div>
+        <dt>Fuel Consumption</dt>
+        <dd>8.9L/100km Combined</dd>
+      </div>
+      <div>
+        <dt>Towing Capacity</dt>
+        <dd>3500kg Braked</dd>
+      </div>
+      <div>
+        <dt>Payload</dt>
+        <dd>660kg</dd>
+      </div>
+      <div>
+        <dt>Ground Clearance</dt>
+        <dd>245mm</dd>
+      </div>
+      <div>
+        <dt>Wheels</dt>
+        <dd>18-inch Alloys</dd>
+      </div>
+      <div>
+        <dt>Seating</dt>
+        <dd>7 Seats</dd>
+      </div>
+      <div>
+        <dt>Safety Rating</dt>
+        <dd>5-Star ANCAP (2022)</dd>
+      </div>
+      <div>
+        <dt>Exterior</dt>
+        <dd>Crystal Pearl</dd>
+      </div>
+      <div>
+        <dt>Interior</dt>
+        <dd>Black</dd>
+      </div>
+    </dl>
+    <details>
+      <summary>Engine &amp; Performance</summary>
+      <ul>
+        <li>3.3L twin-turbo intercooled V6 diesel</li>
+        <li>Toyota F33A-FTV engine</li>
+        <li>3346cc displacement</li>
+        <li>227kW at 4000rpm</li>
+        <li>700Nm from 1600 to 2600rpm</li>
+        <li>Common-rail direct fuel injection</li>
+        <li>10-speed sports automatic transmission</li>
+      </ul>
+    </details>
+    <details>
+      <summary>4WD &amp; Off-Road Capability</summary>
+      <ul>
+        <li>Dual-range four-wheel drive</li>
+        <li>245mm ground clearance</li>
+        <li>31-degree approach angle</li>
+        <li>25-degree departure angle</li>
+        <li>18-inch alloy wheels</li>
+        <li>265/65 R18 tyres</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Fuel &amp; Touring</summary>
+      <ul>
+        <li>110L diesel fuel tank</li>
+        <li>8.9L/100km combined consumption</li>
+        <li>7.6L/100km highway consumption</li>
+        <li>11.1L/100km city consumption</li>
+        <li>Approx. 1236km calculated combined range</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Interior &amp; Practicality</summary>
+      <ul>
+        <li>Seven-seat Sahara wagon</li>
+        <li>Black interior</li>
+        <li>Crystal Pearl exterior</li>
+        <li>Five-door SUV body</li>
+        <li>Listed luggage capacity from 175L to 1004L</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Dimensions &amp; Towing</summary>
+      <ul>
+        <li>Length: 4980mm</li>
+        <li>Width: 1980mm</li>
+        <li>Height: 1955mm</li>
+        <li>Wheelbase: 2850mm</li>
+        <li>3500kg braked towing capacity</li>
+        <li>750kg unbraked towing capacity</li>
+        <li>660kg listed payload</li>
+        <li>3280kg Gross Vehicle Mass</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Safety &amp; Vehicle Details</summary>
+      <ul>
+        <li>5-star ANCAP rating (2022 assessment)</li>
+        <li>10 airbags</li>
+        <li>FJA300R model designation</li>
+        <li>March 2026 build date</li>
+        <li>April 2026 compliance date</li>
+      </ul>
+    </details>
+    <details>
+      <summary>LMCT+ Summary</summary>
+      <p>The 2026 Toyota LandCruiser 300 Series Sahara delivers a compelling combination of diesel performance, long-distance touring capability and seven-seat practicality.</p>
+      <p>Its 3.3L twin-turbo V6 produces 227kW and 700Nm, paired with a 10-speed automatic transmission and dual-range 4WD.</p>
+      <p>With a 110L fuel tank, 3500kg braked towing capacity and 245mm ground clearance, the Sahara is equipped for demanding Australian journeys.</p>
+      <p>Finished in Crystal Pearl with a black interior, it is a premium touring SUV ready for the next adventure.</p>
+    </details>
+    <p class="bfPD-note">Fuel range and consumption are listed estimates. Towing and payload limits depend on actual vehicle configuration and operating conditions.</p>
+  </section>
+  <section class="bfPD-spec">
+    <h3>2026 Patriot Campers X2-N Tourer</h3>
+    <p>
+      The Australian-made Patriot Campers X2-N Tourer is a compact off-road camper trailer designed for adventurous touring. Featuring an EXORACK roof mounting system, X-Cruise suspension, an L-shaped
+      slide-out kitchen, PCOR awning, generous storage and integrated electrical management, it brings serious camping capability in a lightweight package.
+    </p>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>Patriot Campers X2-N Tourer</dd>
+      </div>
+      <div>
+        <dt>Model Range</dt>
+        <dd>2026</dd>
+      </div>
+      <div>
+        <dt>Type</dt>
+        <dd>Off-Road Camper Trailer</dd>
+      </div>
+      <div>
+        <dt>Dry Tare Weight</dt>
+        <dd>800kg Approx.</dd>
+      </div>
+      <div>
+        <dt>ATM</dt>
+        <dd>1600kg</dd>
+      </div>
+      <div>
+        <dt>Drawbar Weight</dt>
+        <dd>140kg</dd>
+      </div>
+      <div>
+        <dt>Suspension</dt>
+        <dd>X-Cruise Coil Suspension</dd>
+      </div>
+      <div>
+        <dt>Wheels</dt>
+        <dd>17-inch Steel Wheels</dd>
+      </div>
+      <div>
+        <dt>Tyres</dt>
+        <dd>33-inch Mud Terrain</dd>
+      </div>
+      <div>
+        <dt>Departure Angle</dt>
+        <dd>36 Degrees</dd>
+      </div>
+      <div>
+        <dt>Water Tank</dt>
+        <dd>150L</dd>
+      </div>
+      <div>
+        <dt>Storage</dt>
+        <dd>2050L</dd>
+      </div>
+      <div>
+        <dt>Battery</dt>
+        <dd>100Ah LiFePO4</dd>
+      </div>
+      <div>
+        <dt>Awning</dt>
+        <dd>PCOR Awning</dd>
+      </div>
+      <div>
+        <dt>Roof System</dt>
+        <dd>EXORACK</dd>
+      </div>
+      <div>
+        <dt>Kitchen</dt>
+        <dd>L-Shaped Slide-Out</dd>
+      </div>
+      <div>
+        <dt>Body Length</dt>
+        <dd>3.7m</dd>
+      </div>
+      <div>
+        <dt>Body Width</dt>
+        <dd>1.86m</dd>
+      </div>
+    </dl>
+    <details>
+      <summary>Off-Road Performance</summary>
+      <ul>
+        <li>36-degree departure angle</li>
+        <li>X-Cruise coil suspension</li>
+        <li>17-inch steel wheels</li>
+        <li>33-inch mud terrain tyres</li>
+        <li>12-inch electric drum brakes</li>
+        <li>All-steel rear bumper</li>
+        <li>Two recovery points rated to 800kg each</li>
+        <li>Underbody space-saver spare wheel</li>
+        <li>Hot-dipped galvanised RIGILITE chassis</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Construction &amp; Dimensions</summary>
+      <ul>
+        <li>Australian-made off-road camper trailer</li>
+        <li>Approximately 800kg dry tare weight</li>
+        <li>1600kg Aggregate Trailer Mass</li>
+        <li>140kg listed drawbar weight</li>
+        <li>Length: 3.7m</li>
+        <li>Width: 1.86m</li>
+        <li>Height: 1.65m</li>
+        <li>Composite and sheet-metal bonded monocoque body</li>
+        <li>Patent-pending body panel construction</li>
+        <li>200mm extended drawbar</li>
+        <li>Flip-up jockey wheel</li>
+      </ul>
+    </details>
+    <details>
+      <summary>EXORACK Roof System</summary>
+      <ul>
+        <li>Integrated EXORACK roof mounting system</li>
+        <li>Five multifunctional aluminium roof bars</li>
+        <li>Rack length: 2000mm</li>
+        <li>Rack width: 1380mm</li>
+        <li>Designed for mounting compatible outdoor gear</li>
+        <li>Integrated roof access ladder</li>
+        <li>Drawbar tread-plate for ladder access</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Outdoor Kitchen</summary>
+      <ul>
+        <li>L-shaped slide-out kitchen</li>
+        <li>Scratch-resistant stainless steel benchtop</li>
+        <li>Dometic twin-burner gas stove</li>
+        <li>Stainless steel kitchen sink</li>
+        <li>Cutlery and plate storage drawers</li>
+        <li>Fridge compartment</li>
+        <li>150L onboard water tank</li>
+        <li>Pressurised water pump</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Awning &amp; Outdoor Living</summary>
+      <ul>
+        <li>PCOR awning with HEXOCORE material</li>
+        <li>12.25 metres of stated awning coverage</li>
+        <li>UPF 50+ sun protection</li>
+        <li>Integrated poles and guy ropes</li>
+        <li>Compact touring design for outdoor living</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Electrical &amp; Power</summary>
+      <ul>
+        <li>100Ah LiFePO4 lithium battery</li>
+        <li>REDARC REDVISION electrical control</li>
+        <li>REDARC Rogue control module</li>
+        <li>Camper app control</li>
+        <li>12V charger input</li>
+        <li>Solar charging input</li>
+        <li>Vehicle alternator charging input</li>
+        <li>Supplied 240V-to-12V charger</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Storage &amp; Touring</summary>
+      <ul>
+        <li>2050L total listed storage capacity</li>
+        <li>Impact-resistant front storage box</li>
+        <li>Large rear storage compartment</li>
+        <li>Side storage compartments and drawers</li>
+        <li>Two wet storage boxes</li>
+        <li>Two gas bottle holders for 4.5kg bottles</li>
+        <li>Storage for bulky camping equipment</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Optional Accessories</summary>
+      <ul>
+        <li>75L Dometic fridge or compatible fridge kit</li>
+        <li>1200W REDARC RS3 inverter (Australian option)</li>
+        <li>Additional 100Ah lithium battery</li>
+        <li>Rear storage slide</li>
+        <li>Airbag suspension upgrade</li>
+        <li>Gas hot water system</li>
+        <li>BBQ swing-away platform</li>
+        <li>Awning wall accessories</li>
+        <li>Additional EXORACK bars</li>
+        <li>Roof-mounted tent and leisure accessories</li>
+      </ul>
+    </details>
+    <details>
+      <summary>LMCT+ Summary</summary>
+      <p>The 2026 Patriot Campers X2-N Tourer is a purpose-built Australian off-road camper trailer designed to take adventures beyond the bitumen.</p>
+      <p>With X-Cruise suspension, 33-inch mud terrain tyres, a 36-degree departure angle and a lightweight RIGILITE chassis, the X2-N is engineered for challenging terrain.</p>
+      <p>Its EXORACK roof system, PCOR awning, spacious L-shaped outdoor kitchen and generous storage provide a practical setup for touring and camping.</p>
+      <p>A 150L water tank, lithium battery and REDVISION electrical management complete this capable compact adventure trailer.</p>
+    </details>
+    <p class="bfPD-note">Specifications are manufacturer-listed and may vary by configuration. Optional accessories are not confirmed as included in the LMCT+ prize.</p>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms-toyota-plus-camper-or-150k-giveaway" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<template id="bfPD-template-2"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>17 December 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02770.1</p>
+  <section class="bfPD-spec">
+    <h3>MY24 Lamborghini Urus Performante - Adrian&#x27;s Personal Lamborghini</h3>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>Lamborghini Urus Performante</dd>
+      </div>
+      <div>
+        <dt>Model Year</dt>
+        <dd>MY24</dd>
+      </div>
+      <div>
+        <dt>Engine</dt>
+        <dd>4.0L Twin-Turbo V8</dd>
+      </div>
+      <div>
+        <dt>Power</dt>
+        <dd>490kW / 666 PS</dd>
+      </div>
+      <div>
+        <dt>Torque</dt>
+        <dd>850Nm</dd>
+      </div>
+      <div>
+        <dt>0-100km/h</dt>
+        <dd>3.3 Seconds</dd>
+      </div>
+      <div>
+        <dt>Top Speed</dt>
+        <dd>306km/h</dd>
+      </div>
+      <div>
+        <dt>Transmission</dt>
+        <dd>8-Speed Automatic</dd>
+      </div>
+      <div>
+        <dt>Drivetrain</dt>
+        <dd>All-Wheel Drive</dd>
+      </div>
+      <div>
+        <dt>Exhaust</dt>
+        <dd>Titanium Akrapovič Exhaust System</dd>
+      </div>
+      <div>
+        <dt>Exterior Colour</dt>
+        <dd>New Grigio Keres Matt</dd>
+      </div>
+      <div>
+        <dt>Exterior Carbon</dt>
+        <dd>Full Matte Carbon Package</dd>
+      </div>
+      <div>
+        <dt>Bonnet</dt>
+        <dd>Visible Matte Carbon Fibre</dd>
+      </div>
+      <div>
+        <dt>Roof</dt>
+        <dd>Matte Carbon Fibre</dd>
+      </div>
+      <div>
+        <dt>Wheels</dt>
+        <dd>23-inch Pelope Diamond-Finished</dd>
+      </div>
+      <div>
+        <dt>Wheel Finish</dt>
+        <dd>Shiny Black / Titanium Bolts</dd>
+      </div>
+      <div>
+        <dt>Tyres</dt>
+        <dd>23-inch Pirelli P Zero</dd>
+      </div>
+      <div>
+        <dt>Brake Calipers</dt>
+        <dd>Yellow</dd>
+      </div>
+      <div>
+        <dt>Interior</dt>
+        <dd>Nero Alcantara Performante</dd>
+      </div>
+      <div>
+        <dt>Contrast Stitching</dt>
+        <dd>Giallo Taurus</dd>
+      </div>
+      <div>
+        <dt>Seating</dt>
+        <dd>4-Seat Configuration</dd>
+      </div>
+      <div>
+        <dt>Front Seats</dt>
+        <dd>Electric / Ventilation / Massage</dd>
+      </div>
+      <div>
+        <dt>Audio</dt>
+        <dd>Bang &amp; Olufsen Advanced 3D</dd>
+      </div>
+      <div>
+        <dt>Rear Entertainment</dt>
+        <dd>Rear Seat Entertainment</dd>
+      </div>
+      <div>
+        <dt>Driver Assistance</dt>
+        <dd>Night Vision / Head-Up Display</dd>
+      </div>
+      <div>
+        <dt>Interior Carbon</dt>
+        <dd>Matt Carbon Package</dd>
+      </div>
+    </dl>
+    <details>
+      <summary>Engine &amp; Performance</summary>
+      <ul>
+        <li>4.0L twin-turbocharged V8 petrol engine</li>
+        <li>490kW (666 PS) of maximum power</li>
+        <li>850Nm of maximum torque</li>
+        <li>0-100km/h acceleration in 3.3 seconds</li>
+        <li>306km/h top speed</li>
+        <li>8-speed automatic transmission</li>
+        <li>All-wheel-drive system</li>
+        <li>Titanium Akrapovič exhaust system</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Exterior Paint &amp; Carbon Fibre</summary>
+      <ul>
+        <li>New Grigio Keres Matt exterior paint</li>
+        <li>Full Exterior Carbon Fiber Package - Matt</li>
+        <li>Roof finished in matte carbon fibre</li>
+        <li>Bonnet in visible matte carbon fibre</li>
+        <li>Wiper blades with integrated washer nozzles</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Wheels, Tyres &amp; Brakes</summary>
+      <ul>
+        <li>23-inch Pelope alloy wheels</li>
+        <li>Diamond-finished shiny black wheel design</li>
+        <li>Titanium wheel bolts</li>
+        <li>23-inch Pirelli P Zero tyres</li>
+        <li>Yellow brake calipers</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Interior Design &amp; Upholstery</summary>
+      <ul>
+        <li>Unicolor Alcantara with Performante trim</li>
+        <li>Nero Cosmus primary interior colour</li>
+        <li>Nero Ade contrasting interior colour</li>
+        <li>Giallo Taurus contrast stitching</li>
+        <li>Carpeting and floor mats in Nero Ade</li>
+        <li>Floor mats with leather piping and double stitching</li>
+        <li>Full Alcantara sport steering wheel</li>
+        <li>Dark Chrome steering wheel bezel</li>
+        <li>Red steering wheel centre marker</li>
+        <li>Giallo Taurus steering wheel stitching</li>
+        <li>Interior door handles finished in Rosso Efesto</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Seating &amp; Comfort</summary>
+      <ul>
+        <li>Four-seat interior configuration</li>
+        <li>Fully electric front seats</li>
+        <li>Front seat ventilation</li>
+        <li>Front seat massage function</li>
+        <li>Heated rear seats</li>
+        <li>Soft-close doors</li>
+        <li>Sunblinds package</li>
+        <li>Premium Air Quality System</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Interior Carbon Fibre Package</summary>
+      <ul>
+        <li>Big Interior Carbon Package - Matt</li>
+        <li>Carbon fibre kick plates in matte finish</li>
+        <li>Rear console carbon package in matte finish</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Technology &amp; Infotainment</summary>
+      <ul>
+        <li>Advanced 3D Bang &amp; Olufsen sound system</li>
+        <li>Rear Seat Entertainment system</li>
+        <li>Head-Up Display</li>
+        <li>Night Vision system</li>
+        <li>DAB digital radio</li>
+        <li>Ambient Light Package</li>
+        <li>Garage Door Opener</li>
+      </ul>
+    </details>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms-lamborghini-or-250k-giveaway" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<template id="bfPD-template-3"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>3 December 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02759</p>
+  <section class="bfPD-spec">
+    <h3>2019 Chevrolet Camaro ZL1</h3>
+    <p>Australian-delivered and re-engineered by Holden Special Vehicles (HSV) in right-hand drive.</p>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>Chevrolet Camaro ZL1</dd>
+      </div>
+      <div>
+        <dt>Year</dt>
+        <dd>2019</dd>
+      </div>
+      <div>
+        <dt>Engine</dt>
+        <dd>6.2L Supercharged LT4 V8</dd>
+      </div>
+      <div>
+        <dt>Power Output</dt>
+        <dd>477kW</dd>
+      </div>
+      <div>
+        <dt>Torque</dt>
+        <dd>881Nm</dd>
+      </div>
+      <div>
+        <dt>0–100km/h</dt>
+        <dd>4.3 seconds (independent test)*</dd>
+      </div>
+      <div>
+        <dt>Configuration</dt>
+        <dd>HSV Right-Hand Drive</dd>
+      </div>
+      <div>
+        <dt>Suspension</dt>
+        <dd>Magnetic Ride Control adaptive suspension</dd>
+      </div>
+      <div>
+        <dt>Differential</dt>
+        <dd>Electronic Limited-Slip</dd>
+      </div>
+      <div>
+        <dt>Front Brakes</dt>
+        <dd>6-Piston Brembo</dd>
+      </div>
+      <div>
+        <dt>Rear Brakes</dt>
+        <dd>4-Piston Brembo</dd>
+      </div>
+      <div>
+        <dt>Front Rotors</dt>
+        <dd>390mm Two-Piece</dd>
+      </div>
+      <div>
+        <dt>Wheels</dt>
+        <dd>20-inch Dark Graphite Forged Alloys</dd>
+      </div>
+      <div>
+        <dt>Front Tyre Width</dt>
+        <dd>285mm</dd>
+      </div>
+      <div>
+        <dt>Rear Tyre Width</dt>
+        <dd>305mm</dd>
+      </div>
+      <div>
+        <dt>Bonnet</dt>
+        <dd>Carbon Fibre Air Extractor</dd>
+      </div>
+      <div>
+        <dt>Exhaust</dt>
+        <dd>Quad-Outlet Performance Exhaust</dd>
+      </div>
+      <div>
+        <dt>Front Seats</dt>
+        <dd>Heated and Ventilated Recaro sports bucket seats</dd>
+      </div>
+      <div>
+        <dt>Sound System</dt>
+        <dd>9-Speaker Bose Audio</dd>
+      </div>
+      <div>
+        <dt>Display</dt>
+        <dd>Head-Up Display</dd>
+      </div>
+    </dl>
+    <p class="bfPD-note">
+      *The 4.3-second 0–100km/h figure was recorded in an independent Australian drag-strip test of the 10-speed automatic ZL1 fitted with optional Goodyear Eagle F1 Supercar 3 tyres. Actual
+      performance varies depending on vehicle configuration, tyres and conditions.
+    </p>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms-camaro-or-130k-giveaway" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<template id="bfPD-template-4"
+  ><div class="bfPD-draw">
+    <strong>Live draw</strong>
+    <p>10 December 2026 · 8:30 PM AEDT · Facebook Live</p>
+  </div>
+  <p class="bfPD-note">ACT Permit No. TP 26/02821</p>
+  <section class="bfPD-spec">
+    <h3>2018 Jeep Grand Cherokee Trackhawk 4x4 (WK MY18)</h3>
+    <dl>
+      <div>
+        <dt>Model</dt>
+        <dd>Jeep Grand Cherokee Trackhawk</dd>
+      </div>
+      <div>
+        <dt>Model Year</dt>
+        <dd>2018</dd>
+      </div>
+      <div>
+        <dt>Series</dt>
+        <dd>WK MY18</dd>
+      </div>
+      <div>
+        <dt>Engine</dt>
+        <dd>6.2L Supercharged Hellcat HEMI V8</dd>
+      </div>
+      <div>
+        <dt>Fuel Type</dt>
+        <dd>Petrol</dd>
+      </div>
+      <div>
+        <dt>Factory Power</dt>
+        <dd>522kW</dd>
+      </div>
+      <div>
+        <dt>Factory Torque</dt>
+        <dd>868Nm</dd>
+      </div>
+      <div>
+        <dt>0-100km/h</dt>
+        <dd>3.7 Seconds (Factory Claim)</dd>
+      </div>
+      <div>
+        <dt>Transmission</dt>
+        <dd>8-Speed Automatic</dd>
+      </div>
+      <div>
+        <dt>Gear Selection</dt>
+        <dd>Paddle Shifters</dd>
+      </div>
+      <div>
+        <dt>Drivetrain</dt>
+        <dd>4x4</dd>
+      </div>
+      <div>
+        <dt>Launch Control</dt>
+        <dd>Yes</dd>
+      </div>
+      <div>
+        <dt>Brakes</dt>
+        <dd>Brembo with Yellow Calipers</dd>
+      </div>
+      <div>
+        <dt>Exhaust</dt>
+        <dd>Quad Exhaust Tips</dd>
+      </div>
+      <div>
+        <dt>Body Style</dt>
+        <dd>5-Door SUV</dd>
+      </div>
+      <div>
+        <dt>Seating Capacity</dt>
+        <dd>5 Seats</dd>
+      </div>
+      <div>
+        <dt>Sunroof</dt>
+        <dd>Panoramic Sunroof</dd>
+      </div>
+      <div>
+        <dt>Front Seats</dt>
+        <dd>Heated and Ventilated</dd>
+      </div>
+      <div>
+        <dt>Rear Seats</dt>
+        <dd>Heated</dd>
+      </div>
+      <div>
+        <dt>Connectivity</dt>
+        <dd>Apple CarPlay and Android Auto</dd>
+      </div>
+    </dl>
+    <details>
+      <summary>Engine &amp; Performance</summary>
+      <ul>
+        <li>6.2L supercharged Hellcat HEMI V8 petrol engine</li>
+        <li>522kW factory power output</li>
+        <li>868Nm factory torque output</li>
+        <li>Factory-claimed 0-100km/h acceleration in 3.7 seconds</li>
+        <li>Launch control system</li>
+        <li>Quad-outlet exhaust styling</li>
+        <li>Supercharged V8 performance</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Transmission &amp; Drivetrain</summary>
+      <ul>
+        <li>8-speed automatic transmission</li>
+        <li>Steering wheel-mounted paddle shifters</li>
+        <li>Four-wheel-drive system</li>
+        <li>Launch control for performance acceleration</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Brakes &amp; Performance Styling</summary>
+      <ul>
+        <li>Brembo braking system</li>
+        <li>Distinctive yellow Brembo brake calipers</li>
+        <li>Quad exhaust tips</li>
+        <li>Signature Trackhawk performance SUV styling</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Exterior &amp; Design</summary>
+      <ul>
+        <li>Jeep Trackhawk exterior design</li>
+        <li>Five-door SUV body configuration</li>
+        <li>Panoramic sunroof</li>
+        <li>Distinctive yellow brake calipers</li>
+        <li>Quad-outlet exhaust styling</li>
+        <li>Performance-focused exterior appearance</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Interior &amp; Comfort</summary>
+      <ul>
+        <li>Premium five-seat SUV interior</li>
+        <li>Heated front seats</li>
+        <li>Ventilated front seats</li>
+        <li>Heated rear seats</li>
+        <li>Panoramic sunroof</li>
+        <li>Steering wheel-mounted paddle shifters</li>
+        <li>Practical five-door cabin configuration</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Technology &amp; Connectivity</summary>
+      <ul>
+        <li>Apple CarPlay connectivity</li>
+        <li>Android Auto connectivity</li>
+        <li>Performance launch control system</li>
+        <li>Automatic transmission with paddle-shift control</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Trackhawk Performance Highlights</summary>
+      <ul>
+        <li>6.2L supercharged Hellcat HEMI V8</li>
+        <li>522kW of factory power</li>
+        <li>868Nm of factory torque</li>
+        <li>0-100km/h in a factory-claimed 3.7 seconds</li>
+        <li>8-speed automatic transmission</li>
+        <li>Four-wheel-drive system</li>
+        <li>Launch control</li>
+        <li>Yellow Brembo brake calipers</li>
+        <li>Quad exhaust tips</li>
+        <li>Panoramic sunroof</li>
+        <li>Heated and ventilated front seats</li>
+        <li>Heated rear seats</li>
+        <li>Apple CarPlay and Android Auto</li>
+      </ul>
+    </details>
+    <p class="bfPD-note">
+      Power, torque and acceleration figures are factory specifications. Actual vehicle performance may vary depending on vehicle condition, modifications, tyres and driving conditions.
+    </p>
+  </section>
+  <a class="bfPD-terms" href="https://lmctgiveaway.com/terms-4wd-2-or-cash" target="_blank" rel="noopener noreferrer">View giveaway terms ↗</a></template
+>
+<script>
+  (function () {
+    function init() {
+      var root = document.getElementById("bfCL");
+      if (!root || document.getElementById("bfPrizeDetails")) return;
+      var names = ["Gold Coast House", "Toyota LandCruiser Sahara + Patriot Camper", "Lamborghini Urus", "Chevrolet Camaro", "Jeep Trackhawk"];
+      var dialog = document.createElement("dialog");
+      dialog.className = "bfPD";
+      dialog.id = "bfPrizeDetails";
+      dialog.setAttribute("aria-labelledby", "bfPD-title");
+      dialog.innerHTML =
+        '<div class="bfPD-head"><h2 id="bfPD-title"></h2><button type="button" class="bfPD-close" aria-label="Close prize details" autofocus>&times;</button></div><div class="bfPD-body"></div>';
+      document.body.appendChild(dialog);
+      var body = dialog.querySelector(".bfPD-body"),
+        trigger = null,
+        previousOverflow = "";
+      root.querySelectorAll(".bfCL__item").forEach(function (item, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bfPD-open";
+        btn.textContent = "View prize details";
+        btn.setAttribute("aria-label", "View prize details for " + names[i]);
+        btn.setAttribute("aria-haspopup", "dialog");
+        btn.setAttribute("aria-controls", "bfPrizeDetails");
+        item.querySelector(".bfCL__body").appendChild(btn);
+        btn.addEventListener("click", function () {
+          trigger = btn;
+          dialog.querySelector("h2").textContent = names[i];
+          body.replaceChildren(document.getElementById("bfPD-template-" + i).content.cloneNode(true));
+          body.querySelectorAll("iframe[data-src]").forEach(function (f) {
+            f.src = f.dataset.src;
+          });
+          previousOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+          dialog.showModal();
+          dialog.scrollTop = 0;
+          dialog.querySelector(".bfPD-close").focus();
+        });
+      });
+      dialog.querySelector(".bfPD-close").addEventListener("click", function () {
+        dialog.close();
+      });
+      dialog.addEventListener("click", function (e) {
+        if (e.target !== dialog) return;
+        var r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      });
+      dialog.addEventListener("close", function () {
+        body.replaceChildren();
+        document.body.style.overflow = previousOverflow;
+        if (trigger) trigger.focus();
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+  })();
+</script>

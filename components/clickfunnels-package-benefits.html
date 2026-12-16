@@ -1,0 +1,287 @@
+<!-- LMCT+ PACKAGE BENEFITS — ClickFunnels Classic Custom HTML/JS -->
+<!-- Reuse this block on every giveaway funnel. Change the prize text in the final card. -->
+<style>
+  .lmct-package-benefits,
+  .lmct-package-benefits * {
+    box-sizing: border-box;
+  }
+
+  .lmct-package-benefits {
+    --lmct-blue: #087dc1;
+    --lmct-navy: #07142d;
+    --lmct-text: #52647e;
+    --lmct-border: #dbe5f0;
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 36px 0;
+    font-family: Montserrat, Arial, sans-serif;
+    color: var(--lmct-navy);
+    background: #ffffff;
+    text-align: left;
+  }
+
+  .lmct-package-benefits .lpb-heading {
+    margin: 0 0 28px;
+    font-family: inherit;
+    font-size: clamp(26px, 4vw, 39px);
+    font-weight: 800;
+    line-height: 1.19;
+    letter-spacing: -0.045em;
+    color: var(--lmct-navy);
+    text-align: center;
+    text-transform: none;
+  }
+
+  .lmct-package-benefits .lpb-heading span,
+  .lmct-package-benefits .lpb-copy strong {
+    color: var(--lmct-blue);
+  }
+
+  .lmct-package-benefits .lpb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lmct-package-benefits .lpb-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    border: 1px solid var(--lmct-border);
+    border-radius: 12px;
+    background: #ffffff;
+    list-style: none;
+  }
+
+  .lmct-package-benefits .lpb-icon {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    color: var(--lmct-blue);
+    background: #edf5ff;
+  }
+
+  .lmct-package-benefits .lpb-icon svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .lmct-package-benefits .lpb-content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .lmct-package-benefits .lpb-title {
+    display: block;
+    margin: 0 0 5px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.32;
+    color: var(--lmct-navy);
+    text-transform: none;
+  }
+
+  .lmct-package-benefits .lpb-copy {
+    display: block;
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--lmct-text);
+  }
+
+  .lmct-package-benefits .lpb-copy strong {
+    font-weight: 800;
+  }
+
+  .lmct-package-benefits .lpb-detail {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--lmct-text);
+  }
+
+  .lmct-package-benefits .lpb-item--prize {
+    grid-column: 1 / -1;
+    align-items: center;
+    border-color: #aacdfa;
+    background: #f0f7ff;
+  }
+
+  .lmct-package-benefits .lpb-item--prize .lpb-icon {
+    color: #ffffff;
+    background: var(--lmct-blue);
+  }
+
+  .lmct-package-benefits .lpb-item--prize .lpb-copy {
+    font-size: 15px;
+  }
+
+  .lmct-package-benefits .lpb-prize-name {
+    overflow-wrap: anywhere;
+  }
+
+  .lmct-package-benefits .lpb-footer {
+    margin: 20px 0 0;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--lmct-blue);
+  }
+
+  .lmct-package-benefits .lpb-note {
+    max-width: 740px;
+    margin: 10px auto 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--lmct-text);
+    text-align: center;
+  }
+
+  @media (max-width: 700px) {
+    .lmct-package-benefits {
+      padding: 24px 8px;
+    }
+
+    .lmct-package-benefits .lpb-heading {
+      max-width: 450px;
+      margin: 0 auto 20px;
+    }
+
+    .lmct-package-benefits .lpb-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 9px;
+    }
+
+    .lmct-package-benefits .lpb-item {
+      gap: 12px;
+      padding: 16px 13px;
+    }
+
+    .lmct-package-benefits .lpb-icon {
+      flex-basis: 40px;
+      width: 40px;
+      height: 40px;
+    }
+
+    .lmct-package-benefits .lpb-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .lmct-package-benefits .lpb-title {
+      font-size: 15px;
+    }
+
+    .lmct-package-benefits .lpb-copy,
+    .lmct-package-benefits .lpb-item--prize .lpb-copy {
+      font-size: 13px;
+    }
+
+    .lmct-package-benefits .lpb-footer {
+      font-size: 17px;
+    }
+  }
+</style>
+
+<section class="lmct-package-benefits" aria-label="What your package includes">
+  <h2 class="lpb-heading">What does your <span>package include?</span></h2>
+
+  <ul class="lpb-grid">
+    <li class="lpb-item">
+      <span class="lpb-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M3 22h12M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18M4 10h10M14 13h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0v-8a3 3 0 0 0-1-2l-3-3M20 7l-2 2v2h4" /></svg>
+      </span>
+      <div class="lpb-content">
+        <h3 class="lpb-title">LMCT+ Petrol Station access</h3>
+        <p class="lpb-copy">Average savings of <strong>$520 per year.</strong></p>
+        <span class="lpb-detail">Based on 50L of fuel per week.</span>
+      </div>
+    </li>
+
+    <li class="lpb-item">
+      <span class="lpb-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="m4 10 4-7m12 7-4-7M3 10h18a1 1 0 0 1 1 1.2l-1.8 8A2 2 0 0 1 18.3 21H5.7a2 2 0 0 1-1.9-1.8l-1.8-8A1 1 0 0 1 3 10ZM8 14v3m4-3v3m4-3v3" />
+        </svg>
+      </span>
+      <div class="lpb-content">
+        <h3 class="lpb-title">LMCT+ Market access</h3>
+        <p class="lpb-copy">Average savings of <strong>$1,200 per year.</strong></p>
+        <span class="lpb-detail">Based on $100 of groceries per week.</span>
+      </div>
+    </li>
+
+    <li class="lpb-item">
+      <span class="lpb-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+            <path stroke-linecap="round" d="M13 16.5v-7" />
+            <path
+              d="M9.42 2H5.95c-1.862 0-2.793 0-3.372.578C2 3.157 2 4.088 2 5.95v3.47c0 1.21 0 1.816.225 2.36c.226.545.654.973 1.51 1.829l5.43 5.43C11.14 21.013 12.127 22 13.354 22s2.214-.987 4.189-2.962l1.495-1.495C21.013 15.568 22 14.58 22 13.353c0-1.226-.987-2.213-2.962-4.188l-5.43-5.43c-.856-.856-1.284-1.284-1.828-1.51C11.235 2 10.63 2 9.42 2Z" />
+            <path
+              stroke-linecap="round"
+              d="M16.875 12.5h-.125m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m-7.625 0H9.25m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m-2.75-6H6.5m.5 0a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0" />
+          </g>
+        </svg>
+      </span>
+      <div class="lpb-content">
+        <h3 class="lpb-title">Partner business savings</h3>
+        <p class="lpb-copy">Access <strong>up to $100,000</strong> in savings from our partner businesses.</p>
+      </div>
+    </li>
+
+    <li class="lpb-item">
+      <span class="lpb-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6V7ZM15 5v3m0 3v2m0 3v3" /></svg>
+      </span>
+      <div class="lpb-content">
+        <h3 class="lpb-title">Discounted event tickets</h3>
+        <p class="lpb-copy">Discounted tickets to all our events, including Summernats and MotorEx.</p>
+      </div>
+    </li>
+
+    <li class="lpb-item lpb-item--prize">
+      <span class="lpb-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <rect x="3" y="8" width="18" height="4" rx="1" />
+          <path d="M5 12v9h14v-9M12 8v13M12 8H7.5A2.5 2.5 0 1 1 10 5.5L12 8Zm0 0h4.5A2.5 2.5 0 1 0 14 5.5L12 8Z" />
+        </svg>
+      </span>
+      <div class="lpb-content">
+        <h3 class="lpb-title">Free giveaway entries</h3>
+        <!-- EDIT ONLY THE PRIZE NAME BELOW FOR EACH GIVEAWAY -->
+        <p class="lpb-copy">Your chance to win the <strong class="lpb-prize-name">Lamborghini Urus or $300,000</strong>.</p>
+      </div>
+    </li>
+  </ul>
+
+  <p class="lpb-footer">And much more!</p>
+  <!-- <p class="lpb-note">Savings estimates are based on the stated weekly usage over one year. Actual savings vary. Benefits are subject to package eligibility, access duration, participating locations and applicable terms.</p> -->
+</section>

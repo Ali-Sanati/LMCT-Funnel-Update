@@ -1,0 +1,391 @@
+<!--
+╔══════════════════════════════════════════════════════════════════╗
+║  LMCT+ COUNTDOWN BANNER                                        ║
+║                                                                  ║
+║  SINGLE COUNTDOWN SOURCE                                        ║
+║                                                                  ║
+║  Controls:                                                       ║
+║  - LMCT+ Countdown Banner                                       ║
+║  - LMCT+ 3HR Timer                                              ║
+║                                                                  ║
+║  TO EDIT:                                                        ║
+║  1. Banner text                                                 ║
+║  2. LMCT_TARGET_DATE                                            ║
+║  3. LMCT_TIMEZONE                                               ║
+╚══════════════════════════════════════════════════════════════════╝
+-->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  .lmctBannerRoot,
+  .lmctBannerRoot * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .lmctBannerRoot {
+    width: 100%;
+    background: #ff0000;
+    font-family: "Montserrat", sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+  .lmctBannerInner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px clamp(10px, 5vw, 60px);
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 4vw, 48px);
+  }
+  @keyframes lmctBgPulse {
+    0%,
+    100% {
+      background: transparent;
+    }
+    50% {
+      background: rgba(150, 0, 0, 0.12);
+    }
+  }
+  .lmctBannerRoot::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.05) 60%, transparent 100%);
+  }
+  @keyframes lmctShimmer {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 200%;
+    }
+  }
+  .lmctLogoWrap {
+    flex: 0 0 auto;
+    width: clamp(28px, 6vw, 64px);
+    display: flex;
+    align-items: center;
+    animation: lmctLogoGlow 2.5s ease-in-out infinite;
+  }
+  .lmctLogoWrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.18));
+  }
+  @keyframes lmctLogoGlow {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.12));
+    }
+    50% {
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.3));
+    }
+  }
+  .lmctTextBlock {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .lmctTextLine1,
+  .lmctTextLine2 {
+    font-weight: 800;
+    font-size: clamp(8px, 2.4vw, 20px);
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+  @media (max-width: 520px) {
+    .lmctTextLine1,
+    .lmctTextLine2 {
+      font-size: clamp(11px, 3.6vw, 18px);
+    }
+  }
+  .lmctCountdownWrap {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1.4vw, 16px);
+    flex: 0 0 auto;
+  }
+  .lmctDigitGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .lmctDigitValue {
+    font-weight: 900;
+    font-size: clamp(20px, 5.8vw, 48px);
+    color: #fff;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+  .lmctDigitLabel {
+    font-weight: 700;
+    font-size: clamp(5px, 1.1vw, 9px);
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .lmctSeparator {
+    font-weight: 900;
+    font-size: clamp(14px, 4.2vw, 36px);
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1;
+    margin-top: clamp(-3px, -0.8vw, -8px);
+    animation: lmctColonBlink 1s ease-in-out infinite;
+  }
+  @keyframes lmctColonBlink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+  .lmctDigitFlip {
+    animation: lmctFlipIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes lmctFlipIn {
+    0% {
+      transform: translateY(-6px) scale(1.06);
+      opacity: 0.35;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+  .lmctBannerRoot.lmctUrgent .lmctDigitValue {
+    animation: lmctUrgentPulse 0.8s ease-in-out infinite;
+  }
+  @keyframes lmctUrgentPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+  }
+</style>
+<div class="lmctBannerRoot" id="lmctBannerRoot">
+  <div class="lmctBannerInner">
+    <div class="lmctLogoWrap">
+      <img src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="LMCT+" />
+    </div>
+    <!-- EDIT BANNER TEXT HERE -->
+    <div class="lmctTextBlock">
+      <div class="lmctTextLine1">HURRY!</div>
+      <div class="lmctTextLine2">GIVEAWAY ENDS IN:</div>
+    </div>
+    <div class="lmctCountdownWrap">
+      <div class="lmctDigitGroup">
+        <div class="lmctDigitValue" id="lmctHours">00</div>
+        <div class="lmctDigitLabel">Hours</div>
+      </div>
+      <div class="lmctSeparator">:</div>
+      <div class="lmctDigitGroup">
+        <div class="lmctDigitValue" id="lmctMins">00</div>
+        <div class="lmctDigitLabel">Mins</div>
+      </div>
+      <div class="lmctSeparator">:</div>
+      <div class="lmctDigitGroup">
+        <div class="lmctDigitValue" id="lmctSecs">00</div>
+        <div class="lmctDigitLabel">Secs</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  /* ==================================================
+   LMCT+ MASTER COUNTDOWN SETTINGS
+   CHANGE THE DATE HERE ONLY.
+   Both:
+   - Countdown Banner
+   - 3HR Timer
+   - Chekcout Timer
+   will automatically use this target.
+================================================== */
+  var LMCT_TARGET_DATE = "2026-12-17 20:00:00";
+  var LMCT_TIMEZONE = "Australia/Sydney";
+  (function () {
+    /*
+     * Prevent ClickFunnels from accidentally
+     * starting the timer twice.
+     */
+    if (window.LMCT_COUNTDOWN_RUNNING) {
+      return;
+    }
+    window.LMCT_COUNTDOWN_RUNNING = true;
+    /* ================================================
+     CONVERT AUSTRALIA/SYDNEY WALL CLOCK
+     TO REAL UTC TIMESTAMP
+  ================================================ */
+    function getTargetTimestamp(dateString, timeZone) {
+      var p = dateString.match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/);
+      if (!p) {
+        console.error("Invalid LMCT_TARGET_DATE");
+        return Date.now();
+      }
+      var year = +p[1];
+      var month = +p[2];
+      var day = +p[3];
+      var hour = +p[4];
+      var minute = +p[5];
+      var second = +p[6];
+      var guess = Date.UTC(year, month - 1, day, hour, minute, second);
+      function getParts(timestamp) {
+        var formatter = new Intl.DateTimeFormat("en-AU", {
+          timeZone: timeZone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23",
+        });
+        var parts = formatter.formatToParts(new Date(timestamp));
+        var result = {};
+        parts.forEach(function (part) {
+          if (part.type !== "literal") {
+            result[part.type] = Number(part.value);
+          }
+        });
+        return result;
+      }
+      /*
+       * Two passes help handle DST
+       * transitions correctly.
+       */
+      for (var i = 0; i < 2; i++) {
+        var actual = getParts(guess);
+        var actualAsUTC = Date.UTC(actual.year, actual.month - 1, actual.day, actual.hour, actual.minute, actual.second);
+        var desiredAsUTC = Date.UTC(year, month - 1, day, hour, minute, second);
+        guess += desiredAsUTC - actualAsUTC;
+      }
+      return guess;
+    }
+    var target = getTargetTimestamp(LMCT_TARGET_DATE, LMCT_TIMEZONE);
+    /* ================================================
+     HELPERS
+  ================================================ */
+    function pad(n) {
+      return n < 10 ? "0" + n : "" + n;
+    }
+    function flip(el) {
+      if (!el) {
+        return;
+      }
+      el.classList.remove("lmctDigitFlip");
+      void el.offsetWidth;
+      el.classList.add("lmctDigitFlip");
+    }
+    /*
+     * Previous banner values.
+     * Used only for flip animation.
+     */
+    var previousHours = "";
+    var previousMins = "";
+    var previousSecs = "";
+    /* ================================================
+     MASTER TICK
+     ONE countdown calculation updates everything.
+  ================================================ */
+    function tick() {
+      var remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      var hours = Math.floor(remaining / 3600);
+      var mins = Math.floor((remaining % 3600) / 60);
+      var secs = remaining % 60;
+      var hoursString = pad(hours);
+      var minsString = pad(mins);
+      var secsString = pad(secs);
+      /* ==============================================
+   EXTRA LMCT TIMER DISPLAYS
+   Any element using:
+   data-lmct-hours
+   data-lmct-minutes
+   data-lmct-seconds
+   will use this SAME countdown.
+============================================== */
+      document.querySelectorAll("[data-lmct-hours]").forEach(function (el) {
+        el.textContent = hoursString;
+      });
+      document.querySelectorAll("[data-lmct-minutes]").forEach(function (el) {
+        el.textContent = minsString;
+      });
+      document.querySelectorAll("[data-lmct-seconds]").forEach(function (el) {
+        el.textContent = secsString;
+      });
+      /* ==============================================
+       COUNTDOWN BANNER
+    ============================================== */
+      var bannerHours = document.getElementById("lmctHours");
+      var bannerMins = document.getElementById("lmctMins");
+      var bannerSecs = document.getElementById("lmctSecs");
+      var bannerRoot = document.getElementById("lmctBannerRoot");
+      if (bannerHours && hoursString !== previousHours) {
+        bannerHours.textContent = hoursString;
+        flip(bannerHours);
+        previousHours = hoursString;
+      }
+      if (bannerMins && minsString !== previousMins) {
+        bannerMins.textContent = minsString;
+        flip(bannerMins);
+        previousMins = minsString;
+      }
+      if (bannerSecs && secsString !== previousSecs) {
+        bannerSecs.textContent = secsString;
+        flip(bannerSecs);
+        previousSecs = secsString;
+      }
+      /* ==============================================
+       LMCT+ 3HR TIMER
+       NO countdown happens here.
+       It simply receives the SAME values.
+    ============================================== */
+      var timerHours = document.getElementById("lmct3hrHrs");
+      var timerMins = document.getElementById("lmct3hrMins");
+      var timerSecs = document.getElementById("lmct3hrSecs");
+      if (timerHours) {
+        timerHours.textContent = hoursString;
+      }
+      if (timerMins) {
+        timerMins.textContent = minsString;
+      }
+      if (timerSecs) {
+        timerSecs.textContent = secsString;
+      }
+      /* ==============================================
+       URGENCY STATE
+    ============================================== */
+      if (bannerRoot) {
+        if (hours === 0 && (mins > 0 || secs > 0)) {
+          bannerRoot.classList.add("lmctUrgent");
+        } else {
+          bannerRoot.classList.remove("lmctUrgent");
+        }
+      }
+    }
+    /*
+     * Initial render
+     */
+    tick();
+    /*
+     * ONLY timer interval on the page.
+     */
+    window.LMCT_COUNTDOWN_INTERVAL = setInterval(tick, 1000);
+  })();
+</script>

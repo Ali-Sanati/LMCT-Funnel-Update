@@ -1,0 +1,799 @@
+<script>
+      /** package selection script **/
+    $(function () {
+      	$('#tmp_oapap-21334-158').insertBefore('.elCreditCardForm');
+        var products_set = {
+			'entry': '5156210',
+          	'premium': '5156211',
+            'elite': '5156212',
+        };
+
+        $('[data-title*="css-order-"]').click(function (e) {
+          	 console.log("testing ali");
+            var $el = $(this);
+            $('.elOrderProductOptions .elOrderProductOptinProductName').hide();
+            var package = $el.attr('data-title').split('-').pop();
+            localStorage.setItem('gwy_package', package);
+            //var $line = $('[value="'+products_set[package]+'"]');
+            var $line = $('input[value="' + products_set[package] + '"]:not(#cfAR input)').first();
+            $line.click();
+            rebuildOrderSummary();
+            $line.parents('.elOrderProductOptinProductName').show();
+
+            if ($(e.target).hasClass('.elButton ')) {
+                $('[data-title*="open-popup"] a').click();
+            }
+        });
+
+    });
+</script>
+
+
+<!-- ============================================================
+     SECTION 05 — PHONE VALIDATION (intl-tel-input v29.1.2, AU)   [REQUIRED]
+     Replaces the v19 script. No CSS class names changed.
+     ============================================================ -->
+
+<!-- [VENDOR] intl-tel-input -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.1.2/dist/css/intlTelInput.min.css">
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.1.2/dist/js/intlTelInput.min.js"></script>
+
+<script>
+(function ($) {
+  'use strict';
+
+  /* ------------------------------------------------------------
+     CONFIG
+     ------------------------------------------------------------ */
+
+  var ITI_VERSION = '29.1.2';
+  var UTILS_URL   = 'https://cdn.jsdelivr.net/npm/intl-tel-input@' + ITI_VERSION + '/dist/js/utils.js';
+
+  var PHONE_SELECTOR  = 'input[name="phone"]';
+  var SUBMIT_SELECTOR = '[href="#submit-form"], [href="#submit-form-2step"], [href="#submit-form-2step-order"]';
+
+  var BLOCK_INVALID_SUBMIT = true;   /* stop the click when the number is invalid */
+  var SUBMIT_AS_E164       = true;   /* rewrite the field to +614xxxxxxxx just before submit */
+
+  /* Length alone cannot separate a mobile from a landline here, because both
+     are nine significant digits. Every Australian mobile in service is 04
+     followed by eight digits, and ACMA only allocates new mobile prefixes
+     inside that block, so this rule holds as new prefixes are released.
+     ACMA has reserved 05 as the overflow range for when 04 runs out, but
+     nothing has been issued in it. If that changes, add '5' below. */
+  var AU_MOBILE_ONLY    = true;
+  var AU_MOBILE_LEADING = '4';
+  var AU_MOBILE_RE      = new RegExp('^\\+61[' + AU_MOBILE_LEADING + ']\\d{8}$');
+  var AU_MOBILE_MSG     = 'Enter an Australian mobile number';
+
+  var OK_COLOUR  = '#4a8920';
+  var BAD_COLOUR = '#b91517';
+
+  /* ------------------------------------------------------------
+     STATE
+     ------------------------------------------------------------ */
+
+  var fields      = [];
+  var utilsLoaded = false;
+  var gateBound   = false;
+
+  /* ------------------------------------------------------------
+     HELPERS
+     ------------------------------------------------------------ */
+
+  function value(f) {
+    return (f.input.value || '').trim();
+  }
+
+  function isVisible(f) {
+    return !!(f.input.offsetWidth || f.input.offsetHeight || f.input.getClientRects().length);
+  }
+
+  function lengthValid(f) {
+    try { return f.iti.isValidNumber(); } catch (err) { return false; }
+  }
+
+  function mobileValid(f) {
+    if (!AU_MOBILE_ONLY) { return true; }
+    try { return AU_MOBILE_RE.test(f.iti.getNumber() || ''); } catch (err) { return false; }
+  }
+
+  function isValid(f) {
+    if (!utilsLoaded) { return true; }
+    return lengthValid(f) && mobileValid(f);
+  }
+
+  function messageFor(f) {
+    if (!value(f)) { return 'Please enter a number'; }
+
+    /* Correct length but wrong shape means a landline, a service number,
+       or filler like 555555555. */
+    if (lengthValid(f)) { return AU_MOBILE_MSG; }
+
+    var codes = window.intlTelInput.VALIDATION_ERROR || {};
+    var code;
+    try { code = f.iti.getValidationError(); } catch (err) { code = null; }
+    if (code === codes.INVALID_COUNTRY_CODE) { return AU_MOBILE_MSG; }
+    if (code === codes.TOO_SHORT)            { return 'Too short'; }
+    if (code === codes.TOO_LONG)             { return 'Too long'; }
+    return 'Invalid number';
+  }
+
+  function paintNeutral(f) {
+    f.$error.text('').addClass('hide').removeClass('errorMsg');
+    f.$valid.addClass('hide').removeClass('validMsg');
+    f.$input.css({ 'border-color': '', 'border-width': '' });
+  }
+
+  function paintValid(f) {
+    f.$error.text('').addClass('hide').removeClass('errorMsg');
+    f.$valid.removeClass('hide').addClass('validMsg');
+    f.$input.css({ 'border-color': OK_COLOUR, 'border-width': '3px' });
+  }
+
+  function paintInvalid(f) {
+    f.$valid.addClass('hide').removeClass('validMsg');
+    f.$error.text(messageFor(f)).removeClass('hide').addClass('errorMsg');
+    f.$input.css({ 'border-color': BAD_COLOUR, 'border-width': '3px' });
+  }
+
+  /* Empty returns true so CF1 handles its own required message.
+     Errors are only painted once the field has been left or a submit
+     was attempted, so the user is not shouted at mid typing. */
+  function evaluate(f, forceErrors) {
+    if (!value(f)) { paintNeutral(f); return true; }
+    if (isValid(f)) { paintValid(f); return true; }
+    if (forceErrors || f.touched) { f.touched = true; paintInvalid(f); }
+    else { paintNeutral(f); }
+    return false;
+  }
+
+  function firstInvalid() {
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!isVisible(f)) { continue; }
+      if (!value(f))     { continue; }
+      if (!isValid(f))   { return f; }
+    }
+    return null;
+  }
+
+  function writeE164() {
+    if (!SUBMIT_AS_E164 || !utilsLoaded) { return; }
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!value(f) || !isValid(f)) { continue; }
+      try {
+        var full = f.iti.getNumber();
+        if (full) { f.input.value = full; }
+      } catch (err) {}
+    }
+  }
+
+  /* ------------------------------------------------------------
+     SUBMIT GATE
+     CF1 submit buttons are anchors, so the disabled property does
+     nothing. Capture phase runs before the CF1 handlers, which lets
+     stopImmediatePropagation actually hold the click.
+     ------------------------------------------------------------ */
+
+  function onSubmitClick(e) {
+    var button = (e.target && e.target.closest) ? e.target.closest(SUBMIT_SELECTOR) : null;
+    if (!button) { return; }
+
+    var bad = firstInvalid();
+    if (!bad) { writeE164(); return; }
+    if (!BLOCK_INVALID_SUBMIT) { return; }
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    bad.touched = true;
+    paintInvalid(bad);
+    try { bad.input.focus(); } catch (err) {}
+  }
+
+  /* ------------------------------------------------------------
+     SETUP
+     ------------------------------------------------------------ */
+
+  function setup(input) {
+    if (window.intlTelInput.getInstance(input)) { return; }
+
+    var $input = $(input);
+
+    var iti = window.intlTelInput(input, {
+      initialCountry:          'au',
+      onlyCountries:           ['au'],
+      countrySelectorMode:     'OFF',
+      separateDialCode:        false,
+      numberDisplayFormat:     'NATIONAL',
+      allowedNumberTypes:      ['MOBILE'],
+      formatAsYouType:         true,
+      strictMode:              true,
+      strictRejectAnimation:   true,
+      placeholderNumberPolicy: 'AGGRESSIVE',
+      customPlaceholder: function (exampleNumber) {
+        return exampleNumber ? 'Number Here... ' + exampleNumber : 'Number Here...';
+      },
+      loadUtils: function () { return import(UTILS_URL); }
+    });
+
+    var $wrap  = $input.closest('.iti');
+    var isFirst = fields.length === 0;
+
+    var $valid = $('<div class="hide">\u2713 Valid</div>');
+    var $error = $('<div class="hide"></div>');
+    if (isFirst) {
+      $valid.attr('id', 'valid-msg');
+      $error.attr('id', 'error-msg');
+    }
+    $wrap.after($error);
+    $wrap.after($valid);
+
+    var f = {
+      input:  input,
+      $input: $input,
+      iti:    iti,
+      $valid: $valid,
+      $error: $error,
+      touched: false
+    };
+    fields.push(f);
+
+    $input.on('input change countrychange', function () { evaluate(f, false); });
+    $input.on('blur', function () { evaluate(f, true); });
+
+    /* Utils carry the validation rules and load after the page does.
+       Until then nothing is blocked, and every field is re checked
+       once they arrive so autofilled numbers get their tick. */
+    if (iti.promise && iti.promise.then) {
+      iti.promise.then(function () {
+        utilsLoaded = true;
+        for (var i = 0; i < fields.length; i++) {
+          if (value(fields[i])) { evaluate(fields[i], false); }
+        }
+      }, function () { utilsLoaded = false; });
+    }
+  }
+
+  function scan() {
+    if (!window.intlTelInput) { return; }
+    $(PHONE_SELECTOR).each(function () { setup(this); });
+    if (!gateBound && fields.length) {
+      document.addEventListener('click', onSubmitClick, true);
+      gateBound = true;
+    }
+  }
+
+  $(function () {
+    $('#valid-msg, #error-msg').remove();
+    scan();
+  });
+
+  window.addEventListener('load', scan);
+
+})(window.jQuery);
+</script>
+
+<style>
+  .iti { display: block !important; margin-top: 2em !important; }
+  [data-associated-to=".elS1Phone"] { top: -5.2em !important; }
+  .errorMsg { display: block !important; color: red;     position: absolute; }
+  .validMsg { display: block !important; color: #00c900; position: absolute; }
+</style>
+<!-- End of the Phone Validation Script -->
+
+<script>
+    //Referals code start
+    function getParameterByName(name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, '\\$&');
+        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    }
+
+    $(function () {
+        var giveaway_name = 'FX0122';
+        var main_url = 'https://lmctgiveaway.com/1971-fordxy ';
+
+        var ref_id = getParameterByName('ref_id');
+        localStorage.setItem('ref_id', ref_id);
+        $('input[data-custom-type="aff_id"]').prop('readonly', 'readonly');
+        var aff_url = localStorage.getItem('affurl' + giveaway_name);
+        var ref_id = localStorage.getItem('ref_id');
+        var aff_id = localStorage.getItem('aff_id' + giveaway_name);
+
+        if (!aff_url) {
+            var aff_string = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+
+            aff_url = main_url + '?ref_id=' + aff_string;
+            localStorage.setItem('affurl' + giveaway_name, aff_url);
+            localStorage.setItem('aff_id' + giveaway_name, aff_string);
+            $('input[data-custom-type="aff_id"]').val(aff_string);
+            $('input[data-custom-type="aff_url"]').val(aff_url);
+        }
+        if (aff_id) {
+            aff_url = main_url + '?ref_id=' + aff_id;
+            $('input[data-custom-type="aff_id"]').val(aff_id);
+            $('input[data-custom-type="aff_url"]').val(aff_url);
+            localStorage.setItem('affurl' + giveaway_name, aff_url);
+        }
+        if (ref_id) {
+            $('input[data-custom-type="ref_id"]').val(ref_id);
+        }
+    });
+    //Referals code END
+</script>
+
+<script>
+    // ** NOTE: THIS SECTION MUST BE INCLUDED, BUT DOES NOT ALWAYS
+    // ** REQUIRE MODIFICATION
+    // OPTIONAL CONFIGURATION //
+    CFPT = {};
+    CFPT.prodPrices = { //modify with your product IDs and prices
+        '1234567': 0, // key = product_id; value = true product price float
+        '7654321': 7.95
+    };
+    CFPT.freePriceDisplay = 'FREE'; //what to say for subtotal when price is $0.00
+    CFPT.orderTotalLabel = 'Order Total:'; //what to say for Order Total at the bottom
+    // END OPTIONAL CONFIGURATION //
+</script>
+
+<script>
+    /**************************
+    * Copyright 2019 CF Pro Tools, All Rights Reserved
+    * Do not share, or distribute this code without author's consent.
+    * This copyright notice must remain in place whenever using
+    * this code - DO NOT REMOVE
+    * Author: Jaime Smith
+    * Website: https://cfprotools.com
+    * Add-on: CF Order Summary
+    * Version: 2.0
+    * Last Updated: 10/28/2019
+    **************************/
+    var $summTemplate = null;
+
+    $(function () {
+        //set default value to kill bug in L&E JS
+        window.cfpe = window.cfpe || {};
+        window.cfpe.orderTotal = window.cfpe.orderTotal || 0;
+
+        window.cfptOrderTotal = null;
+
+        setSummaryTemplate();
+
+        $('#bump-offer').off();
+
+        rebuildOrderSummary();
+        $(document).on("change", '.qty_select, .o2step_step2 [name="purchase[product_id]"], [data-de-type="orpo"] [name="purchase[product_id]"], #bump-offer', function (ev) {
+
+            $('#bump-offer, [id*="bump_offer_"]').each(function () {
+                var bumpId = $(this).val();
+
+                if ($(this).is(':checked')) {
+                    $('#cfAR [name="purchase[product_ids][]"][value="' + bumpId + '"]').attr('checked', true);
+                } else {
+                    $('#cfAR [name="purchase[product_ids][]"][value="' + bumpId + '"]').attr('checked', false);
+                }
+            });
+            rebuildOrderSummary();
+        });
+        $(document).on('cfpt:cart-updated', function () {
+            rebuildOrderSummary();
+        });
+    });
+
+    function setSummaryTemplate() {
+        $('[data-de-type="ors"], .elOrderProductOptions:not(:has(input,select))').first().attr('data-title', 'cf-order-summary');
+
+        $summTemplate = $('[data-title="cf-order-summary"] .elOrderProductOptinProducts').first().clone();
+    }
+
+    function rebuildOrderSummary() {
+        var cfpt = window.CFPT || {};
+        var prodPrices = cfpt.prodPrices || {};
+        var freePriceDisplay = cfpt.freePriceDisplay || null;
+        var orderTotalLabel = cfpt.orderTotalLabel || null;
+        var prodSelParent = '[data-de-type="orpo"]';
+        var appendTo = '[data-title="cf-order-summary"] .elOrderProductOptions';
+
+        var cartMode = ($('.qty_select').length) ? true : false;
+
+        if ($('.o2step_wrapper').length > 0) {
+            prodSelParent = '.o2step_step2';
+            appendTo = '[data-title="cf-order-summary"]';
+        }
+
+        if (!$summTemplate) {
+            setSummaryTemplate();
+        }
+
+        $('[data-title="cf-order-summary"]').hide();
+        if ($('[data-title="cf-order-summary"] .qty-head').length == 0 && $('.qty_select').length > 0) {
+            if ($('table.elOrderProductOptions').length > 0) {
+                //this is the new way
+                $('[data-title="cf-order-summary"] .elOrderProductOptinItem').prepend('<span class="pull-left qty-head">Qty</span>');
+                appendTo = '[data-title="cf-order-summary"] tbody';
+            } else {
+                $('[data-title="cf-order-summary"] .elOrderProductOptinLabel .elOrderProductOptinItem').before('<div class="pull-left qty-head">Qty</div>');
+            }
+        }
+
+        var orderTotal = 0.00;
+        var orderCurrency = "AUD"; //default
+
+        $('[data-title="cf-order-summary"] .elOrderProductOptinProducts').remove();
+
+        window.cfptCartProds = {};
+        $('#cfAR [name="purchase[product_ids][]"]:checked').each(function () {
+            var prodId = $(this).val();
+
+            if (window.cfptCartProds.hasOwnProperty(prodId)) {
+                window.cfptCartProds[prodId].qty++;
+            } else {
+                window.cfptCartProds[prodId] = { qty: 1 };
+            }
+        });
+
+        //$('#cfAR [name="purchase[product_ids][]"]:checked').each(function () {
+        $.each(window.cfptCartProds, function (index, value) {
+            var qty = value.qty;
+            var prodId = index;
+
+            var $prodItem = $(prodSelParent + ' [name="' + prodId + '_qty"]');
+            if (!$prodItem.length) {
+                $prodItem = $(prodSelParent + ' [name="purchase[product_id]"][value="' + prodId + '"]');
+            }
+
+            var prodParent = $prodItem.parents('[data-cf-product-template]').first();
+            var prodDesc = prodParent.find('[data-cf-product-name]').html();
+            var prodPriceStr = prodParent.find('[data-cf-product-price]').html();
+            if (prodPrices.hasOwnProperty(prodId)) {
+                var prodPriceNum = prodPrices[prodId].toFixed(2);
+            } else {
+                var prodPriceNum = parseFloat(prodPriceStr.replace(/[^0-9\.]+/g, "")).toFixed(2);
+            }
+            var subTotal = qty * prodPriceNum;
+            var currency = prodParent.find('[data-cf-product-price]').attr("taxamo-currency");
+            orderCurrency = currency;
+
+            $currTemplate = $summTemplate.clone();
+            $currTemplate.attr('data-product_id', prodId);
+            $currTemplate.attr('data-quantity', qty);
+
+            var prodName = prodDesc;
+            if ($('.qty_select').length > 0) {
+                prodName = '<span class="prodQty">' + qty + '</span>' + prodDesc;
+            }
+            $currTemplate.find('.product-name').html(prodName);
+            if (freePriceDisplay && subTotal == 0) {
+                $currTemplate.find('.product-price').attr("taxamo-currency", currency).html(freePriceDisplay);
+                $currTemplate.attr('data-subtotal', freePriceDisplay);
+            } else {
+                var priceDisplay = subTotal.toLocaleString(undefined, { style: 'currency', currency: currency });
+                $currTemplate.find('.product-price').attr("taxamo-currency", currency).html(priceDisplay);
+                $currTemplate.attr('data-subtotal', priceDisplay);
+            }
+
+            $currTemplate.appendTo($(appendTo));
+
+            orderTotal += subTotal;
+        });
+
+        if (orderTotal) {
+            $ttlTemplate = $summTemplate.clone();
+
+            $ttlTemplate.addClass('cf-order-total-row').css({ 'border-top': '1px solid #DDD', 'margin-top': '.5em' });
+            $ttlTemplate.find('.product-name').html(orderTotalLabel);
+            $ttlTemplate.find('.product-price').attr("taxamo-currency", orderCurrency).html(orderTotal.toLocaleString(undefined, { style: 'currency', currency: orderCurrency }));
+            $ttlTemplate.appendTo($(appendTo));
+
+            $('[data-title="cf-order-summary"]').show();
+            window.cfptOrderTotal = orderTotal;
+        } else {
+            $('[data-title="cf-order-summary"]').hide();
+            window.cfptOrderTotal = null;
+        }
+    }
+</script>
+<style>
+    /* Custom CSS for CF Pro Tools cf-order-summary script
+     * Copyright 2017 CF Pro Tools, All Rights Reserved
+     * Do not share, or distribute this code without author's consent.
+     * Author: Jaime Smith
+     * Website: https://cfprotools.com
+     */
+
+    .cf-order-total-row {
+        border-top: 1px solid #DDD;
+        margin-top: .5em;
+    }
+
+    .cf-order-total-row .product-name {
+        font-weight: bold;
+    }
+
+    .cf-order-total-row .product-price {
+        font-weight: bold;
+    }
+
+    [data-title="cf-order-summary"] .qty-head {
+        display: inline-block;
+        font-weight: bold;
+        width: 3em;
+    }
+
+    .prodQty {
+        display: inline-block;
+        width: 3em;
+    }
+</style>
+
+
+<script>
+    /**************************
+    * Copyright 2018 CF Pro Tools, All Rights Reserved
+    * Do not share, or distribute this code without author's consent.
+    * This copyright notice must remain in place whenever using
+    * this code - DO NOT REMOVE
+    * Author: Jaime Smith
+    * Website: https://cfprotools.com
+    **************************/
+
+    $(function () {
+        window.cfptCurrency = 'AUD'; //set to whatever currency you process in
+
+        // set total on button click for OTO pages
+        $('[data-title*="cf-oto-cents-"]').on('click', function () {
+            var titleParts = $(this).attr('data-title').split(' ');
+            var total = null;
+            $.each(titleParts, function (index, value) {
+                if (value.indexOf('cf-oto-cents-') > -1) {
+                    total = value.split('-').pop();
+                    total = parseInt(total) / 100;
+                    return false; //break out of the loop
+                }
+            });
+
+            if (!isNaN(total)) {
+                window.cfptOrderTotal = total;
+                setLastTransLocalStorage();
+            }
+        });
+
+        function setLastTransLocalStorage() {
+            localStorage.setItem('cfptLastTransAmt', window.cfptOrderTotal);
+            localStorage.setItem('cfptLastTransPath', document.location.pathname);
+        }
+
+        // set localStorage vals on cfAR form submit
+        $('[href="#submit-form"], [href="#submit-form-2step-order"], [href*="#yes-link"]').on('click', function () {
+            if (window.cfptOrderTotal) {
+                setLastTransLocalStorage();
+            }
+        });
+
+        $('#cfAR').on('submit', function () {
+            if (window.cfptOrderTotal) {
+                setLastTransLocalStorage();
+            }
+        });
+
+        // handle grabbing totals from last trans and fire events
+        var cfptLastTransAmt = localStorage.getItem('cfptLastTransAmt');
+        var cfptLastTransPath = localStorage.getItem('cfptLastTransPath');
+        var cfptCurrPagePath = document.location.pathname;
+
+        // if the last path and the current path match
+        // this is a page reload, which would be a failure
+        // so remove the items to start fresh
+        if (cfptLastTransPath && cfptLastTransPath == cfptCurrPagePath) {
+            cfptLastTransAmt = null;
+            cfptLastTransPath = null;
+            clearLastTransLocalStorage();
+        }
+
+        // if we have an amount and we can convert that amount to a float
+        // store that float into the last transAmt var
+        if (cfptLastTransAmt) {
+            cfptLastTransAmt = parseFloat(cfptLastTransAmt);
+            if (!isNaN(cfptLastTransAmt)) {
+                firePurchaseEvents(cfptLastTransAmt);
+            }
+        }
+
+        function firePurchaseEvents(amt) {
+            if (typeof fbq != 'undefined') {
+                fireFBPurchaseEvent(amt);
+            }
+            clearLastTransLocalStorage();
+        }
+
+        function fireFBPurchaseEvent(amt) {
+            fbq('track', 'Purchase', { value: amt, currency: window.cfptCurrency });
+            console.log(amt);
+        }
+
+        function clearLastTransLocalStorage() {
+            localStorage.removeItem('cfptLastTransAmt');
+            localStorage.removeItem('cfptLastTransPath');
+        }
+    });
+</script>
+
+<!-- ===== APPLE PAY / ANDROID PAY RELOCATION INTO STEP 2 ===== -->
+<script>
+  (function () {
+    var applePaySelector = "#tmp_oapap-21334";
+    var step2CardFormSelector =
+      "#tmp_order2step-49594 .o2step_step2 .elCreditCardForm";
+
+    function moveApplePay() {
+      var $applePay = $(applePaySelector);
+      var $target = $(step2CardFormSelector);
+
+      if (!$applePay.length || !$target.length) return;
+
+      if ($target.next(".express-checkout-wrap").length) return;
+
+      var $wrap = $('<div class="express-checkout-wrap"></div>');
+
+      var $label = $(
+        '<div class="express-checkout-label"><span>OR EXPRESS CHECKOUT</span></div>'
+      );
+
+      $wrap.append($label);
+
+      $target.after($wrap);
+
+      $applePay.appendTo($wrap);
+    }
+
+    $(document).ready(function () {
+      moveApplePay();
+
+      $(document).on(
+        "click",
+        "#tmp_order2step-49594 .o2step_step1 a, #tmp_order2step-49594 .o2step_step1 button, #tmp_order2step-49594 .o2step_step1 input[type='submit']",
+        function () {
+          setTimeout(moveApplePay, 300);
+          setTimeout(moveApplePay, 800);
+          setTimeout(moveApplePay, 1500);
+        }
+      );
+    });
+  })();
+</script>
+
+<style>
+  .express-checkout-wrap {
+    margin: 20px 0 15px 0;
+    padding: 0 5px;
+  }
+
+  .express-checkout-label {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #888;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .express-checkout-label::before,
+  .express-checkout-label::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .express-checkout-label span {
+    padding: 0 12px;
+  }
+
+  .express-checkout-wrap #tmp_oapap-21334 {
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+
+  .express-checkout-wrap #payment-request-button {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+</style>
+<!-- ===== END APPLE PAY RELOCATION ===== -->
+
+
+<!-- ADDING UINIQUE ID TO THE FORM-->
+<script>
+(function () {
+    try {
+        const storageKey = 'lmct_unique_hash';
+        const fieldName = 'unique_hash';
+        const checkDelay = 1000; // milliseconds
+        const warnAfterChecks = 20;
+        let checks = 0;
+        let warned = false;
+
+        function createHash() {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                return window.crypto.randomUUID();
+            }
+            return (
+                Date.now().toString(36) +
+                '-' +
+                Math.random().toString(36).substring(2, 15) +
+                Math.random().toString(36).substring(2, 15)
+            );
+        }
+
+        // Get or create visitor hash. If storage is blocked the hash still links step 1 and the payment on this page.
+        let uniqueHash = null;
+        try {
+            uniqueHash = localStorage.getItem(storageKey);
+        } catch (error) {}
+        if (!uniqueHash) {
+            uniqueHash = createHash();
+            try {
+                localStorage.setItem(storageKey, uniqueHash);
+            } catch (error) {}
+        }
+
+        // Adds the input if it is missing and puts the hash back whenever the value is not the hash.
+        function ensureUniqueHashInput() {
+            try {
+                const form = document.getElementById('cfAR');
+                if (!form) {
+                    checks++;
+                    if (checks >= warnAfterChecks && !warned) {
+                        warned = true;
+                        console.warn('Unique hash: ClickFunnels form not found.');
+                    }
+                    return;
+                }
+                let input = form.querySelector('input[name="' + fieldName + '"]');
+                if (!input) {
+                    input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.id = fieldName;
+                    input.name = fieldName;
+                    input.setAttribute('data-cf-form-field', fieldName);
+                    form.appendChild(input);
+                }
+                // No data-param: on page ready ClickFunnels refills every input[data-param] from the URL or a cookie,
+                // and for this field that value is empty.
+                if (input.hasAttribute('data-param')) {
+                    input.removeAttribute('data-param');
+                }
+                if (input.value !== uniqueHash) {
+                    input.value = uniqueHash;
+                }
+                if (input.getAttribute('value') !== uniqueHash) {
+                    input.setAttribute('value', uniqueHash);
+                }
+            } catch (error) {
+                console.error('Unique hash input error:', error);
+            }
+        }
+
+        ensureUniqueHashInput();
+        document.addEventListener('DOMContentLoaded', ensureUniqueHashInput);
+        window.addEventListener('load', ensureUniqueHashInput);
+        // Capture phase runs before the ClickFunnels submit handlers read the form.
+        document.addEventListener('click', ensureUniqueHashInput, true);
+        document.addEventListener('submit', ensureUniqueHashInput, true);
+        // Apple Pay and Google Pay post the form without a click on the page, so keep checking.
+        setInterval(ensureUniqueHashInput, checkDelay);
+    } catch (error) {
+        // Prevent this script from affecting other page scripts
+        console.error('Unique hash script error:', error);
+    }
+})();
+</script>
+<!-- END OF FORM UNIQUE ID -->

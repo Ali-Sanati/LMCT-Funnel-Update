@@ -1,0 +1,150 @@
+<style>
+  .lmct-edwardstown,
+  .lmct-edwardstown * {
+    box-sizing: border-box;
+  }
+
+  .lmct-edwardstown {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #d3e7f0;
+    border-radius: 8px;
+    background: #e5f7ff;
+    color: #0b2c45;
+    font-family: Montserrat, Arial, sans-serif;
+    scroll-margin-top: 88px;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__bar {
+    margin: 0;
+    padding: 11px clamp(16px, 3vw, 24px);
+    background: #0a1c2c;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__body {
+    display: grid;
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    background: linear-gradient(110deg, #e5f7ff, #bde8fb);
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__copy {
+    align-self: center;
+    padding: clamp(20px, 3vw, 26px) clamp(16px, 3vw, 24px);
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__title {
+    margin: 0 0 7px;
+    color: #0a2a42;
+    font-size: clamp(24px, 3.45vw, 31px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__description {
+    max-width: 360px;
+    margin: 0 0 10px;
+    color: #183a50;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__address {
+    margin: 0 0 10px;
+    color: #0a2a42;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__directions {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid #2493c6;
+    border-radius: 5px;
+    background: #fff;
+    color: #075780;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__directions:hover {
+    background: #edfaff;
+    color: #063d5c;
+    text-decoration: none;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__directions:focus-visible {
+    outline: 2px solid #075780;
+    outline-offset: 3px;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__photo {
+    position: relative;
+    min-height: 210px;
+    margin: 0;
+    background: #c8e9f9;
+  }
+
+  .lmct-edwardstown .lmct-edwardstown__photo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  @media (max-width: 600px) {
+    .lmct-edwardstown .lmct-edwardstown__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lmct-edwardstown .lmct-edwardstown__photo {
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .lmct-edwardstown .lmct-edwardstown__directions {
+      min-height: 44px;
+    }
+  }
+</style>
+
+<section class="lmct-edwardstown" id="lmct-edwardstown" aria-labelledby="lmct-edwardstown-title">
+  <p class="lmct-edwardstown__bar">LMCT+ Petrol &middot; South Australia</p>
+
+  <div class="lmct-edwardstown__body">
+    <div class="lmct-edwardstown__copy">
+      <h2 class="lmct-edwardstown__title" id="lmct-edwardstown-title">Save on fuel in Edwardstown</h2>
+      <p class="lmct-edwardstown__description">Access member fuel pricing at LMCT+ Petrol with Everyday Saver.</p>
+      <address class="lmct-edwardstown__address">1112 South Road, Edwardstown SA 5039</address>
+      <a class="lmct-edwardstown__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.9924211%2C138.5744227" target="_blank" rel="noopener">
+        Get directions <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <figure class="lmct-edwardstown__photo">
+      <img
+        src="https://images.clickfunnels.com/7e/cc1decae3c4b3fbc732faba842ba1e/Sunny-LMCT-Gas-Station-Forecourt.png"
+        alt="LMCT+ Petrol station forecourt in Edwardstown"
+        loading="lazy"
+        decoding="async" />
+    </figure>
+  </div>
+</section>

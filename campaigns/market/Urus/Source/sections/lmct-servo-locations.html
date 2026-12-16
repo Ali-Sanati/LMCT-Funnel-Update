@@ -1,0 +1,614 @@
+<style>
+  #lmctLocations,
+  #lmctLocations * {
+    box-sizing: border-box;
+  }
+  #lmctLocations {
+    --navy: #05162a;
+    --blue: #51bcf4;
+    --lime: #a4e045;
+    font-family: Montserrat, Arial, sans-serif;
+    color: var(--navy);
+    padding: 32px 16px;
+    background: linear-gradient(180deg, #d9eeff, #fff);
+  }
+  #lmctLocations .lmctLocationContainer {
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+  #lmctLocations .lmctLocationHeader {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  #lmctLocations .lmctLocationLabel {
+    display: inline-block;
+    background: #d9edff;
+    color: #075d9c;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  #lmctLocations .lmctLocationHeading {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin: 12px 0;
+    text-transform: uppercase;
+  }
+  #lmctLocations .lmctLocationHeading span {
+    color: #087dc1;
+  }
+  #lmctLocations .lmctLocationIntro {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #40566b;
+  }
+  /* LOCATION GRID */
+  #lmctLocations .lmctLocationGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  #lmctLocations .lmctLocationCard {
+    --accent: var(--blue);
+    background: #fff;
+    border: 1px solid #dce7ef;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(5, 22, 42, 0.07);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+  #lmctLocations .lmctLocationMarket {
+    --accent: var(--lime);
+  }
+  #lmctLocations .lmctLocationStatus.lmctComingSoon {
+    background: #ffda91;
+  }
+  #lmctLocations .lmctUpcomingToggle {
+    display: none;
+  }
+  #lmctLocations .lmctUpcomingPanel,
+  #lmctLocations .lmctUpcomingCards {
+    display: contents;
+  }
+  @media (min-width: 768px) {
+    #lmctLocations .lmctLocationGrid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      /* Three gaps separate the three full cards and the half-card preview. */
+      grid-auto-columns: calc((100% - 48px) / 3.5);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+    }
+    #lmctLocations .lmctLocationCard {
+      scroll-snap-align: start;
+    }
+    #lmctLocations[data-initialized] .lmctLocationGrid {
+      scrollbar-width: thin;
+      scrollbar-color: #91abc0 transparent;
+      cursor: grab;
+      user-select: none;
+    }
+    #lmctLocations .lmctLocationGrid.is-dragging,
+    #lmctLocations .lmctLocationGrid.is-dragging * {
+      cursor: grabbing;
+    }
+    #lmctLocations .lmctLocationGrid.is-dragging {
+      scroll-snap-type: none;
+    }
+  }
+  /* IMAGE */
+  #lmctLocations .lmctLocationMedia {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--navy);
+  }
+  #lmctLocations .lmctLocationPhoto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  #lmctLocations .lmctLocationCard:hover .lmctLocationPhoto {
+    transform: scale(1.04);
+  }
+  #lmctLocations .lmctLocationMedia::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(5, 22, 42, 0.85), transparent 65%);
+    pointer-events: none;
+  }
+  #lmctLocations .lmctLocationLogo {
+    position: absolute;
+    z-index: 1;
+    bottom: 14px;
+    left: 16px;
+    width: 125px;
+    max-height: 36px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  #lmctLocations .lmctLocationStatus {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  /* CARD CONTENT */
+  #lmctLocations .lmctLocationBody {
+    padding: 16px;
+    border-top: 4px solid var(--accent);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  #lmctLocations .lmctLocationState {
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #63788c;
+    margin-bottom: 5px;
+  }
+  #lmctLocations .lmctLocationName {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  #lmctLocations .lmctLocationBenefit {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  #lmctLocations .lmctLocationAddress {
+    color: #526779;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+    flex: 1;
+  }
+  #lmctLocations .lmctLocationButton {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    color: #075d9c;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #lmctLocations .lmctLocationButton:hover {
+    color: var(--navy);
+  }
+  #lmctLocations .lmctLocationButton svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  /* FOOTER */
+  #lmctLocations .lmctAccessHeading {
+    margin: 24px 0 12px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  #lmctLocations .lmctAccessGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    gap: 6px;
+    margin: 0;
+    text-align: center;
+  }
+  #lmctLocations .lmctAccessGrid > div {
+    padding: 14px 8px;
+    border: 1px solid #d8e5f0;
+    border-radius: 8px;
+    background: #fff;
+  }
+  #lmctLocations .lmctAccessGrid dt {
+    color: #526779;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  #lmctLocations .lmctAccessGrid dd {
+    margin: 6px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  #lmctLocations .lmctLocationFooter {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #536b80;
+    line-height: 1.6;
+  }
+  /* MOBILE */
+  @media (max-width: 767px) {
+    #lmctLocations {
+      padding: 24px 12px;
+    }
+    #lmctLocations .lmctLocationGrid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    #lmctLocations .lmctLocationCard {
+      display: grid;
+      grid-template-columns: 40% 60%;
+    }
+    #lmctLocations .lmctLocationMedia {
+      aspect-ratio: auto;
+      min-height: 155px;
+    }
+    #lmctLocations .lmctLocationPhoto {
+      position: absolute;
+      inset: 0;
+    }
+    #lmctLocations .lmctLocationLogo {
+      width: 100px;
+      bottom: 10px;
+      left: 10px;
+    }
+    #lmctLocations .lmctLocationStatus {
+      font-size: 8px;
+      top: 8px;
+      left: 8px;
+    }
+    #lmctLocations .lmctLocationBody {
+      padding: 12px;
+      border-top: 0;
+      border-left: 3px solid var(--accent);
+    }
+    #lmctLocations .lmctLocationName {
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+    #lmctLocations .lmctLocationBenefit {
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    #lmctLocations .lmctLocationAddress {
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    #lmctLocations .lmctLocationIntro {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #lmctLocations * {
+      transition: none !important;
+    }
+  }
+  #lmctLocations a:focus-visible,
+  #lmctLocations button:focus-visible,
+  #lmctLocations .lmctLocationGrid:focus-visible {
+    outline: 3px solid #087dc1;
+    outline-offset: 2px;
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #lmctLocations .lmctLocationGrid {
+      grid-auto-columns: calc((100% - 32px) / 2.3);
+    }
+  }
+  @media (max-width: 767px) {
+    #lmctLocations .lmctLocationIntro {
+      font-size: 14px;
+    }
+    #lmctLocations .lmctLocationName {
+      font-size: 18px;
+    }
+    #lmctLocations .lmctLocationBenefit {
+      font-size: 12px;
+    }
+    #lmctLocations .lmctUpcomingToggle:not([hidden]) {
+      display: block;
+      min-height: 44px;
+      border: 1px solid #c8d9e5;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--navy);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #lmctLocations .lmctUpcomingPanel {
+      display: grid;
+      grid-template-rows: 1fr;
+      margin-top: -10px;
+    }
+    #lmctLocations .lmctUpcomingCards {
+      display: grid;
+      min-height: 0;
+      overflow: hidden;
+    }
+    #lmctLocations .lmctUpcomingCards > article {
+      margin-top: 10px;
+    }
+    #lmctLocations .lmctUpcomingToggle:not([hidden])[aria-expanded="false"] + .lmctUpcomingPanel {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #lmctLocations .lmctUpcomingToggle[data-interacted] + .lmctUpcomingPanel {
+      transition:
+        grid-template-rows 200ms cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 200ms ease-out,
+        visibility 200ms;
+    }
+    #lmctLocations .lmctLocationStatus {
+      font-size: 10px;
+    }
+  }
+</style>
+<section id="lmctLocations">
+  <div class="lmctLocationContainer">
+    <div class="lmctLocationHeader">
+      <!-- <span class="lmctLocationLabel"> INCLUDED WITH YOUR PACKAGE </span> -->
+      <h2 class="lmctLocationHeading">
+        BIG CHANCES.<br />
+        <span>EVERYDAY SAVINGS.</span>
+      </h2>
+      <p class="lmctLocationIntro">Every LMCT+ giveaway package unlocks access to wholesale fuel and members-only grocery pricing at participating LMCT+ locations.</p>
+    </div>
+    <div class="lmctLocationGrid" id="lmctLocationTrack" role="region" aria-label="LMCT+ locations" tabindex="0">
+      <!-- PRESTON PETROL -->
+      <article class="lmctLocationCard">
+        <div class="lmctLocationMedia">
+          <img class="lmctLocationPhoto" src="https://images.clickfunnels.com/42/42e157f7ff4414a2f039a6699f21b3/LMCTFUEL14_enhanced_16x9.png" alt="LMCT+ Petrol Preston station" loading="lazy" />
+          <span class="lmctLocationStatus"> Now Open </span>
+          <img class="lmctLocationLogo" src="https://lmctgiveaway.com/hosted/images/9d/e689b69ee84bdba5156761d85e6bf9/LMCT-PETROL-LOGO.svg" alt="LMCT+ Petrol" loading="lazy" />
+        </div>
+        <div class="lmctLocationBody">
+          <div class="lmctLocationState">Victoria · Petrol Station</div>
+          <h3 class="lmctLocationName">Preston</h3>
+          <div class="lmctLocationBenefit">Access wholesale fuel pricing</div>
+          <p class="lmctLocationAddress">
+            343–349 Plenty Road,<br />
+            Preston VIC 3072
+          </p>
+          <a class="lmctLocationButton" data-location="preston" href="https://www.google.com/maps/dir/?api=1&destination=-37.7407995%2C145.0096396" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s7-6.7 7-13a7 7 0 1 0-14 0c0 6.3 7 13 7 13Z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+            Get directions
+          </a>
+        </div>
+      </article>
+      <!-- DEER PARK MARKET -->
+      <article class="lmctLocationCard lmctLocationMarket">
+        <div class="lmctLocationMedia">
+          <img class="lmctLocationPhoto" src="https://images.clickfunnels.com/8c/0cb99970ec43a7a59c62c89a9105c8/LMCT-Market-optimized.jpg" alt="LMCT+ Market Deer Park supermarket" loading="lazy" />
+          <span class="lmctLocationStatus"> Now Open </span>
+          <img class="lmctLocationLogo" src="https://images.clickfunnels.com/50/58986c11bd45a4b3042ab4e7e787f9/lmct-white-logo.png" alt="LMCT+ Market" loading="lazy" />
+        </div>
+        <div class="lmctLocationBody">
+          <div class="lmctLocationState">Victoria · Market</div>
+          <h3 class="lmctLocationName">Deer Park</h3>
+          <div class="lmctLocationBenefit">Members-only grocery pricing</div>
+          <p class="lmctLocationAddress">
+            10/8 Hatchlands Dr,<br />
+            Deer Park VIC 3023
+          </p>
+          <a class="lmctLocationButton" data-location="deer_park" href="https://www.google.com/maps/dir/?api=1&destination=-37.7777577%2C144.7559559" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s7-6.7 7-13a7 7 0 1 0-14 0c0 6.3 7 13 7 13Z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+            Get directions
+          </a>
+        </div>
+      </article>
+      <!-- EDWARDSTOWN PETROL -->
+      <article class="lmctLocationCard">
+        <div class="lmctLocationMedia">
+          <img
+            class="lmctLocationPhoto"
+            src="https://images.clickfunnels.com/74/36a8cae43e4678ad590246f676a744/Sunny-MCT-Gas-Station-Forecourt.png"
+            alt="LMCT+ Petrol Edwardstown station"
+            loading="lazy" />
+          <span class="lmctLocationStatus"> Now Open </span>
+          <img class="lmctLocationLogo" src="https://lmctgiveaway.com/hosted/images/9d/e689b69ee84bdba5156761d85e6bf9/LMCT-PETROL-LOGO.svg" alt="LMCT+ Petrol" loading="lazy" />
+        </div>
+        <div class="lmctLocationBody">
+          <div class="lmctLocationState">South Australia · Petrol Station</div>
+          <h3 class="lmctLocationName">Edwardstown</h3>
+          <div class="lmctLocationBenefit">Access wholesale fuel pricing</div>
+          <p class="lmctLocationAddress">
+            1112 South Road, corner of Daws Rd,<br />
+            Edwardstown SA 5039
+          </p>
+          <a class="lmctLocationButton" data-location="edwardstown" href="https://www.google.com/maps/dir/?api=1&destination=-34.9924211%2C138.5744227" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s7-6.7 7-13a7 7 0 1 0-14 0c0 6.3 7 13 7 13Z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+            Get directions
+          </a>
+        </div>
+      </article>
+      <button class="lmctUpcomingToggle" type="button" aria-expanded="false" aria-controls="lmctUpcomingLocations" hidden>Show 2 coming soon</button>
+      <div class="lmctUpcomingPanel" id="lmctUpcomingLocations">
+        <div class="lmctUpcomingCards">
+          <article class="lmctLocationCard lmctLocationMarket" id="lmctEdensorPark">
+            <div class="lmctLocationMedia">
+              <img
+                class="lmctLocationPhoto"
+                src="https://images.clickfunnels.com/12/6a25e22b1749caba9e7bc64d83f1a2/LMCT-Market-storefront-under-construction.jpg"
+                alt="Edensor Park market storefront under construction"
+                loading="lazy" />
+              <span class="lmctLocationStatus lmctComingSoon">Coming soon</span>
+              <img class="lmctLocationLogo" src="https://images.clickfunnels.com/50/58986c11bd45a4b3042ab4e7e787f9/lmct-white-logo.png" alt="LMCT+ Market" loading="lazy" />
+            </div>
+            <div class="lmctLocationBody">
+              <div class="lmctLocationState">New South Wales · Market</div>
+              <h3 class="lmctLocationName">Edensor Park</h3>
+              <div class="lmctLocationBenefit">Sydney · LMCT+ Market</div>
+              <p class="lmctLocationAddress">697 Smithfield Road,<br />Edensor Park NSW 2176<br />Opening date to be announced.</p>
+            </div>
+          </article>
+          <article class="lmctLocationCard" id="lmctUpperCoomera">
+            <div class="lmctLocationMedia">
+              <img
+                class="lmctLocationPhoto"
+                src="https://images.clickfunnels.com/1e/0501f2c6814bd2af4a9c8a9e36b969/Location-2-Under-Construction-1.jpg"
+                alt="Upper Coomera petrol station under construction"
+                loading="lazy" />
+              <span class="lmctLocationStatus lmctComingSoon">Coming soon</span>
+              <img class="lmctLocationLogo" src="https://lmctgiveaway.com/hosted/images/9d/e689b69ee84bdba5156761d85e6bf9/LMCT-PETROL-LOGO.svg" alt="LMCT+ Petrol" loading="lazy" />
+            </div>
+            <div class="lmctLocationBody">
+              <div class="lmctLocationState">Queensland · Petrol Station</div>
+              <h3 class="lmctLocationName">Upper Coomera</h3>
+              <div class="lmctLocationBenefit">Gold Coast · LMCT+ Petrol</div>
+              <p class="lmctLocationAddress">Upper Coomera QLD 4209<br />Street address and opening date to be announced.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <h3 class="lmctAccessHeading">How long can you access these benefits?</h3>
+    <dl class="lmctAccessGrid">
+      <div>
+        <dt>Entry</dt>
+        <dd>2 Days</dd>
+      </div>
+      <div>
+        <dt>Bronze</dt>
+        <dd>1 Week</dd>
+      </div>
+      <div>
+        <dt>Silver</dt>
+        <dd>1 Month</dd>
+      </div>
+      <div>
+        <dt>Gold</dt>
+        <dd>6 Months</dd>
+      </div>
+      <div>
+        <dt>Platinum</dt>
+        <dd>12 Months</dd>
+      </div>
+    </dl>
+    <div class="lmctLocationFooter">
+      Access duration depends on your selected package. Participating locations and
+      <a href="https://lmctplus.com/terms-and-conditions" target="_blank" rel="noopener noreferrer"> terms and conditions </a>
+      apply.
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    "use strict";
+    const root = document.getElementById("lmctLocations");
+    if (!root || root.dataset.initialized) return;
+    root.dataset.initialized = "true";
+    const trackElement = root.querySelector(".lmctLocationGrid");
+    const upcomingToggle = root.querySelector(".lmctUpcomingToggle");
+    upcomingToggle.addEventListener("click", () => {
+      upcomingToggle.dataset.interacted = "true";
+      const expanded = upcomingToggle.getAttribute("aria-expanded") === "true";
+      upcomingToggle.setAttribute("aria-expanded", String(!expanded));
+      upcomingToggle.textContent = expanded ? "Show 2 coming soon" : "Hide coming soon locations";
+    });
+    upcomingToggle.hidden = false;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    let drag = null;
+    let suppressClick = false;
+    trackElement.addEventListener("pointerdown", (event) => {
+      suppressClick = false;
+      if (!desktop.matches || event.pointerType !== "mouse" || event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX, left: trackElement.scrollLeft };
+      // Capture on the original target so an ordinary click still activates its link.
+      event.target.setPointerCapture(event.pointerId);
+    });
+    trackElement.addEventListener("dragstart", (event) => {
+      if (drag) event.preventDefault();
+    });
+    trackElement.addEventListener("pointermove", (event) => {
+      if (drag?.id !== event.pointerId) return;
+      const distance = event.clientX - drag.x;
+      if (!suppressClick && Math.abs(distance) < 5) return;
+      suppressClick = true;
+      trackElement.classList.add("is-dragging");
+      trackElement.scrollLeft = drag.left - distance;
+    });
+    function finishDrag(event) {
+      if (drag?.id !== event.pointerId) return;
+      drag = null;
+      trackElement.classList.remove("is-dragging");
+    }
+    trackElement.addEventListener("pointerup", finishDrag);
+    trackElement.addEventListener("pointercancel", finishDrag);
+    trackElement.addEventListener("lostpointercapture", finishDrag);
+    trackElement.addEventListener(
+      "click",
+      (event) => {
+        if (suppressClick && event.detail > 0) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          suppressClick = false;
+        }
+      },
+      true,
+    );
+    function track(eventName, properties) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...properties,
+      });
+    }
+    root.querySelectorAll("[data-location]").forEach((button) => {
+      button.addEventListener("click", function () {
+        track("lmct_location_directions_click", {
+          location: this.dataset.location,
+          component: "permanent_locations_banner",
+        });
+      });
+    });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            track("lmct_locations_banner_view", {
+              component: "permanent_locations_banner",
+            });
+            observer.disconnect();
+          }
+        },
+        {
+          threshold: 0.3,
+        },
+      );
+      observer.observe(root);
+    }
+  })();
+</script>

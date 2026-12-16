@@ -1,0 +1,1095 @@
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap");
+
+  .lmct-mo,
+  .lmct-mo * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    vertical-align: baseline;
+  }
+
+  .lmct-mo {
+    --mo-ink: #07172c;
+    --mo-blue: #0476c4;
+    --mo-sky: #0c9ffd;
+    --mo-ice: #3fb8ff;
+    --mo-gold: #f5b721;
+    --mo-muted: #587089;
+    --mo-line: rgba(12, 159, 253, 0.18);
+    --mo-shadow: 0 18px 42px rgba(7, 23, 44, 0.11);
+    position: relative;
+    overflow: hidden;
+    padding: 18px 16px 28px;
+    font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    color: var(--mo-ink);
+    background:
+      linear-gradient(135deg, rgba(12, 159, 253, 0.12), transparent 34%),
+      linear-gradient(315deg, rgba(245, 183, 33, 0.1), transparent 28%),
+      linear-gradient(180deg, #f5fbff 0%, #ffffff 46%, #f4f9ff 100%);
+  }
+
+  .lmct-mo__shell {
+    width: min(1160px, 100%);
+    margin: 0 auto;
+  }
+
+  .lmct-mo__timeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .lmct-mo__step {
+    position: relative;
+    min-width: 0;
+    padding: 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--mo-line);
+    box-shadow: 0 12px 28px rgba(7, 23, 44, 0.06);
+    animation: lmct-mo-rise-in 0.58s cubic-bezier(0.2, 0.9, 0.3, 1.24) both;
+  }
+
+  .lmct-mo__step:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .lmct-mo__step:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .lmct-mo__stepNum {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--mo-blue), var(--mo-sky));
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 10px 20px rgba(12, 159, 253, 0.2);
+  }
+
+  .lmct-mo__step h3 {
+    margin: 0;
+    color: var(--mo-ink);
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .lmct-mo__step p {
+    margin: 7px 0 0;
+    color: var(--mo-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .lmct-mo__proofBand {
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 22px;
+    background:
+      linear-gradient(90deg, rgba(5, 22, 42, 0.96), rgba(7, 49, 90, 0.96)),
+      #05162a;
+    box-shadow: var(--mo-shadow);
+    color: #ffffff;
+    animation: lmct-mo-card-in 0.68s ease-out 0.1s both;
+  }
+
+  .lmct-mo__proofHead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 16px;
+  }
+
+  .lmct-mo__sectionLabel {
+    margin: 0 0 8px;
+    color: var(--mo-ice);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .lmct-mo__sectionTitle {
+    margin: 0;
+    color: currentColor;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.03;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .lmct-mo__sectionTitle span {
+    color: var(--mo-sky);
+  }
+
+  .lmct-mo__proofNote {
+    max-width: 340px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .lmct-mo__proofGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .lmct-mo__proofItem {
+    min-width: 0;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .lmct-mo__stat-animate {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lmct-mo--stats-ready .lmct-mo__stat-animate {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .lmct-mo--stats-ready .lmct-mo__stat-animate.lmct-mo__stat-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .lmct-mo__proofNumber {
+    display: block;
+    color: #ffffff;
+    font-size: 42px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.95;
+    letter-spacing: 0;
+  }
+
+  .lmct-mo__proofItem span:not(.lmct-mo__proofNumber) {
+    display: block;
+    margin-top: 8px;
+    color: var(--mo-ice);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .lmct-mo__proofItem p {
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .lmct-mo__valueStage {
+    margin-top: 22px;
+    padding: 24px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid var(--mo-line);
+    box-shadow: var(--mo-shadow);
+    animation: lmct-mo-card-in 0.68s ease-out 0.18s both;
+  }
+
+  .lmct-mo__valueGrid {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .lmct-mo__appVisual {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 18px;
+    background:
+      linear-gradient(135deg, rgba(5, 22, 42, 0.98), rgba(4, 118, 196, 0.88)),
+      #05162a;
+  }
+
+  .lmct-mo__appVisual::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(63, 184, 255, 0.18);
+    border-radius: 18px;
+  }
+
+  .lmct-mo__phone {
+    position: relative;
+    z-index: 2;
+    width: min(286px, 72%);
+    filter: drop-shadow(0 30px 48px rgba(0, 0, 0, 0.48));
+    animation: lmct-mo-float 6s ease-in-out infinite;
+  }
+
+  .lmct-mo__phone img {
+    display: block;
+    width: 100%;
+    transform: scale(0.9);
+    height: auto;
+  }
+
+  .lmct-mo__floatChip {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 210px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: var(--mo-ink);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
+  }
+
+  .lmct-mo__floatChip svg {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    color: var(--mo-sky);
+  }
+
+  .lmct-mo__floatChip small {
+    display: block;
+    color: #7890a8;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .lmct-mo__floatChip b {
+    display: block;
+    margin-top: 2px;
+    color: var(--mo-ink);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+
+  .lmct-mo__floatChip--top {
+    top: 40px;
+    left: 30px;
+  }
+
+  .lmct-mo__floatChip--bottom {
+    right: 28px;
+    bottom: 46px;
+  }
+
+  .lmct-mo__valueContent {
+    min-width: 0;
+  }
+
+  .lmct-mo__valueContent .lmct-mo__sectionTitle {
+    color: var(--mo-ink);
+    max-width: 600px;
+  }
+
+  .lmct-mo__valueLead {
+    max-width: 62ch;
+    margin: 14px 0 0;
+    color: #465d75;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .lmct-mo__benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lmct-mo__benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #f3faff 0%, #ffffff 100%);
+    border: 1px solid rgba(12, 159, 253, 0.13);
+  }
+
+  .lmct-mo__benefitIcon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--mo-blue), var(--mo-sky));
+    color: #ffffff;
+    box-shadow: 0 10px 18px rgba(12, 159, 253, 0.18);
+  }
+
+  .lmct-mo__benefitIcon--gold {
+    background: linear-gradient(135deg, #d4941a, var(--mo-gold));
+    box-shadow: 0 10px 18px rgba(245, 183, 33, 0.22);
+  }
+
+  .lmct-mo__benefitIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .lmct-mo__benefit b {
+    display: block;
+    color: var(--mo-ink);
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .lmct-mo__benefitText {
+    min-width: 0;
+  }
+
+  .lmct-mo__benefitText span:not(.lmct-mo__inlineCount) {
+    display: block;
+    margin-top: 4px;
+    color: var(--mo-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-transform: none;
+  }
+
+  .lmct-mo__inlineCount {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lmct-mo__partnerBar {
+    margin-top: 22px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f6fbff;
+    border: 1px solid rgba(12, 159, 253, 0.14);
+  }
+
+  .lmct-mo__partnerHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px 0;
+  }
+
+  .lmct-mo__partnerHead b {
+    color: var(--mo-ink);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .lmct-mo__partnerHead span {
+    color: var(--mo-blue);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .lmct-mo__marquee {
+    display: flex;
+    width: max-content;
+    padding: 14px 0 16px;
+    animation: lmct-mo-marquee 38s linear 2s infinite;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 8%,
+      #000 92%,
+      transparent 100%
+    );
+  }
+
+  .lmct-mo__marqueeHalf {
+    display: flex;
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .lmct-mo__logoTile {
+    display: flex;
+    width: 148px;
+    height: 58px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: #0a1f3a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 22px rgba(7, 23, 44, 0.12);
+  }
+
+  .lmct-mo__logoTile img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    opacity: 0.9;
+  }
+
+  @keyframes lmct-mo-card-in {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes lmct-mo-rise-in {
+    0% {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-2px) scale(1.01);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes lmct-mo-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes lmct-mo-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 1040px) {
+    .lmct-mo__valueGrid {
+      grid-template-columns: 1fr;
+    }
+
+    .lmct-mo__proofHead {
+      grid-template-columns: 1fr;
+    }
+
+    .lmct-mo__proofNote {
+      max-width: 680px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .lmct-mo {
+      padding: 18px 12px 26px;
+    }
+
+    .lmct-mo__timeline,
+    .lmct-mo__proofGrid,
+    .lmct-mo__benefits {
+      grid-template-columns: 1fr;
+    }
+
+    .lmct-mo__proofBand,
+    .lmct-mo__valueStage {
+      border-radius: 18px;
+    }
+
+    .lmct-mo__valueStage {
+      padding: 18px;
+    }
+
+    .lmct-mo__sectionTitle {
+      font-size: 28px;
+      line-height: 1.06;
+    }
+
+    .lmct-mo__proofBand {
+      padding: 18px;
+    }
+
+    .lmct-mo__proofNumber {
+      font-size: 36px;
+    }
+
+    .lmct-mo__appVisual {
+      min-height: 330px;
+    }
+
+    .lmct-mo__phone {
+      width: min(240px, 74%);
+    }
+
+    .lmct-mo__floatChip {
+      display: none;
+    }
+
+    .lmct-mo__partnerHead {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .lmct-mo__sectionTitle {
+      font-size: 25px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lmct-mo *,
+    .lmct-mo *::before,
+    .lmct-mo *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .lmct-mo__stat-animate {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<div class="lmct-mo" id="lmct-mo-sections">
+  <div class="lmct-mo__shell">
+    <section class="lmct-mo__timeline" aria-label="How the offer works">
+      <article class="lmct-mo__step">
+        <span class="lmct-mo__stepNum">01</span>
+        <h3>Claim the rate</h3>
+        <p>Lock in the 3-month intro membership at $2.50 per week.</p>
+      </article>
+      <article class="lmct-mo__step">
+        <span class="lmct-mo__stepNum">02</span>
+        <h3>Use the access</h3>
+        <p>Shop member deals, track entries, and stay inside the LMCT+ app.</p>
+      </article>
+      <article class="lmct-mo__step">
+        <span class="lmct-mo__stepNum">03</span>
+        <h3>Keep the value</h3>
+        <p>
+          Stretch the membership across partner offers, giveaways, and savings.
+        </p>
+      </article>
+    </section>
+
+    <section class="lmct-mo__proofBand" aria-label="LMCT+ member proof">
+      <div class="lmct-mo__proofHead">
+        <div>
+          <p class="lmct-mo__sectionLabel">Member proof</p>
+          <h2 class="lmct-mo__sectionTitle">
+            A community with <span>real momentum</span>
+          </h2>
+        </div>
+        <p class="lmct-mo__proofNote">
+          The offer sits inside an established LMCT+ ecosystem, not a one-off
+          discount page.
+        </p>
+      </div>
+
+      <div class="lmct-mo__proofGrid">
+        <article class="lmct-mo__proofItem lmct-mo__stat-animate">
+          <span
+            class="lmct-mo__proofNumber"
+            data-target="817"
+            data-prefix=""
+            data-suffix="+"
+            data-final="817+"
+            >817+</span
+          >
+          <span>Giveaway winners</span>
+          <p>Members already on the winner board across LMCT+ campaigns.</p>
+        </article>
+        <article class="lmct-mo__proofItem lmct-mo__stat-animate">
+          <span
+            class="lmct-mo__proofNumber"
+            data-target="150"
+            data-prefix="$"
+            data-suffix="M+"
+            data-final="$150M+"
+            >$150M+</span
+          >
+          <span>Given away</span>
+          <p>A proven platform that has delivered serious value at scale.</p>
+        </article>
+        <article class="lmct-mo__proofItem lmct-mo__stat-animate">
+          <span
+            class="lmct-mo__proofNumber"
+            data-target="41"
+            data-prefix=""
+            data-suffix=""
+            data-final="41"
+            >41</span
+          >
+          <span>Millionaires made</span>
+          <p>Life-changing outcomes that keep the bigger story credible.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lmct-mo__valueStage" aria-label="LMCT+ member value">
+      <div class="lmct-mo__valueGrid">
+        <div class="lmct-mo__appVisual" aria-hidden="true">
+          <div class="lmct-mo__floatChip lmct-mo__floatChip--top">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 2 15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z"></path>
+            </svg>
+            <span>
+              <small>Entry tracking</small>
+              <b>Live in the app</b>
+            </span>
+          </div>
+          <div class="lmct-mo__floatChip lmct-mo__floatChip--bottom">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20.59 13.41 12 22l-9-9V4a1 1 0 0 1 1-1h9l8.59 8.59a2 2 0 0 1 0 2.82z"
+              ></path>
+            </svg>
+            <span>
+              <small>Member perks</small>
+              <b>2,000+ partners</b>
+            </span>
+          </div>
+          <div class="lmct-mo__phone">
+            <img
+              src="../assets/membership-oto/lmct-app-phone.png"
+              alt="LMCT+ App on iPhone"
+            />
+          </div>
+        </div>
+
+        <div class="lmct-mo__valueContent">
+          <p class="lmct-mo__sectionLabel">Everyday value</p>
+          <h2 class="lmct-mo__sectionTitle">
+            Your membership, <span>working in your pocket</span>
+          </h2>
+          <p class="lmct-mo__valueLead">
+            LMCT+ is built to be useful between draw nights too. The membership
+            gives you app access, partner offers, and ongoing ways to make the
+            intro rate feel easy to justify.
+          </p>
+
+          <ul class="lmct-mo__benefits">
+            <li class="lmct-mo__benefit lmct-mo__stat-animate">
+              <span class="lmct-mo__benefitIcon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.59 13.41 12 22l-9-9V4a1 1 0 0 1 1-1h9l8.59 8.59a2 2 0 0 1 0 2.82z"
+                  ></path>
+                  <circle
+                    cx="7.5"
+                    cy="7.5"
+                    r="1.5"
+                    fill="currentColor"
+                  ></circle>
+                </svg>
+              </span>
+              <span class="lmct-mo__benefitText">
+                <b>
+                  <span
+                    class="lmct-mo__inlineCount"
+                    data-target="2000"
+                    data-prefix=""
+                    data-suffix="+"
+                    data-final="2,000+"
+                    >2,000+</span
+                  >
+                  Australian partners
+                </b>
+                <span>Member deals across a broad local partner network.</span>
+              </span>
+            </li>
+            <li class="lmct-mo__benefit lmct-mo__stat-animate">
+              <span class="lmct-mo__benefitIcon lmct-mo__benefitIcon--gold">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 1v22"></path>
+                  <path
+                    d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                  ></path>
+                </svg>
+              </span>
+              <span class="lmct-mo__benefitText">
+                <b>
+                  <span
+                    class="lmct-mo__inlineCount"
+                    data-target="1000"
+                    data-prefix="$"
+                    data-suffix="s"
+                    data-final="$1000s"
+                    data-grouping="false"
+                    >$1000s</span
+                  >
+                  in savings
+                </b>
+                <span
+                  >Potential savings that can keep paying back each week.</span
+                >
+              </span>
+            </li>
+            <li class="lmct-mo__benefit lmct-mo__stat-animate">
+              <span class="lmct-mo__benefitIcon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 7h16"></path>
+                  <path d="M6 7V5h12v2"></path>
+                  <path d="M5 7v12h14V7"></path>
+                  <path d="M9 11h6"></path>
+                  <path d="M9 15h6"></path>
+                </svg>
+              </span>
+              <span class="lmct-mo__benefitText">
+                <b>
+                  <span
+                    class="lmct-mo__inlineCount"
+                    data-target="1700"
+                    data-prefix=""
+                    data-suffix="+"
+                    data-final="1,700+"
+                    >1,700+</span
+                  >
+                  stores
+                </b>
+                <span
+                  >Enough redemption locations to feel practical, not
+                  theoretical.</span
+                >
+              </span>
+            </li>
+            <li class="lmct-mo__benefit">
+              <span class="lmct-mo__benefitIcon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 8h13l3 4v6h-3"></path>
+                  <path d="M3 8v10h10"></path>
+                  <circle cx="7" cy="18" r="2"></circle>
+                  <circle cx="17" cy="18" r="2"></circle>
+                </svg>
+              </span>
+              <span class="lmct-mo__benefitText">
+                <b>App-first member access</b>
+                <span>Deals, entries, and LMCT+ perks live close at hand.</span>
+              </span>
+            </li>
+          </ul>
+
+          <div class="lmct-mo__partnerBar" aria-label="Example partner brands">
+            <div class="lmct-mo__partnerHead">
+              <b>Member network</b>
+              <span>2,000+ Australian partners</span>
+            </div>
+            <div class="lmct-mo__marquee">
+              <div class="lmct-mo__marqueeHalf">
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-ultratune.png"
+                    alt="UltraTune"
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-lotus.png"
+                    alt="Lotus Caravans"
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-adore.png"
+                    alt="Adore Beauty"
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-betta.png"
+                    alt="Betta"
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-flipside.png"
+                    alt="Flipside"
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-sxhibition.png"
+                    alt="SXhibition"
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-brand-7.png"
+                    alt="Partner brand"
+                  />
+                </div>
+              </div>
+              <div class="lmct-mo__marqueeHalf" aria-hidden="true">
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-ultratune.png"
+                    alt=""
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-lotus.png"
+                    alt=""
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-adore.png"
+                    alt=""
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-betta.png"
+                    alt=""
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-flipside.png"
+                    alt=""
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-sxhibition.png"
+                    alt=""
+                  />
+                </div>
+                <div class="lmct-mo__logoTile">
+                  <img
+                    src="../assets/membership-oto/partner-brand-7.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("lmct-mo-sections");
+    if (!root) return;
+
+    var prefersReducedMotion = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false;
+
+    function formatStatValue(el, value) {
+      var useGrouping = el.getAttribute("data-grouping") !== "false";
+      return useGrouping ? value.toLocaleString() : String(value);
+    }
+
+    function getFinalStatText(el) {
+      var finalText = el.getAttribute("data-final");
+      var target = parseInt(el.getAttribute("data-target"), 10) || 0;
+      var prefix = el.getAttribute("data-prefix") || "";
+      var suffix = el.getAttribute("data-suffix") || "";
+
+      return finalText || prefix + formatStatValue(el, target) + suffix;
+    }
+
+    function countUpStat(el) {
+      if (el.getAttribute("data-animated") === "true") return;
+      el.setAttribute("data-animated", "true");
+
+      if (prefersReducedMotion) {
+        el.textContent = getFinalStatText(el);
+        return;
+      }
+
+      var target = parseInt(el.getAttribute("data-target"), 10) || 0;
+      var prefix = el.getAttribute("data-prefix") || "";
+      var suffix = el.getAttribute("data-suffix") || "";
+      var duration = 1800;
+      var startTime = null;
+
+      function easeOutQuart(t) {
+        return 1 - Math.pow(1 - t, 4);
+      }
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+
+        var progress = Math.min((timestamp - startTime) / duration, 1);
+        var currentValue = Math.floor(easeOutQuart(progress) * target);
+
+        el.textContent = prefix + formatStatValue(el, currentValue) + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+          return;
+        }
+
+        el.textContent = getFinalStatText(el);
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function triggerStatGroup(group) {
+      if (!group || group.getAttribute("data-stats-triggered") === "true") {
+        return;
+      }
+
+      group.setAttribute("data-stats-triggered", "true");
+
+      var items = group.querySelectorAll(".lmct-mo__stat-animate");
+      items.forEach(function (item, index) {
+        setTimeout(function () {
+          item.classList.add("lmct-mo__stat-visible");
+
+          var number = item.querySelector("[data-target]");
+          if (number) countUpStat(number);
+        }, index * 180);
+      });
+    }
+
+    root.classList.add("lmct-mo--stats-ready");
+
+    var groups = root.querySelectorAll(
+      ".lmct-mo__proofGrid, .lmct-mo__benefits",
+    );
+
+    if (!groups.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      groups.forEach(triggerStatGroup);
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+
+          triggerStatGroup(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    groups.forEach(function (group) {
+      observer.observe(group);
+    });
+
+    setTimeout(function () {
+      groups.forEach(function (group) {
+        if (group.getAttribute("data-stats-triggered") === "true") return;
+
+        var rect = group.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          triggerStatGroup(group);
+        }
+      });
+    }, 600);
+  })();
+</script>

@@ -1,0 +1,173 @@
+<!-- CD COPY CF1 -->
+<style>
+  .cdCopyLmctWrap {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+  }
+  .cdCopyLmctText {
+    font-size: clamp(14px, 1.8vw, 16px);
+    font-weight: 500;
+    line-height: 1.7;
+    color: #333;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    margin: 0;
+  }
+  .cdCopyLmctText + .cdCopyLmctText {
+    margin-top: 14px;
+  }
+  /* ===== Read More / Read Less ===== */
+  .cdCopyLmctMore {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.45s ease;
+  }
+  .cdCopyLmctMore.cdCopyLmctMoreOpen {
+    max-height: 2000px;
+    /* large enough to fit all hidden content */
+    opacity: 1;
+  }
+  .cdCopyLmctMore .cdCopyLmctText:first-child {
+    margin-top: 14px;
+  }
+  /* Fade-out gradient overlay when collapsed */
+  .cdCopyLmctFade {
+    position: relative;
+    height: 70px;
+    margin-top: -70px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 35%, rgba(255, 255, 255, 1) 100%);
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .cdCopyLmctFade.cdCopyLmctFadeHidden {
+    opacity: 0;
+  }
+  /* Button */
+  .cdCopyLmctBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 12px 28px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    background: transparent;
+    border: 2px solid #1a1a1a;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .cdCopyLmctBtn:hover {
+    background: #1a1a1a;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  }
+  .cdCopyLmctBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  .cdCopyLmctBtn:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 3px;
+  }
+  /* Arrow icon inside the button */
+  .cdCopyLmctBtnIcon {
+    display: inline-block;
+    transition: transform 0.35s ease;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .cdCopyLmctBtnIcon.cdCopyLmctBtnIconRotated {
+    transform: rotate(180deg);
+  }
+  /* Responsive tweak */
+  @media (max-width: 600px) {
+    .cdCopyLmctBtn {
+      width: 100%;
+      justify-content: center;
+      padding: 13px 20px;
+      font-size: 13px;
+    }
+  }
+</style>
+<div class="cdCopyLmctWrap" id="cdCopyLmctWrap">
+  <!-- ===== Always-visible paragraphs ===== -->
+  <p class="cdCopyLmctText">I'M GIVING AWAY MY PERSONAL LAMBORGHINI URUS PERFORMANTE! 🏎️🔥</p>
+  <p class="cdCopyLmctText">
+    I've owned some pretty insane cars over the years, but I can honestly say this is hands down one of my favourite cars I've ever owned. Whenever I'm back in Australia, this is my daily driver.
+    Doesn't matter what else I've got sitting in the garage, I always find myself grabbing the keys to the Urus. I absolutely love this thing.
+  </p>
+  <p class="cdCopyLmctText">
+    When I ordered it, I went completely overboard with the options. Pretty much every box you could tick, I ticked. I wanted the best of everything, and I didn't hold back. I can comfortably say this
+    is one of the highest-specced Lamborghini Urus Performantes in the country. It's an absolute weapon and anyone who knows me knows how much I love this car.
+  </p>
+  <!-- ===== Hidden paragraphs (revealed on "Read more") ===== -->
+  <div class="cdCopyLmctMore" id="cdCopyLmctMore">
+    <p class="cdCopyLmctText">
+      This isn't some car I've gone out and bought for a giveaway. This is my actual personal car, specced by me, driven by me, and now I'm handing the keys over to one of you.
+    </p>
+    <p class="cdCopyLmctText">
+      Under the bonnet it's packing a 4.0L twin-turbo V8 pushing out 666 horsepower (490kW) and 850Nm of torque. It'll do 0 to 100km/h in just 3.3 seconds and has a top speed of 306km/h. All-wheel
+      drive, an 8-speed gearbox, carbon fibre everywhere and a factory titanium sports exhaust. For something this big, it's ridiculous how well it drives.
+    </p>
+    <p class="cdCopyLmctText">Good luck, legends. This one's going to hurt to give away! 😂</p>
+  </div>
+  <!-- Gradient fade (visible only when collapsed) -->
+  <div class="cdCopyLmctFade" id="cdCopyLmctFade" aria-hidden="true"></div>
+  <!-- Toggle button -->
+  <button type="button" class="cdCopyLmctBtn" id="cdCopyLmctBtn" aria-expanded="false" aria-controls="cdCopyLmctMore">
+    <span id="cdCopyLmctBtnLabel">Read more</span>
+    <span class="cdCopyLmctBtnIcon" id="cdCopyLmctBtnIcon" aria-hidden="true">▼</span>
+  </button>
+</div>
+<script>
+  (function () {
+    const wrap = document.getElementById("cdCopyLmctWrap");
+    const more = document.getElementById("cdCopyLmctMore");
+    const fade = document.getElementById("cdCopyLmctFade");
+    const btn = document.getElementById("cdCopyLmctBtn");
+    const btnLabel = document.getElementById("cdCopyLmctBtnLabel");
+    const btnIcon = document.getElementById("cdCopyLmctBtnIcon");
+    let isExpanded = false;
+    function setExpanded(expanded) {
+      isExpanded = expanded;
+      // Toggle classes
+      more.classList.toggle("cdCopyLmctMoreOpen", expanded);
+      fade.classList.toggle("cdCopyLmctFadeHidden", expanded);
+      btnIcon.classList.toggle("cdCopyLmctBtnIconRotated", expanded);
+      // Update text & accessibility attributes
+      btnLabel.textContent = expanded ? "Read less" : "Read more";
+      btn.setAttribute("aria-expanded", String(expanded));
+      // Optional: scroll the button into view when collapsing
+      // (so the user isn't left stranded far down the page)
+      if (!expanded && btn.getBoundingClientRect().top < 0) {
+        btn.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+    btn.addEventListener("click", () => {
+      setExpanded(!isExpanded);
+    });
+    // Keyboard accessibility: Enter/Space already handled by <button>,
+    // but we add Escape-to-collapse for convenience.
+    wrap.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isExpanded) {
+        setExpanded(false);
+        btn.focus();
+      }
+    });
+  })();
+</script>
