@@ -1,0 +1,300 @@
+<!-- LMCT+ PACKAGE SELECTOR | ClickFunnels 1 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" />
+<style>
+  .lmctCashPackages,
+  .lmctCashPackages * {
+    box-sizing: border-box;
+  }
+  .lmctCashPackages {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 6px 8px 9px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 16px;
+    font-family: Montserrat, Arial, sans-serif;
+  }
+  .lmctCashPackages a.lmctCashPackage.elButton {
+    --ink: #061b35;
+    position: relative;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    width: 100% !important;
+    min-height: 136px;
+    margin: 0 !important;
+    padding: 20px 21px 20px 22px !important;
+    border: 1px solid var(--stroke) !important;
+    border-bottom: 6px solid var(--edge) !important;
+    border-radius: 4px !important;
+    color: var(--ink) !important;
+    background: var(--paint) !important;
+    box-shadow:
+      0 2px 5px rgba(0, 0, 0, 0.23),
+      inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    font-family: Montserrat, Arial, sans-serif !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    white-space: normal !important;
+    cursor: pointer;
+    transition:
+      filter 0.16s ease,
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lmctCashPackages a.lmctCashPackage:hover {
+    filter: brightness(1.035);
+    transform: translateY(-2px);
+    box-shadow:
+      0 4px 9px rgba(0, 0, 0, 0.25),
+      inset 0 1px 1px rgba(255, 255, 255, 0.55) !important;
+  }
+  .lmctCashPackages a.lmctCashPackage:active {
+    transform: translateY(2px);
+  }
+  .lmctCashPackages a.lmctCashPackage:focus-visible {
+    outline: 3px solid #0878ed;
+    outline-offset: 3px;
+  }
+  .lmctCashPackages .lmctCashPackage--entry {
+    --paint: linear-gradient(144deg, #a7d3fb 0%, #b4dcfa 48%, #8cc2f1 100%);
+    --stroke: #36b4f4;
+    --edge: #05305a;
+  }
+  .lmctCashPackages .lmctCashPackage--silver {
+    --paint: linear-gradient(135deg, #b4c1d2 0%, #e6edf8 24%, #a6b2c5 56%, #dce5f3 88%, #c5cfdf 100%);
+    --stroke: #cbd4e3;
+    --edge: #45494d;
+    --ink: #152335 !important;
+  }
+  .lmctCashPackages .lmctCashPackage--gold {
+    --paint: linear-gradient(135deg, #fff6a7 0%, #ffe785 24%, #efaa00 49%, #ffe77e 73%, #fff7a8 100%);
+    --stroke: #ffcb6b;
+    --edge: #713b00;
+    --ink: #392300 !important;
+  }
+  .lmctCashPackages .lmctCashPackage--platinum {
+    --paint: linear-gradient(139deg, #dcffda 0%, #b8ffb4 28%, #38f33b 62%, #d4ffd0 100%);
+    --stroke: #8af095;
+    --edge: #21c957;
+    --ink: #003d20 !important;
+  }
+  .lmctCashPackages .lmctCashCopy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+  }
+  .lmctCashPackages .lmctCashHeading {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 7px;
+    font-size: clamp(16px, 2.12vw, 25px);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .lmctCashPackages .lmctCashMark {
+    width: 31px;
+    height: 24px;
+    flex: 0 0 31px;
+    object-fit: contain;
+    filter: brightness(0);
+  }
+  .lmctCashPackages .lmctCashName {
+    color: #050708;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .lmctCashPackages .lmctCashAccess {
+    font-weight: 500;
+    font-size: 0.88em;
+    opacity: 0.82;
+  }
+  .lmctCashPackages .lmctCashEntries {
+    font-size: clamp(15px, 1.91vw, 23px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .lmctCashPackages .lmctCashAction {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+  }
+  .lmctCashPackages .lmctCashPrice {
+    font-size: clamp(21px, 2.2vw, 27px);
+    line-height: 1.1;
+    font-weight: 900;
+    white-space: nowrap;
+    letter-spacing: -0.4px;
+  }
+  .lmctCashPackages .lmctCashCart {
+    display: block;
+    width: 64px;
+    height: 45px;
+    overflow: visible;
+  }
+  @media (max-width: 950px) {
+    .lmctCashPackages a.lmctCashPackage.elButton {
+      min-height: 110px;
+      padding: 14px 13px !important;
+      gap: 7px;
+    }
+    .lmctCashPackages .lmctCashHeading {
+      gap: 5px;
+    }
+    .lmctCashPackages .lmctCashMark {
+      width: 24px;
+      height: 19px;
+      flex-basis: 24px;
+    }
+    .lmctCashPackages .lmctCashCart {
+      width: 53px;
+      height: 37px;
+    }
+    .lmctCashPackages .lmctCashCopy {
+      gap: 13px;
+    }
+  }
+  @media (max-width: 760px) {
+    .lmctCashPackages {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 4px;
+    }
+    .lmctCashPackages a.lmctCashPackage.elButton {
+      min-height: 102px;
+      padding: 14px 13px !important;
+    }
+    .lmctCashPackages .lmctCashHeading {
+      font-size: clamp(16px, 4.1vw, 23px);
+    }
+    .lmctCashPackages .lmctCashEntries {
+      font-size: clamp(14px, 3.6vw, 21px);
+    }
+    .lmctCashPackages .lmctCashPrice {
+      font-size: clamp(20px, 5vw, 25px);
+    }
+    .lmctCashPackages .lmctCashCopy {
+      gap: 11px;
+    }
+  }
+  @media (max-width: 350px) {
+    .lmctCashPackages a.lmctCashPackage.elButton {
+      padding: 11px 9px !important;
+      gap: 5px;
+    }
+    .lmctCashPackages .lmctCashHeading {
+      font-size: 14px;
+      gap: 4px;
+    }
+    .lmctCashPackages .lmctCashMark {
+      width: 19px;
+      flex-basis: 19px;
+    }
+    .lmctCashPackages .lmctCashCart {
+      width: 45px;
+      height: 32px;
+    }
+    .lmctCashPackages .lmctCashPrice {
+      font-size: 19px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lmctCashPackages a.lmctCashPackage {
+      transition: none;
+    }
+    .lmctCashPackages a.lmctCashPackage:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="lmctCashPackages">
+  <a class="elButton gold elIMG ximg lmctCashPackage lmctCashPackage--entry" data-title="css-order-basic" href="#open-popup">
+    <span class="lmctCashCopy">
+      <span class="lmctCashHeading">
+        <img class="lmctCashMark" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmctCashName">ENTRY</span>
+        <span class="lmctCashAccess">LMCT+ Access</span>
+      </span>
+      <span class="lmctCashEntries">3 Free &#36;100,000 Cash Entries</span>
+    </span>
+    <span class="lmctCashAction">
+      <span class="lmctCashPrice">$10.00</span>
+      <svg class="lmctCashCart" viewBox="0 0 68 48" aria-hidden="true" fill="currentColor">
+        <path d="M10 15h6v7h7v6h-7v7h-6v-7H3v-6h7z" />
+        <path d="M25 3h6l3 8h31l-5 16a3 3 0 0 1-3 2H40l-2 4h23v5H37a5 5 0 0 1-4-7l2-5-7-18h-3a2.5 2.5 0 1 1 0-5z" />
+        <circle cx="39" cy="43" r="4" />
+        <circle cx="58" cy="43" r="4" />
+      </svg>
+    </span>
+  </a>
+  <a class="elButton gold elIMG ximg lmctCashPackage lmctCashPackage--silver" data-title="css-order-silver" href="#open-popup">
+    <span class="lmctCashCopy">
+      <span class="lmctCashHeading">
+        <img class="lmctCashMark" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmctCashName">SILVER</span>
+        <span class="lmctCashAccess">LMCT+ Access</span>
+      </span>
+      <span class="lmctCashEntries">30 Free &#36;100,000 Cash Entries</span>
+    </span>
+    <span class="lmctCashAction">
+      <span class="lmctCashPrice">$30.00</span>
+      <svg class="lmctCashCart" viewBox="0 0 68 48" aria-hidden="true" fill="currentColor">
+        <path d="M10 15h6v7h7v6h-7v7h-6v-7H3v-6h7z" />
+        <path d="M25 3h6l3 8h31l-5 16a3 3 0 0 1-3 2H40l-2 4h23v5H37a5 5 0 0 1-4-7l2-5-7-18h-3a2.5 2.5 0 1 1 0-5z" />
+        <circle cx="39" cy="43" r="4" />
+        <circle cx="58" cy="43" r="4" />
+      </svg>
+    </span>
+  </a>
+  <a class="elButton gold elIMG ximg lmctCashPackage lmctCashPackage--gold" data-title="css-order-gold" href="#open-popup">
+    <span class="lmctCashCopy">
+      <span class="lmctCashHeading">
+        <img class="lmctCashMark" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmctCashName">GOLD</span>
+        <span class="lmctCashAccess">LMCT+ Access</span>
+      </span>
+      <span class="lmctCashEntries">150 Free &#36;100,000 Cash Entries</span>
+    </span>
+    <span class="lmctCashAction">
+      <span class="lmctCashPrice">$50.00</span>
+      <svg class="lmctCashCart" viewBox="0 0 68 48" aria-hidden="true" fill="currentColor">
+        <path d="M10 15h6v7h7v6h-7v7h-6v-7H3v-6h7z" />
+        <path d="M25 3h6l3 8h31l-5 16a3 3 0 0 1-3 2H40l-2 4h23v5H37a5 5 0 0 1-4-7l2-5-7-18h-3a2.5 2.5 0 1 1 0-5z" />
+        <circle cx="39" cy="43" r="4" />
+        <circle cx="58" cy="43" r="4" />
+      </svg>
+    </span>
+  </a>
+  <a class="elButton gold elIMG ximg lmctCashPackage lmctCashPackage--platinum" data-title="css-order-platinum" href="#open-popup">
+    <span class="lmctCashCopy">
+      <span class="lmctCashHeading">
+        <img class="lmctCashMark" src="https://images.clickfunnels.com/c4/269d96f2134bfaafe914ba39e9906b/lmct_icon_White.png" alt="" />
+        <span class="lmctCashName">PLATINUM</span>
+        <span class="lmctCashAccess">LMCT+ Access</span>
+      </span>
+      <span class="lmctCashEntries">500 Free &#36;100,000 Cash Entries</span>
+    </span>
+    <span class="lmctCashAction">
+      <span class="lmctCashPrice">$90.00</span>
+      <svg class="lmctCashCart" viewBox="0 0 68 48" aria-hidden="true" fill="currentColor">
+        <path d="M10 15h6v7h7v6h-7v7h-6v-7H3v-6h7z" />
+        <path d="M25 3h6l3 8h31l-5 16a3 3 0 0 1-3 2H40l-2 4h23v5H37a5 5 0 0 1-4-7l2-5-7-18h-3a2.5 2.5 0 1 1 0-5z" />
+        <circle cx="39" cy="43" r="4" />
+        <circle cx="58" cy="43" r="4" />
+      </svg>
+    </span>
+  </a>
+</div>

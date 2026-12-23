@@ -1,0 +1,250 @@
+<!-- LMCT+ FAQ for a ClickFunnels Classic Custom JS/HTML element.
+     Paste the entire block and select Regular HTML/JS Code.
+-->
+
+<section id="faq" class="lmct-faq" aria-labelledby="lmct-faq-title">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,800;1,900&display=swap");
+
+    .lmct-faq {
+      --lime: #bdff36;
+      --blue: #129efb;
+      --ink: #091934;
+      --grey: #465872;
+      --pale: #f3f7fd;
+      container: lmct-faq / inline-size;
+      width: 100%;
+      min-width: 0;
+      padding: clamp(48px, 6vw, 94px) 0;
+      background: var(--pale);
+      color: var(--ink);
+      font:
+        400 16px/1.55 Montserrat,
+        Arial,
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .lmct-faq *,
+    .lmct-faq *::before,
+    .lmct-faq *::after {
+      box-sizing: border-box;
+    }
+    .lmct-faq :focus-visible {
+      outline: 3px solid #29aaff;
+      outline-offset: 4px;
+    }
+    .lmct-faq .lmct-faq-wrap {
+      margin: auto;
+      width: min(88%, 850px);
+    }
+
+    /* Heading with the slanted blue stripes */
+    .lmct-faq h2 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(9px, 2.2cqw, 22px);
+      margin: 0 0 32px;
+      font-family: Montserrat, Arial, sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.09;
+      letter-spacing: -0.012em;
+      white-space: nowrap;
+      font-size: clamp(20px, 7cqw, 54px);
+    }
+    .lmct-faq h2::before,
+    .lmct-faq h2::after {
+      content: "";
+      flex: 0 0 clamp(14px, 4cqw, 28px);
+      height: 0.57em;
+      transform: skew(-15deg);
+      background: repeating-linear-gradient(90deg, var(--blue) 0 6px, transparent 6px 10px);
+      mask-image: linear-gradient(90deg, #0003, #000);
+    }
+    .lmct-faq h2::after {
+      rotate: 180deg;
+    }
+
+    /* Accordion */
+    .lmct-faq details {
+      border-bottom: 1px solid #cdd9e7;
+    }
+    .lmct-faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 23px 0;
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: clamp(16px, 2.4cqw, 18px);
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .lmct-faq summary::-webkit-details-marker {
+      display: none;
+    }
+    .lmct-faq summary::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      flex: none;
+      transition: transform 0.2s;
+      background:
+        linear-gradient(currentColor, currentColor) center/2px 100% no-repeat,
+        linear-gradient(currentColor, currentColor) center/100% 2px no-repeat;
+    }
+    .lmct-faq details[open] summary::after {
+      transform: rotate(45deg);
+    }
+    .lmct-faq details[open] > *:not(summary) {
+      animation: lmct-faq-rise 0.32s both;
+    }
+    .lmct-faq details p {
+      margin: 0;
+      padding: 0 4% 24px 0;
+      color: var(--grey);
+      font: inherit;
+    }
+    .lmct-faq details p a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @keyframes lmct-faq-rise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+    }
+
+    /* Enter now button */
+    .lmct-faq .lmct-faq-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+      width: fit-content;
+      min-width: min(230px, 100%);
+      height: 60px;
+      margin: 38px auto 0;
+      padding: 0 34px;
+      border-radius: 10px;
+      color: #061425;
+      background: var(--lime);
+      box-shadow: 0 5px 26px #a5ff1f14;
+      font-weight: 800;
+      font-family: inherit;
+      font-size: 18px;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        transform 0.24s,
+        background 0.2s,
+        box-shadow 0.25s;
+    }
+    .lmct-faq .lmct-faq-cta:hover {
+      transform: translateY(-3px);
+      background: #d0ff65;
+      box-shadow: 0 6px 34px #a5ff1f38;
+    }
+    .lmct-faq .lmct-faq-cta:active {
+      transform: scale(0.97);
+    }
+    .lmct-faq .lmct-faq-cta svg {
+      width: 1.35em;
+      height: 1.35em;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2.1;
+      transform: rotate(-14deg);
+    }
+
+    @container lmct-faq (max-width: 700px) {
+      .lmct-faq .lmct-faq-wrap {
+        width: 90%;
+      }
+      .lmct-faq h2::before,
+      .lmct-faq h2::after {
+        background: repeating-linear-gradient(90deg, var(--blue) 0 4px, transparent 4px 7px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lmct-faq *,
+      .lmct-faq *::before,
+      .lmct-faq *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <div class="lmct-faq-wrap">
+    <h2 id="lmct-faq-title">Got Questions?</h2>
+
+    <details>
+      <summary>How do I enter the giveaway?</summary>
+      <p>Choose a one-off package. On purchase, Entry gives you 2 entries, Premium gives you 10 and Elite gives you 30. They go directly into the Lamborghini Urus or $300,000 draw.</p>
+    </details>
+    <details>
+      <summary>Do I have to choose the car or cash now?</summary>
+      <p>No. The first prize winner chooses between Adrian’s Lamborghini and A$300,000 cash. The preview switch at the top of the page just changes the image.</p>
+    </details>
+    <details>
+      <summary>When do entries close?</summary>
+      <p>Entries close on 17 December 2026 at 8:00 pm AEDT. The draw is scheduled for 8:30 pm AEDT that evening.</p>
+    </details>
+    <details>
+      <summary>Does my package renew?</summary>
+      <p>No. You pay once and access ends after 3 days for Entry, 10 days for Premium or 21 days for Elite. There is no recurring charge for these packages.</p>
+    </details>
+    <details>
+      <summary>Are tokens the same as entries?</summary>
+      <p>
+        No. Your featured draw entries come with the package. You earn tokens separately for every 50 litres of fuel or A$20 spent at the petrol shop or market during your access period. Each
+        qualifying purchase earns 1 token with Entry, 5 with Premium or 15 with Elite.
+      </p>
+    </details>
+    <details>
+      <summary>Where can I check eligibility?</summary>
+      <p>
+        South Australia is excluded from this featured draw. Check LMCT+’s <a href="https://lmctplus.com/terms-and-conditions/" target="_blank" rel="noopener">terms and conditions</a> for
+        eligibility and promotion rules.
+      </p>
+    </details>
+
+    <a class="lmct-faq-cta" href="#packages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6zM15 5v2m0 4v2m0 4v2" /></svg>
+      <span>Enter now</span>
+    </a>
+  </div>
+  <script>
+    (() => {
+      const section = document.currentScript?.closest(".lmct-faq") || document.getElementById("faq");
+      const cta = section?.querySelector(".lmct-faq-cta");
+      if (!cta || cta.hasAttribute("data-lmct-faq-ready")) return;
+      cta.setAttribute("data-lmct-faq-ready", "");
+
+      cta.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (document.getElementById("packages")) return;
+
+        const row = document.querySelector('[data-title="1-Both-Packages-Section"]');
+        if (!row) return;
+        event.preventDefault();
+        row.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+</section>
