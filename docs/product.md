@@ -44,10 +44,10 @@ LMCT+ styling uses Barlow Semi Condensed for bold italic uppercase headings, Jos
 
 ## Evidence on Hand
 
-- `LMCT_business_knowledge_audit.md` contains the audited brand and background reference.
+- The [LMCT+ knowledge index](lmct-business-knowledge-updated.md) links to the business audit and brand references.
 - `Petrol3/` and `Petrol2/` contain earlier South Australia and petrol funnel implementations, including hosted Edwardstown station imagery and native checkout mounting patterns.
 - `assets/FuelSaver/imgi_8_phone.d557c9c5b0bd5530581d.png` is an app reference that includes unrelated values and promotions; it must be captioned so those are not presented as this package's benefits.
-- Approved logo sources are listed in the audit. No confirmed testimonial, savings amount, winner count, prize imagery, fuel price or final checkout destination is available for this campaign.
+- Logo sources are listed in the [LMCT+ asset register](lmct-assets.md#lmct-logos). No confirmed testimonial, savings amount, winner count, prize imagery, fuel price or final checkout destination is available for this campaign.
 
 ## Product Principles
 

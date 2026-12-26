@@ -1,0 +1,1344 @@
+<!-- LMCT+ package benefits for a ClickFunnels Classic Custom JS/HTML element.
+     Paste the entire block and select Regular HTML/JS Code.
+-->
+<section class="pb" id="benefits" aria-labelledby="pb-title">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,800;1,900&display=swap");
+
+    .pb {
+      --ink: #0a1f44;
+      --blue: #1d6fe0;
+      --sky: #e6f0ff;
+      --line: #cfdff5;
+      --grey: #465872;
+      --lime: #bdff36;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      container: lmct-benefits / inline-size;
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      color: var(--ink);
+      font:
+        400 16px/1.55 Montserrat,
+        Arial,
+        sans-serif;
+      padding: 50px 0;
+      /* background: #d7eeed; */
+      background-image: linear-gradient(180deg, #c2e5e3, #e9f6f5 42%, #d7eeed 62%, #ffffff);
+    }
+    .pb::before,
+    .pb::after {
+      content: "";
+      position: absolute;
+      inset-inline: -12%;
+      z-index: -1;
+      pointer-events: none;
+      animation: pb-backdrop-drift 20s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .pb::before {
+      top: -5%;
+      height: min(85%, 1200px);
+      background:
+        radial-gradient(ellipse at 10% 18%, #1292fb73, transparent 48%), radial-gradient(ellipse at 88% 52%, #8adef787, transparent 46%),
+        radial-gradient(ellipse at 48% 10%, #ffffffb3, transparent 48%);
+    }
+    .pb::after {
+      bottom: -4%;
+      height: min(58%, 950px);
+      /* background: radial-gradient(ellipse at 10% 83%, #4996f292, transparent 62%), radial-gradient(ellipse at 90% 78%, #72b9fa9c, transparent 64%); */
+      animation-direction: alternate-reverse;
+    }
+    @keyframes pb-backdrop-drift {
+      from {
+        transform: translate3d(5%, 0, 0);
+      }
+      to {
+        transform: translate3d(-5%, 7%, 0);
+      }
+    }
+    .pb *,
+    .pb *::before,
+    .pb *::after {
+      box-sizing: border-box;
+    }
+    .pb h2,
+    .pb h3,
+    .pb p,
+    .pb ul {
+      margin: 0;
+      padding: 0;
+    }
+    .pb ul {
+      list-style: none;
+    }
+    .pb :where(p) {
+      font-size: inherit;
+    }
+    .pb :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+    .pb-wrap {
+      width: min(92%, 1260px);
+      margin-inline: auto;
+    }
+    .pb-display {
+      font-family: Montserrat, Arial, sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.98;
+    }
+    .pb-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px #1d6fe014;
+    }
+
+    /* Hero */
+    .pb-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 5cqw, 72px);
+      align-items: center;
+    }
+    .pb-eyebrow {
+      color: #1556b4;
+      font-size: 12.8px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .pb-copy {
+      container-type: inline-size;
+      min-width: 0;
+    }
+    .pb-hero h2 {
+      margin: 14px 0 20px;
+      font-size: clamp(20px, 8.1cqw, 58px);
+      font-style: italic;
+      text-wrap: balance;
+    }
+    .pb-hero h2 span {
+      color: #1556b4;
+    }
+    .pb-hero .pb-copy > p:not(.pb-eyebrow) {
+      max-width: 46ch;
+      color: var(--grey);
+      font-size: clamp(15px, 3.6cqw, 17px);
+      line-height: 1.65;
+    }
+
+    .pb-photos {
+      position: relative;
+      aspect-ratio: 1.25;
+    }
+    .pb-photo {
+      position: absolute;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px #0a1f4430;
+      transition:
+        opacity 0.8s var(--ease),
+        transform 1.1s var(--ease);
+    }
+    .pb-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pb-photo--a {
+      left: 0;
+      top: 0;
+      width: 76%;
+      aspect-ratio: 3/2;
+      --pb-offset: -5%;
+    }
+    .pb-photo--b {
+      right: 0;
+      bottom: 0;
+      width: 70%;
+      aspect-ratio: 3/2;
+
+      --pb-offset: 5%;
+      transition-delay: 0.15s;
+    }
+    .pb-photos.pb-watch:not(.pb-in) .pb-photo {
+      opacity: 0;
+      transform: translateX(var(--pb-offset));
+    }
+    .pb-cap {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: #0a1f44d9;
+      backdrop-filter: blur(6px);
+    }
+    .pb-cap img {
+      width: auto;
+      height: 20px;
+    }
+
+    .pb-benefits {
+      margin-top: clamp(32px, 5cqw, 64px);
+    }
+    .pb-savings,
+    .pb-extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 2cqw, 22px);
+      align-items: start;
+    }
+    .pb-saving {
+      --surface: #fff;
+      --card-ink: #fff;
+      padding: clamp(18px, 3cqw, 32px);
+      border-radius: 22px;
+      background: radial-gradient(ellipse at 100% 0%, #2876bd, transparent 65%), #104783;
+      color: var(--card-ink);
+      box-shadow: 0 12px 26px #0a1f441c;
+    }
+    .pb-saving--market {
+      --surface: #0a1f44;
+      --card-ink: #0a1f44;
+      background: radial-gradient(ellipse at 100% 0%, #e3ff87, transparent 65%), #c4f553;
+    }
+    .pb-saving h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      font:
+        800 clamp(17px, 2.2cqw, 22px)/1.2 Montserrat,
+        Arial,
+        sans-serif;
+    }
+    .pb-saving h3 svg {
+      flex: none;
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pb-saving .pb-saving-label {
+      margin-top: clamp(14px, 2cqw, 24px);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pb-saving .pb-amount {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      margin: 4px 0 10px;
+      font-weight: 700;
+    }
+    .pb-amount strong {
+      font:
+        italic 900 clamp(39px, 6.2cqw, 78px)/1 Montserrat,
+        Arial,
+        sans-serif;
+      letter-spacing: -0.045em;
+    }
+    .pb-estimate {
+      margin-top: 16px;
+      border-top: 1px solid color-mix(in srgb, var(--surface) 32%, transparent);
+    }
+    .pb-estimate summary {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font:
+        700 13px/1.4 Montserrat,
+        Arial,
+        sans-serif;
+      list-style: none;
+      cursor: pointer;
+    }
+    .pb-estimate summary::-webkit-details-marker {
+      display: none;
+    }
+    .pb-estimate summary::after {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .pb-estimate[open] summary::after {
+      transform: rotate(225deg);
+    }
+    .pb .pb-estimate p {
+      max-width: 51ch;
+      font-size: 13px;
+    }
+    /* Balanced pair: same height, same layout, basis line pinned to the bottom of both cards */
+    .pb-savings {
+      align-items: stretch;
+    }
+    .pb-saving {
+      display: flex;
+      flex-direction: column;
+    }
+    .pb .pb-saving .pb-amount {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin: 4px 0 18px;
+    }
+    .pb-amount span {
+      font-size: 15px;
+    }
+    .pb .pb-basis {
+      max-width: 44ch;
+      margin-top: auto;
+      color: inherit;
+      padding-top: 14px;
+      border-top: 1px solid color-mix(in srgb, var(--surface) 32%, transparent);
+      font-size: 13px;
+    }
+    .pb-amount strong {
+      font-variant-numeric: tabular-nums;
+    }
+    .pb .pb-access-note {
+      margin: 12px 0 24px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .pb-extras {
+      padding: clamp(18px, 3cqw, 32px);
+      border-radius: 22px;
+      background: #ffffffb8;
+      border: 1px solid #ffffffd9;
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+    }
+    .pb-extras h3 {
+      margin-bottom: 0;
+      color: inherit;
+      font:
+        800 clamp(19px, 2.5cqw, 25px)/1.2 Montserrat,
+        Arial,
+        sans-serif;
+    }
+    .pb-extras summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      list-style: none;
+      cursor: pointer;
+    }
+    .pb-extras summary::-webkit-details-marker {
+      display: none;
+    }
+    .pb-extras summary::after {
+      content: "";
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background:
+        linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+        var(--sky);
+      color: #1556b4;
+      transition: transform 0.35s var(--ease);
+    }
+    .pb-extras[open] summary::after {
+      transform: rotate(135deg);
+    }
+    .pb-extras-hint {
+      display: block;
+      margin-top: 3px;
+      color: var(--grey);
+      font-size: 13px;
+    }
+    .pb-extras[open] .pb-extras-hint {
+      display: none;
+    }
+    .pb-extras[open] summary {
+      margin-bottom: 16px;
+    }
+    .pb-extras[open] .pb-extra-grid {
+      animation: pb-rise 0.4s var(--ease) both;
+    }
+    @keyframes pb-rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+    .pb-extra-grid > div {
+      padding: clamp(14px, 2cqw, 22px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .pb .pb-extra-grid h4 {
+      margin: 0 0 6px;
+      color: inherit;
+      font:
+        800 16px/1.3 Montserrat,
+        Arial,
+        sans-serif;
+    }
+    .pb .pb-extra-grid p {
+      color: var(--grey);
+      font-size: 14px;
+    }
+    .pb-extra-grid a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      color: #1556b4;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .pb-xi {
+      width: 38px;
+      height: 38px;
+      padding: 9px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: var(--sky);
+      color: #1556b4;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pb-token-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 16px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background: #0a1f44;
+      color: #fff;
+    }
+    .pb-token-row svg {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      color: var(--lime);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pb-token-row strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .pb .pb-token-row p {
+      color: #d3e2f7;
+      font-size: 14px;
+    }
+    @container lmct-benefits (max-width: 640px) {
+      .pb-savings,
+      .pb-extra-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Feature cards: Petrol blue, Market lime, Tokens navy */
+    .pb-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .pb-fcards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 1.6cqw, 18px);
+    }
+    .pb-fc {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: clamp(340px, 30cqw, 400px);
+      padding: 26px 28px 96px;
+      border-radius: 26px;
+      color: #fff;
+      box-shadow: 0 18px 44px #0a1f4426;
+      transition:
+        transform 0.45s var(--ease),
+        box-shadow 0.45s var(--ease),
+        opacity 0.8s var(--ease);
+    }
+    .pb-fc:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 54px #0a1f4438;
+    }
+    .pb-fcards.pb-watch:not(.pb-in) .pb-fc {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .pb-fcards.pb-in .pb-fc {
+      transition-delay: calc(var(--i) * 0.12s), 0s, calc(var(--i) * 0.12s);
+    }
+    .pb-fc::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -34%;
+      top: 30%;
+      width: 125%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      opacity: 0.14;
+    }
+    .pb-fc--blue {
+      background: radial-gradient(circle at 90% 0%, #5db3ff 0%, transparent 46%), linear-gradient(150deg, #1d8fff, #1d5fb8);
+    }
+    .pb-fc--lime {
+      color: var(--ink);
+      background: linear-gradient(160deg, #b6ee55, #a6e342 55%, #98d838);
+    }
+    .pb-fc--navy {
+      background: radial-gradient(circle at 84% 70%, #1d5fb877 0%, transparent 48%), linear-gradient(160deg, #102b59, #07142d);
+    }
+    .pb-fc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pb-fc-count {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      font-variant-numeric: tabular-nums;
+    }
+    .pb-fc-top svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pb .pb-fc-kick {
+      margin-top: 30px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .pb .pb-fc-word {
+      margin: 6px 0 12px;
+      color: inherit;
+      font:
+        italic 900 clamp(44px, 8.4cqw, 104px) / 0.92 Montserrat,
+        Arial,
+        sans-serif;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .pb .pb-fc-desc {
+      max-width: 34ch;
+      font-size: 15px;
+      line-height: 1.55;
+      opacity: 0.92;
+    }
+    .pb-fc-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      min-height: 72px;
+      padding: 12px 28px;
+      overflow: hidden;
+      border-top: 1px solid #ffffff30;
+      background: #0000001a;
+    }
+    .pb-fc--lime .pb-fc-strip {
+      border-top-color: #0a1f4426;
+      background: #0a1f4414;
+    }
+    .pb-fc-strip ul {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+    }
+    .pb-fc-strip li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 800;
+    }
+    .pb-fc-strip li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+    .pb-fc-ghost {
+      position: absolute;
+      right: -6px;
+      bottom: -0.14em;
+      font:
+        italic 900 90px / 1 Montserrat,
+        Arial,
+        sans-serif;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      opacity: 0.13;
+      pointer-events: none;
+    }
+    @container lmct-benefits (max-width: 860px) {
+      .pb-fcards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .pb-fc {
+        min-height: 0;
+        padding: 20px 20px 0;
+        border-radius: 22px;
+      }
+      .pb-fc::before,
+      .pb-fc-ghost,
+      .pb-fc-count {
+        display: none;
+      }
+      .pb-fc-top {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+      .pb-fc-top svg {
+        width: 26px;
+        height: 26px;
+      }
+      .pb .pb-fc-kick {
+        margin-top: 0;
+      }
+      .pb .pb-fc-word {
+        margin: 4px 0 8px;
+        font-size: 52px;
+      }
+      .pb .pb-fc-desc {
+        max-width: none;
+      }
+      .pb-fc-strip {
+        position: static;
+        min-height: 0;
+        margin: 14px -20px 0;
+        padding: 12px 20px;
+      }
+    }
+
+    /* Locations */
+    .pb .pb-sub {
+      margin: clamp(48px, 8cqw, 104px) 0 24px;
+      font-size: clamp(26px, 3.4cqw, 44px);
+      font-style: italic;
+    }
+    .pb-locs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .pb-note {
+      color: var(--grey);
+      font-size: 14.1px;
+      line-height: 1.5;
+    }
+    @container lmct-benefits (width > 860px) {
+      /* 3.5 cards visible: the half card peeks to show there is more. Drag with the mouse, swipe or scroll otherwise. */
+      .pb .pb-locs {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 16px 16px 44px;
+        margin: -16px -16px -44px;
+        scrollbar-width: none;
+        cursor: grab;
+        overscroll-behavior-x: contain;
+      } /* room for the hover lift and shadow inside the clipped scroll area */
+      .pb-locs::-webkit-scrollbar {
+        display: none;
+      }
+      .pb-locs li {
+        flex: 0 0 calc((100% - 3 * 14px) / 3.5);
+      }
+      .pb .pb-locs.pb-drag {
+        cursor: grabbing;
+        user-select: none;
+      }
+      .pb-locs.pb-drag a {
+        pointer-events: none;
+      }
+    }
+    .pb .pb-loc {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 0;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      transition:
+        transform 0.35s var(--ease),
+        box-shadow 0.35s,
+        border-color 0.2s;
+    }
+    .pb .pb-media {
+      position: relative;
+      display: block;
+      flex: none;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #05162a;
+    }
+    .pb .pb-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #05162ad9, transparent 65%);
+    }
+    .pb .pb-media .pb-photo-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pb .pb-media .pb-logo {
+      position: absolute;
+      z-index: 1;
+      left: 14px;
+      bottom: 12px;
+      width: min(125px, 75%);
+      height: 34px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .pb-status {
+      position: absolute;
+      z-index: 1;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #51bcf4;
+      color: #05162a;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .pb-loc--market .pb-status {
+      background: #a4e045;
+    }
+    .pb-loc--soon .pb-status {
+      background: #ffda91;
+    }
+    .pb-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      padding: 16px;
+      border-top: 4px solid #51bcf4;
+    }
+    .pb-loc--market .pb-body {
+      border-color: #a4e045;
+    }
+    .pb-loc b {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .pb-type {
+      color: var(--grey);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .pb-perk {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pb-addr {
+      flex: 1;
+      color: var(--grey);
+      font-size: 13px;
+    }
+    .pb-loc--soon {
+      border-style: dashed;
+      color: var(--grey);
+    }
+    .pb-access-h {
+      margin: 28px 0 12px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .pb .pb-access {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+    .pb .pb-access div {
+      flex: 1 1 130px; /* a tile that wraps fills its whole row */
+      padding: 14px 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .pb .pb-access dt {
+      color: var(--grey);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pb .pb-access dd {
+      margin: 4px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .pb .pb-terms {
+      text-align: center;
+    }
+    .pb .pb-terms a {
+      color: inherit;
+      text-decoration: underline;
+    }
+    @container lmct-benefits (max-width: 860px) {
+      .pb .pb-loc {
+        display: grid;
+        grid-template-columns: 38% 62%;
+      }
+      .pb .pb-media {
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 155px;
+      }
+      .pb .pb-media .pb-logo {
+        left: 8px;
+        width: 85%;
+      }
+      .pb-body {
+        padding: 12px;
+        border-top: 0;
+        border-left: 3px solid #51bcf4;
+      }
+      .pb-loc--market .pb-body {
+        border-left-color: #a4e045;
+      }
+    }
+    .pb-go {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 14.4px;
+    }
+    a.pb-loc:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px #1d6fe02b;
+      border-color: var(--blue);
+    }
+
+    /* Mobile: coming-soon sites collapse behind one "Coming soon" button */
+    .pb-soon-group {
+      display: none;
+    }
+    .pb-soon-group summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 60px;
+      padding: 14px 20px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 10px 30px #1d6fe014;
+      font-size: 16.8px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+    }
+    .pb-soon-group summary::-webkit-details-marker {
+      display: none;
+    }
+    .pb-soon-group summary span {
+      display: grid;
+      place-items: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 99px;
+      background: var(--sky);
+      color: var(--blue);
+      font-size: 12.8px;
+    }
+    .pb-soon-group summary::after {
+      content: "";
+      margin-left: auto;
+      width: 10px;
+      height: 10px;
+      border: solid var(--ink);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.3s var(--ease);
+    }
+    .pb-soon-group[open] summary::after {
+      transform: rotate(-135deg);
+    }
+    .pb-soon-group ul {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @container lmct-benefits (max-width: 860px) {
+      .pb-soon-li {
+        display: none;
+      }
+      .pb-soon-group {
+        display: block;
+        margin-top: 12px;
+      }
+    }
+
+    /* Everyday Saver */
+    .pb-saver {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 32px;
+      margin-top: clamp(40px, 6cqw, 72px);
+      padding: clamp(22px, 3cqw, 34px);
+    }
+    .pb-saver h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .pb-saver h3 span {
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12.8px;
+      letter-spacing: 0.04em;
+    }
+    .pb-saver p {
+      margin-top: 8px;
+      color: var(--grey);
+      line-height: 1.55;
+    }
+    .pb-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 10px 26px;
+      border-radius: 99px;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      transition:
+        background 0.2s,
+        color 0.2s;
+    }
+    .pb-btn:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    @container lmct-benefits (max-width: 860px) {
+      .pb-hero {
+        grid-template-columns: 1fr;
+      }
+      .pb-saver {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pb::before,
+      .pb::after,
+      .pb *,
+      .pb *::before,
+      .pb *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+      .pb-photos.pb-watch:not(.pb-in) .pb-photo {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <div class="pb-wrap">
+    <div class="pb-hero">
+      <div class="pb-copy">
+        <p class="pb-eyebrow">Package benefits</p>
+        <h2 id="pb-title" class="pb-display">Save on fuel <span>and groceries</span></h2>
+        <p>Use your package for wholesale fuel and member grocery pricing at participating LMCT+ locations.</p>
+      </div>
+      <div class="pb-photos" data-photos>
+        <figure class="pb-photo pb-photo--a">
+          <img src="https://images.clickfunnels.com/74/36a8cae43e4678ad590246f676a744/Sunny-MCT-Gas-Station-Forecourt.png" alt="LMCT+ Petrol station forecourt" width="484" height="323" />
+          <span class="pb-cap"><img src="https://lmctgiveaway.com/hosted/images/9d/e689b69ee84bdba5156761d85e6bf9/LMCT-PETROL-LOGO.svg" alt="LMCT+ Petrol" /></span>
+        </figure>
+        <figure class="pb-photo pb-photo--b">
+          <img src="https://images.clickfunnels.com/8c/0cb99970ec43a7a59c62c89a9105c8/LMCT-Market-optimized.jpg" alt="LMCT+ Market storefront" width="381" height="254" />
+          <span class="pb-cap"><img src="https://images.clickfunnels.com/50/58986c11bd45a4b3042ab4e7e787f9/lmct-white-logo.png" alt="LMCT+ Market" /></span>
+        </figure>
+      </div>
+    </div>
+
+    <div class="pb-benefits">
+      <ul class="pb-fcards">
+        <li class="pb-fc pb-fc--blue" style="--i: 0">
+          <div class="pb-fc-top">
+            <span class="pb-fc-count">01 / 03</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3" /></svg>
+          </div>
+          <p class="pb-fc-kick">LMCT+ Petrol</p>
+          <h3 class="pb-fc-word"><span aria-hidden="true">Fuel</span><span class="pb-sr">Wholesale petrol</span></h3>
+          <p class="pb-fc-desc">Save an estimated $10 per 50 L fill-up at LMCT+ Petrol locations.</p>
+          <div class="pb-fc-strip">
+            <span class="pb-fc-ghost" aria-hidden="true">Fuel</span>
+            <ul>
+              <li>Wholesale access</li>
+              <li>Shop discounts</li>
+            </ul>
+          </div>
+        </li>
+        <li class="pb-fc pb-fc--lime" style="--i: 1">
+          <div class="pb-fc-top">
+            <span class="pb-fc-count">02 / 03</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h18l-2 11H5L3 9zM8 9l3-5M16 9l-3-5" /></svg>
+          </div>
+          <p class="pb-fc-kick">LMCT+ Market</p>
+          <h3 class="pb-fc-word"><span aria-hidden="true">Shop</span><span class="pb-sr">Member grocery pricing</span></h3>
+          <p class="pb-fc-desc">Save an estimated $23 per $100 grocery shop at LMCT+ Market locations.</p>
+          <div class="pb-fc-strip">
+            <span class="pb-fc-ghost" aria-hidden="true">Shop</span>
+            <ul>
+              <li>Member pricing</li>
+              <li>Partner offers</li>
+            </ul>
+          </div>
+        </li>
+        <li class="pb-fc pb-fc--navy" style="--i: 2">
+          <div class="pb-fc-top">
+            <span class="pb-fc-count">03 / 03</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4" />
+            </svg>
+          </div>
+          <p class="pb-fc-kick">Tokens</p>
+          <h3 class="pb-fc-word"><span aria-hidden="true">Earn</span><span class="pb-sr">Earn tokens</span></h3>
+          <p class="pb-fc-desc">Earn tokens for every 50 L of fuel or $20 spent in the petrol shop or market.</p>
+          <div class="pb-fc-strip">
+            <span class="pb-fc-ghost" aria-hidden="true">Earn</span>
+            <ul>
+              <li>Per 50 L of fuel</li>
+              <li>Per $20 spent</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <p class="pb-access-note">
+        Estimated savings assume one 50 L fill-up or one $100 shop a week, which is about $520 and $1,200 a year. Actual savings vary with fuel prices and the products you buy. Your access period
+        depends on the package you choose.
+      </p>
+
+      <details class="pb-extras">
+        <summary>
+          <span>
+            <h3 id="pb-extras-title">More member benefits</h3>
+            <span class="pb-extras-hint">Partner discounts · Event tickets</span>
+          </span>
+        </summary>
+        <div class="pb-extra-grid">
+          <div>
+            <svg class="pb-xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01" /></svg>
+            <h4>Partner discounts</h4>
+            <p>Access up to <strong>$100,000 in savings</strong> across participating partner offers.</p>
+            <a href="#pw-partners">Explore partners <span aria-hidden="true">↗</span></a>
+          </div>
+          <div>
+            <svg class="pb-xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M2 6a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6zM15 5v2m0 4v2m0 4v2" />
+            </svg>
+            <h4>Discounted event tickets</h4>
+            <p>Get member pricing on tickets to events including <strong>Summernats</strong> and <strong>MotorEx</strong>.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <h3 class="pb-sub pb-display">Find a location</h3>
+    <ul class="pb-locs" id="pb-locs"></ul>
+
+    <h4 class="pb-access-h">How long can you access these benefits?</h4>
+    <dl class="pb-access">
+      <div>
+        <dt>Entry</dt>
+        <dd>3 Days</dd>
+      </div>
+      <div>
+        <dt>Premium</dt>
+        <dd>10 Days</dd>
+      </div>
+      <div>
+        <dt>Elite</dt>
+        <dd>21 Days</dd>
+      </div>
+    </dl>
+    <p class="pb-note pb-terms">
+      Access duration depends on your selected package. Participating locations and <a href="https://lmctplus.com/terms-and-conditions" target="_blank" rel="noopener">terms and conditions</a> apply.
+    </p>
+
+    <div class="pb-card pb-saver">
+      <div>
+        <h3>Everyday Saver <span>$99 / year</span></h3>
+        <p>Prefer year-round access? Explore the separate $99 annual membership.</p>
+      </div>
+      <a class="pb-btn" href="https://saver.lmctplus.com/sign-up" target="_blank" rel="noopener">Explore Saver <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const section = document.currentScript?.closest("#benefits.pb") || document.querySelector("#benefits.pb");
+      if (!section || section.hasAttribute("data-pb-ready")) return;
+      section.setAttribute("data-pb-ready", "");
+
+      const CONFIG = {
+        // open:true locations link to directions. lat/lng come from your existing page.
+        locations: [
+          {
+            name: "Preston",
+            st: "VIC",
+            type: "Petrol",
+            open: true,
+            img: "https://images.clickfunnels.com/42/42e157f7ff4414a2f039a6699f21b3/LMCTFUEL14_enhanced_16x9.png",
+            address: "343–349 Plenty Road,<br>Preston VIC 3072",
+            key: "preston",
+            lat: -37.7407995,
+            lng: 145.0096396,
+          },
+          {
+            name: "Deer Park",
+            st: "VIC",
+            type: "Market",
+            open: true,
+            img: "https://images.clickfunnels.com/8c/0cb99970ec43a7a59c62c89a9105c8/LMCT-Market-optimized.jpg",
+            address: "10/8 Hatchlands Dr,<br>Deer Park VIC 3023",
+            key: "deer_park",
+            lat: -37.7777577,
+            lng: 144.7559559,
+          },
+          {
+            name: "Edwardstown",
+            st: "SA",
+            type: "Petrol",
+            open: true,
+            img: "https://images.clickfunnels.com/74/36a8cae43e4678ad590246f676a744/Sunny-MCT-Gas-Station-Forecourt.png",
+            address: "1112 South Road, corner of Daws Rd,<br>Edwardstown SA 5039",
+            key: "edwardstown",
+            lat: -34.9924211,
+            lng: 138.5744227,
+          },
+          {
+            name: "Edensor Park",
+            st: "NSW",
+            type: "Market",
+            open: false,
+            img: "https://images.clickfunnels.com/12/6a25e22b1749caba9e7bc64d83f1a2/LMCT-Market-storefront-under-construction.jpg",
+            address: "697 Smithfield Road,<br>Edensor Park NSW 2176<br>Opening date to be announced.",
+          },
+          {
+            name: "Upper Coomera",
+            st: "QLD",
+            type: "Petrol",
+            open: false,
+            img: "https://images.clickfunnels.com/1e/0501f2c6814bd2af4a9c8a9e36b969/Location-2-Under-Construction-1.jpg",
+            address: "Upper Coomera QLD 4209<br>Street address and opening date to be announced.",
+          },
+        ],
+      };
+      const $ = (selector) => section.querySelector(selector);
+
+      function reveal(element, threshold) {
+        if (typeof IntersectionObserver !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        element.classList.add("pb-watch");
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            element.classList.add("pb-in");
+            observer.disconnect();
+          },
+          { threshold },
+        );
+        observer.observe(element);
+      }
+
+      const figures = [...section.querySelectorAll("[data-count]")];
+      if (figures.length && typeof IntersectionObserver === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              io.unobserve(entry.target);
+              const el = entry.target,
+                to = +el.dataset.count,
+                pre = el.dataset.pre || "",
+                t0 = performance.now();
+              (function step(now) {
+                const p = Math.min(1, (now - t0) / 1200);
+                el.textContent = pre + Math.round(to * (1 - Math.pow(1 - p, 4)));
+                if (p < 1) requestAnimationFrame(step);
+              })(t0);
+            }),
+          { threshold: 0.6 },
+        );
+        figures.forEach((el) => io.observe(el));
+      }
+
+      const LOGOS = {
+        Petrol: "https://lmctgiveaway.com/hosted/images/9d/e689b69ee84bdba5156761d85e6bf9/LMCT-PETROL-LOGO.svg",
+        Market: "https://images.clickfunnels.com/50/58986c11bd45a4b3042ab4e7e787f9/lmct-white-logo.png",
+      };
+      const locCard = (l) => {
+        const market = l.type === "Market";
+        const benefit = market ? "Members-only grocery pricing" : "Access wholesale fuel pricing";
+        const media = `<span class="pb-media"><img class="pb-photo-img" src="${l.img}" alt="" loading="lazy"><span class="pb-status">${l.open ? "Now open" : "Coming soon"}</span><img class="pb-logo" src="${LOGOS[l.type]}" alt="LMCT+ ${l.type}" loading="lazy"></span>`;
+        const body = `<span class="pb-body"><span class="pb-type">${l.st} · ${market ? "Market" : "Petrol station"}</span><b>${l.name}</b>${l.open ? `<span class="pb-perk">${benefit}</span>` : ""}<span class="pb-addr">${l.address}</span>${l.open ? '<span class="pb-go">Get directions →</span>' : ""}</span>`;
+        const cls = `pb-card pb-loc${market ? " pb-loc--market" : ""}${l.open ? "" : " pb-loc--soon"}`;
+        if (!l.open) return `<div class="${cls}">${media}${body}</div>`;
+        const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(l.lat + "," + l.lng)}`;
+        return `<a class="${cls}" data-location="${l.key}" href="${url}" target="_blank" rel="noopener">${media}${body}</a>`;
+      };
+      $("#pb-locs").innerHTML = CONFIG.locations.map((l) => `<li${l.open ? "" : ' class="pb-soon-li"'}>${locCard(l)}</li>`).join("");
+      // Mobile: the coming-soon sites sit behind a single expandable button (hidden on desktop, where they stay in the carousel)
+      const soon = CONFIG.locations.filter((l) => !l.open);
+      if (soon.length)
+        $("#pb-locs").insertAdjacentHTML(
+          "afterend",
+          `<details class="pb-soon-group"><summary>Coming soon <span>${soon.length}</span></summary><ul>${soon.map((l) => `<li>${locCard(l)}</li>`).join("")}</ul></details>`,
+        );
+
+      section.addEventListener("click", (e) => {
+        const link = e.target.closest("[data-location]");
+        if (!link || e.defaultPrevented) return;
+        (window.dataLayer = window.dataLayer || []).push({ event: "lmct_location_directions_click", location: link.dataset.location, component: "benefits_locations" });
+      });
+
+      // Locations carousel: grab and drag with a mouse on desktop. No arrow buttons.
+      const locs = $("#pb-locs");
+      const isScrollable = () => getComputedStyle(locs).display === "flex";
+      let down = false,
+        startX = 0,
+        startLeft = 0,
+        moved = 0;
+      const label = () => {
+        // keyboard users can focus the strip and use the arrow keys when it scrolls
+        if (isScrollable()) {
+          locs.tabIndex = 0;
+          locs.setAttribute("aria-label", "LMCT+ locations, scrollable");
+        } else {
+          locs.removeAttribute("tabindex");
+          locs.removeAttribute("aria-label");
+        }
+      };
+      label();
+      if (typeof ResizeObserver === "function") new ResizeObserver(label).observe(section);
+      else addEventListener("resize", label);
+      locs.addEventListener("pointerdown", (e) => {
+        if (!isScrollable() || e.pointerType !== "mouse" || e.button !== 0) return;
+        down = true;
+        moved = 0;
+        startX = e.clientX;
+        startLeft = locs.scrollLeft;
+      });
+      addEventListener("pointermove", (e) => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        moved = Math.max(moved, Math.abs(dx));
+        if (moved > 5) locs.classList.add("pb-drag");
+        locs.scrollLeft = startLeft - dx;
+      });
+      const stopDrag = () => {
+        if (!down) return;
+        down = false;
+        locs.classList.remove("pb-drag");
+        setTimeout(() => {
+          moved = 0;
+        }, 0);
+      };
+      addEventListener("pointerup", stopDrag);
+      addEventListener("pointercancel", stopDrag);
+      locs.addEventListener(
+        "click",
+        (e) => {
+          if (moved > 5) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true,
+      );
+      locs.addEventListener("dragstart", (e) => e.preventDefault());
+
+      // Photos slide in once when scrolled into view
+      reveal($("[data-photos]"), 0.3);
+      reveal($(".pb-fcards"), 0.15);
+    })();
+  </script>
+</section>

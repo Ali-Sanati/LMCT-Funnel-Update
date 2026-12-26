@@ -5,7 +5,6 @@
 <div class="lh" id="lmct-hero">
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap");
-
     /* Image hero (desktop + mobile artwork with the headline baked in) and the countdown bar. Scoped to .lh. */
     .lh {
       width: 100%;
@@ -56,7 +55,6 @@
       clip: rect(0 0 0 0);
       white-space: nowrap;
     } /* real heading for screen readers and search engines */
-
     /* Hero image */
     .lh .lh-hero {
       position: relative;
@@ -80,7 +78,6 @@
     .lh .lh-hero-link:hover img {
       filter: brightness(1.06) saturate(1.05);
     }
-
     /* Floating cash notes: decorative, kept to the edges so they don't cover the artwork's text */
     .lh .lh-note {
       position: absolute;
@@ -134,7 +131,6 @@
     .lh .lh-hero-actions {
       z-index: 2;
     }
-
     /* Buttons: overlaid on the bottom of the hero image on every screen size */
     .lh a {
       color: inherit;
@@ -292,7 +288,6 @@
         font-size: 14px;
       }
     }
-
     /* Countdown bar */
     .lh .lh-schedule {
       position: relative;
@@ -370,7 +365,6 @@
       color: var(--lime);
       font-size: 30px;
     }
-
     @container lmct-hero (max-width: 1120px) {
       .lh .lh-schedule-inner {
         gap: 3cqw;
@@ -431,12 +425,16 @@
       }
       .lh .lh-deadline,
       .lh .lh-draw {
-        display: block;
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        gap: 6px;
         padding-inline: 6px;
         text-align: center;
       }
       .lh .lh-schedule svg {
-        display: none;
+        width: 22px;
+        height: 22px;
       }
       .lh .lh-schedule strong {
         font-size: 15px;
@@ -474,8 +472,86 @@
         animation: none !important;
       }
     }
+    /* Pinned countdown. It is a compact copy added to <body>, so ClickFunnels rows and the container query can't stop it sticking.
+       If your page has its own sticky header, set --lh-pin-top to that header's height. */
+    .lh.lh-pin {
+      --lh-pin-top: 0px;
+      container: none;
+      position: fixed;
+      top: var(--lh-pin-top);
+      left: 0;
+      right: 0;
+      width: auto;
+      z-index: 10;
+      background: none;
+      visibility: hidden;
+      transform: translateY(-110%);
+      transition:
+        transform 0.3s,
+        visibility 0s 0.3s;
+    }
+    .lh.lh-pin.lh-on {
+      visibility: visible;
+      transform: none;
+      transition: transform 0.3s;
+    }
+    .lh.lh-pin .lh-schedule {
+      padding-top: env(safe-area-inset-top, 0px);
+      box-shadow: 0 12px 30px #0007;
+    }
+    .lh.lh-pin .lh-schedule-inner {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 32px;
+      max-width: none;
+      min-height: 0;
+      margin: 0;
+      padding: 9px 12px;
+    }
+    .lh.lh-pin .lh-digits {
+      gap: 30px;
+      padding: 0 32px;
+    }
+    .lh.lh-pin .lh-digits div {
+      font-size: 10px;
+    }
+    .lh.lh-pin .lh-digits b {
+      margin: 0;
+      font-size: 27px;
+    }
+    .lh.lh-pin .lh-digits div + div::before {
+      left: -15px;
+      top: -2px;
+      font-size: 22px;
+    }
+    .lh.lh-pin .lh-schedule svg {
+      width: 24px;
+      height: 24px;
+    }
+    .lh.lh-pin .lh-schedule strong {
+      font-size: 14px;
+    }
+    .lh.lh-pin .lh-schedule span {
+      font-size: 11px;
+    }
+    @media (max-width: 900px) {
+      .lh.lh-pin .lh-deadline,
+      .lh.lh-pin .lh-draw {
+        display: none;
+      }
+      .lh.lh-pin .lh-digits {
+        border: 0;
+        padding: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lh.lh-pin,
+      .lh.lh-pin.lh-on {
+        transition: none;
+      }
+    }
   </style>
-
   <svg class="lh-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="lh-ticket" viewBox="0 0 24 24"><path d="M2 6a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6zM15 5v2m0 4v2m0 4v2" /></symbol>
     <symbol id="lh-gallery" viewBox="0 0 24 24">
@@ -492,7 +568,6 @@
       <path d="M7 3v4m10-4v4M3 10h18m-13 5h1m3 0h1m3 0h1" />
     </symbol>
   </svg>
-
   <section class="lh-hero" aria-labelledby="lh-title">
     <h1 id="lh-title" class="lh-sr">Win a Lamborghini Urus Performante or $300,000 cash</h1>
     <a class="lh-hero-link" href="#packages" aria-label="Choose a package to enter">
@@ -500,7 +575,7 @@
         <source media="(min-width: 761px)" srcset="https://images.clickfunnels.com/27/6e5d9fe6f94a8bba7233a1187b890e/urus-desktop-priv-2-.jpg" />
         <img
           src="https://images.clickfunnels.com/49/85121448ff41d5981a2978e8186b90/urus-mob-3-.jpg"
-          alt="Don’t miss out, enter today! Win a Lamborghini Urus Performante or $300,000."
+          alt="Don't miss out, enter today! Win a Lamborghini Urus Performante or $300,000."
           fetchpriority="high" />
       </picture>
     </a>
@@ -517,12 +592,11 @@
       >
     </div>
   </section>
-
   <section class="lh-schedule" aria-label="Giveaway schedule">
     <div class="lh-schedule-inner">
       <div class="lh-deadline">
         <svg aria-hidden="true"><use href="#lh-clock"></use></svg>
-        <div><strong id="lh-ends">Entries close in</strong><span>17 Dec 2026 · 8:00 pm AEDT</span></div>
+        <div><strong id="lh-ends">Entries close in</strong><span>31 Dec 2026 · 8:00 pm AEDT</span></div>
       </div>
       <div class="lh-digits" role="timer" aria-label="Time left until entries close">
         <div><b>00</b>Days</div>
@@ -532,20 +606,17 @@
       </div>
       <div class="lh-draw">
         <svg aria-hidden="true"><use href="#lh-calendar"></use></svg>
-        <div><strong>Live draw</strong><span>17 Dec 2026 · 8:30 pm AEDT</span></div>
+        <div><strong>Live draw</strong><span>31 Dec 2026 · 8:30 pm AEDT</span></div>
       </div>
     </div>
   </section>
-
   <script>
     (() => {
       "use strict";
-
       const root = document.currentScript?.closest("#lmct-hero") || document.getElementById("lmct-hero");
       if (!root || root.hasAttribute("data-lh-ready")) return;
       root.setAttribute("data-lh-ready", "");
-
-      const closing = Date.parse("2026-12-17T09:00:00Z");
+      const closing = Date.parse("2026-12-31T09:00:00Z");
       const digits = [...root.querySelectorAll(".lh-digits b")];
       const status = root.querySelector("#lh-ends");
       const entry = root.querySelector(".lh-hero-actions .lh-lime span");
@@ -556,7 +627,6 @@
         "#packages": ["1-Both-Packages-Section"],
         "#prizes": ["1-Both-CarDetails-Section", "1-Both-GiveawayDetails-Section"],
       };
-
       root.addEventListener("click", (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const link = event.target.closest("a[href]");
@@ -567,13 +637,30 @@
         event.preventDefault();
         row.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
       });
-
+      // Pinned copy of the countdown bar
+      const schedule = root.querySelector(".lh-schedule");
+      document.getElementById("lmct-hero-pin")?.remove();
+      const pin = document.createElement("div");
+      pin.id = "lmct-hero-pin";
+      pin.className = "lh lh-pin";
+      pin.setAttribute("aria-hidden", "true");
+      pin.append(schedule.cloneNode(true));
+      pin.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      document.body.append(pin);
+      const pinDigits = [...pin.querySelectorAll(".lh-digits b")];
+      const pinStatus = pin.querySelector(".lh-deadline strong");
+      if (typeof IntersectionObserver === "function") {
+        new IntersectionObserver(([item]) => {
+          pin.classList.toggle("lh-on", !item.isIntersecting && item.boundingClientRect.top < 0);
+        }).observe(schedule);
+      }
       function tick() {
         if (!root.isConnected) return;
         const seconds = Math.max(0, Math.ceil((closing - Date.now()) / 1000));
         const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
         digits.forEach((digit, index) => {
           const value = String(values[index]).padStart(2, "0");
+          pinDigits[index].textContent = value;
           if (digit.textContent === value) return;
           digit.textContent = value;
           if (!reducedMotion.matches && typeof digit.animate === "function") {
@@ -586,18 +673,17 @@
             );
           }
         });
-
         if (seconds > 0) {
           setTimeout(tick, 1000 - (Date.now() % 1000));
           return;
         }
         status.textContent = "Entries closed";
+        pinStatus.textContent = "Entries closed";
         entry.textContent = "View packages";
         artwork.setAttribute("aria-label", "View packages");
         timerLabel.setAttribute("aria-label", "Entries closed");
         document.dispatchEvent(new Event("giveaway:closed"));
       }
-
       tick();
     })();
   </script>
