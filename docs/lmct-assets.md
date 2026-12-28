@@ -1,6 +1,6 @@
 # LMCT+ assets
 
-Updated 23 December 2026. This register brings together the supplied funnel media, selected public website assets and local files. Hosted links were transcribed from the sources below. Playback, hotlinking and usage permissions should be checked for the intended placement.
+Updated 26 December 2026. This register brings together supplied funnel media, official announcements, selected public website assets and local files. Check playback, hotlinking and usage permissions for the intended placement.
 
 ## LMCT+ logos
 
@@ -41,7 +41,7 @@ The November brief has no Advertiser logo or separate news article links. Use th
 
 ## Locations and Google Maps
 
-The Google Maps pins and coordinates below come from the November brief. See the [location register](lmct-business-model.md#petrol-and-market-locations) for address and opening status.
+The Google Maps pins and coordinates below come from the November brief. See the [location register](lmct-business-model.md#locations-and-expansion) for addresses and opening status.
 
 | Site                      | Map                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Latitude, longitude                                                    |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -50,6 +50,13 @@ The Google Maps pins and coordinates below come from the November brief. See the
 | Deer Park Market, VIC     | [Google Maps pin](https://www.google.com/maps/place/LMCT%2B+Supermarket+Deer+Park/@-37.7777534,144.753381,17z/data=!3m2!4b1!5s0x6ad68ac24f9acad7:0x11c9f58ac02c0048!4m6!3m5!1s0x6ad68b0046127849:0x3ef5d32b8302b32b!8m2!3d-37.7777577!4d144.7559559!16s%2Fg%2F11zd_fvz57?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D](https://www.google.com/maps/place/LMCT%2B+Supermarket+Deer+Park/@-37.7777534,144.753381,17z/data=!3m2!4b1!5s0x6ad68ac24f9acad7:0x11c9f58ac02c0048!4m6!3m5!1s0x6ad68b0046127849:0x3ef5d32b8302b32b!8m2!3d-37.7777577!4d144.7559559!16s%2Fg%2F11zd_fvz57?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D) | `-37.7777577, 144.7559559`                                             |
 | Upper Coomera Petrol, QLD | [Official Petrol locator](https://lmctplus.com/fuel/#fuel-locations)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Suburb marker only. Exact site pin pending.                            |
 | Edensor Park Market, NSW  | [Official Market locator](https://lmctplus.com/markets/#markets-locations)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | The official locator lists an address and marks the store coming soon. |
+
+### Expansion announcements
+
+These links point to the original posts on the [LMCT+ Facebook page](https://www.facebook.com/LMCTPlus). The descriptions come from the supplied screenshots.
+
+- [Western Australia Petrol announcement](https://www.facebook.com/photo.php?fbid=1536547561963585&set=a.585549997063351&type=3&ref=embed_post) shows the coming-soon artwork. The announcement identifies WA only. Suburb, address, map pin and opening date are pending.
+- The Edensor Park post includes a Gym visual and identifies the suburb as the first trial location. The Gym address and opening date are pending. Use the Edensor Park Market photo and address for the supermarket only. [Gym trial announcement](https://www.facebook.com/photo.php?fbid=1533198292298512&set=a.585549997063351&type=3&ref=embed_post) · [Confirmed Gym inclusions](lmct-business-model.md#locations-and-expansion)
 
 ### Location photos
 

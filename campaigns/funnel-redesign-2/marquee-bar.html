@@ -1,0 +1,63 @@
+<!-- Related CSS in "Tracking Code > Marquee"-->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <!-- Set 1 -->
+    <div class="ticker-segment">
+      <span class="ticker-text">DON'T MISS OUT!</span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Entries close <span data-lmct-text="dateCompact">on draw day</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Win <span data-lmct-text="drawName">the featured prize</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text">DON'T MISS OUT!</span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Entries close <span data-lmct-text="dateCompact">on draw day</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Win <span data-lmct-text="drawName">the featured prize</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text">DON'T MISS OUT!</span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Entries close <span data-lmct-text="dateCompact">on draw day</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Win <span data-lmct-text="drawName">the featured prize</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+    </div>
+    <!-- Set 2 (exact duplicate for seamless loop) -->
+    <div class="ticker-segment">
+      <span class="ticker-text">DON'T MISS OUT!</span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Entries close <span data-lmct-text="dateCompact">on draw day</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Win <span data-lmct-text="drawName">the featured prize</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text">DON'T MISS OUT!</span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Entries close <span data-lmct-text="dateCompact">on draw day</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Win <span data-lmct-text="drawName">the featured prize</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text">DON'T MISS OUT!</span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Entries close <span data-lmct-text="dateCompact">on draw day</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+      <span class="ticker-text" style="text-transform: uppercase">Win <span data-lmct-text="drawName">the featured prize</span></span>
+      <img class="ticker-logo" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="LMCT+" />
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const giveaway = window.LMCT_GIVEAWAY;
+    if (!giveaway) return;
+
+    const date = new Date(giveaway.endDate + "T00:00:00Z").toLocaleDateString("en-AU", {
+      timeZone: "UTC", day: "numeric", month: "short",
+    });
+    document.querySelectorAll('.ticker-wrap [data-lmct-text="dateCompact"]').forEach(function (label) {
+      label.textContent = date;
+    });
+    document.querySelectorAll('.ticker-wrap [data-lmct-text="drawName"]').forEach(function (label) {
+      label.textContent = giveaway.drawName;
+    });
+  })();
+</script>

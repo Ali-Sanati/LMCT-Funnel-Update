@@ -11,6 +11,7 @@
     margin: 0 auto;
     box-sizing: border-box;
     font-family: "Montserrat", Arial, sans-serif;
+    padding: 0 10px;
   }
   .pricing-wrap * {
     box-sizing: border-box;
@@ -258,25 +259,68 @@
       line-height: 12px;
     }
   }
+  /* Premium: dark text on gold */
+  .pricing-wrap .pricing-card.gold span {
+    color: #3a2500;
+    text-shadow: none;
+  }
+  .pricing-wrap .pricing-card.gold .pc-list {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: #fff;
+  }
+  .pricing-wrap .pricing-card.gold .pc-item:before {
+    background: #3a2500;
+    color: #ffe48a;
+  }
+  .pricing-wrap .pricing-card.gold .pc-btn {
+    background: #3a2500;
+    color: #ffe48a;
+  }
+
+  /* "Was X entries": bigger on all cards */
+  .pricing-wrap .pricing-card .pc-was {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 5px;
+  }
+  /* Entry: deeper blue, white text */
+  .pricing-wrap a.pricing-card.basic {
+    background: linear-gradient(145deg, #005a9e 0%, #0077c8 50%, #004a85 100%) !important;
+  }
+
+  /* Elite: deeper purple, white text */
+  .pricing-wrap a.pricing-card.platinum {
+    background: linear-gradient(145deg, #4a1870 0%, #6d2c96 50%, #3d0d63 100%) !important;
+  }
+
+  /* "Featured Draw Entries" was dark on dark: make it white */
+  .pricing-wrap .pricing-card.basic .pc-bonus,
+  .pricing-wrap .pricing-card.platinum .pc-bonus {
+    color: #fff;
+  }
 </style>
-<!-- Change data-multiplier to 1, 2, 10, etc. Featured draw entries = base x multiplier -->
-<div class="pricing-wrap" data-multiplier="1">
+<div class="pricing-wrap" data-lmct-packages>
   <!-- ENTRY -->
   <a class="elButton pricing-card basic elIMG ximg" data-title="css-order-entry" href="#open-popup">
     <span class="pc-title">Entry</span>
     <span class="pc-pkg">Package</span>
-    <span class="pc-was">Was <span class="pc-base">2</span> Entries</span>
-    <span class="pc-num" data-base="2">2</span>
+    <span class="pc-was" hidden>Was <span class="pc-base">2</span> Entries</span>
+    <span class="pc-num" data-lmct-base-entries="2">2</span>
     <span class="pc-bonus">Featured <em>Draw</em><br />Entries</span>
     <span class="pc-list">
       <span class="pc-item"
-        ><span><b>3 Days</b> of wholesale petrol and market access</span></span
+        ><span><b>3 days</b> access to wholesale petrol</span></span
       >
       <span class="pc-item"
-        ><span><b>5% off</b> at petrol station shop</span></span
+        ><span><b>3 days</b> access to wholesale groceries</span></span
       >
       <span class="pc-item"
-        ><span><b>1 token</b> per 50 L of fuel</span></span
+        ><span><b>3 days</b> access to nationwide partner discounts</span></span
+      >
+      <span class="pc-item"
+        ><span
+          ><b><span class="pc-entry-count">2</span> free entries</b> to win <span class="pc-draw-name">this giveaway</span></span
+        ></span
       >
     </span>
     <span class="pc-price">$20</span>
@@ -287,18 +331,23 @@
   <a class="elButton pricing-card gold elIMG ximg" data-title="css-order-premium" href="#open-popup">
     <span class="pc-title">Premium</span>
     <span class="pc-pkg">Package</span>
-    <span class="pc-was">Was <span class="pc-base">10</span> Entries</span>
-    <span class="pc-num" data-base="10">10</span>
+    <span class="pc-was" hidden>Was <span class="pc-base">10</span> Entries</span>
+    <span class="pc-num" data-lmct-base-entries="10">10</span>
     <span class="pc-bonus">Featured <em>Draw</em><br />Entries</span>
     <span class="pc-list">
       <span class="pc-item"
-        ><span><b>10 Days</b> of wholesale petrol and market access</span></span
+        ><span><b>10 days</b> access to wholesale petrol</span></span
       >
       <span class="pc-item"
-        ><span><b>7.5% off</b> at petrol station shop</span></span
+        ><span><b>10 days</b> access to wholesale groceries</span></span
       >
       <span class="pc-item"
-        ><span><b>5 tokens</b> per 50 L of fuel</span></span
+        ><span><b>10 days</b> access to nationwide partner discounts</span></span
+      >
+      <span class="pc-item"
+        ><span
+          ><b><span class="pc-entry-count">10</span> free entries</b> to win <span class="pc-draw-name">this giveaway</span></span
+        ></span
       >
     </span>
     <span class="pc-price">$50</span>
@@ -309,18 +358,23 @@
   <a class="elButton pricing-card platinum elIMG ximg" data-title="css-order-elite" href="#open-popup">
     <span class="pc-title">Elite</span>
     <span class="pc-pkg">Package</span>
-    <span class="pc-was">Was <span class="pc-base">30</span> Entries</span>
-    <span class="pc-num" data-base="30">30</span>
+    <span class="pc-was" hidden>Was <span class="pc-base">30</span> Entries</span>
+    <span class="pc-num" data-lmct-base-entries="30">30</span>
     <span class="pc-bonus">Featured <em>Draw</em><br />Entries</span>
     <span class="pc-list">
       <span class="pc-item"
-        ><span><b>21 Days</b> of wholesale petrol and market access</span></span
+        ><span><b>21 days</b> access to wholesale petrol</span></span
       >
       <span class="pc-item"
-        ><span><b>10% off</b> at petrol station shop</span></span
+        ><span><b>21 days</b> access to wholesale groceries</span></span
       >
       <span class="pc-item"
-        ><span><b>15 tokens</b> per 50 L of fuel</span></span
+        ><span><b>21 days</b> access to nationwide partner discounts</span></span
+      >
+      <span class="pc-item"
+        ><span
+          ><b><span class="pc-entry-count">30</span> free entries</b> to win <span class="pc-draw-name">this giveaway</span></span
+        ></span
       >
     </span>
     <span class="pc-price">$100</span>
@@ -330,17 +384,16 @@
 </div>
 <script>
   (function () {
-    var wrap = document.querySelector(".pricing-wrap");
-    if (!wrap) return;
-    var m = parseFloat(wrap.getAttribute("data-multiplier")) || 1;
-    var nums = wrap.querySelectorAll(".pc-num[data-base]");
-    for (var i = 0; i < nums.length; i++) {
-      nums[i].textContent = parseFloat(nums[i].getAttribute("data-base")) * m;
-    }
-    // Hide the crossed-out "Was ..." line when the multiplier is 1 (it would match the package)
-    var was = wrap.querySelectorAll(".pc-was");
-    for (var j = 0; j < was.length; j++) {
-      was[j].style.display = m === 1 ? "none" : "";
-    }
+    const giveaway = window.LMCT_GIVEAWAY;
+    if (!giveaway) return;
+
+    document.querySelectorAll("[data-lmct-packages] .pricing-card").forEach(function (card) {
+      const number = card.querySelector(".pc-num");
+      const entries = Number(number.dataset.lmctBaseEntries) * giveaway.multiplier;
+      number.textContent = entries.toLocaleString("en-AU");
+      card.querySelector(".pc-entry-count").textContent = number.textContent;
+      card.querySelector(".pc-draw-name").textContent = giveaway.drawName;
+      card.querySelector(".pc-was").hidden = giveaway.multiplier === 1;
+    });
   })();
 </script>

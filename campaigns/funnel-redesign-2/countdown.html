@@ -202,6 +202,142 @@
       animation: none;
     }
   }
+  /* promo popup that flies back into the bar */
+  .lcdPopShade {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(3, 10, 24, 0.75);
+    cursor: pointer;
+  }
+  .lcdPop,
+  .lcdPop * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .lcdPop {
+    position: fixed;
+    z-index: 1001;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(420px, 92vw);
+    max-height: 94vh;
+    overflow: hidden auto;
+    padding: 30px 24px 22px;
+    text-align: center;
+    font-family: "Montserrat", Arial, sans-serif;
+    color: #fff;
+    background: radial-gradient(circle at 50% 30%, #1b4a8a, #0e2448 55%, #07152c);
+    border: 2px solid #b9f73e;
+    border-radius: 22px;
+    box-shadow:
+      0 0 40px rgba(185, 247, 62, 0.35),
+      0 24px 70px rgba(0, 0, 0, 0.6);
+  }
+  .lcdPop::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    animation: lcdSweep 1.1s 0.6s ease-in-out forwards;
+  }
+  @keyframes lcdSweep {
+    to {
+      left: 130%;
+    }
+  }
+  .lcdPopX {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: #c3d0e4;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lcdPopKick {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: #c3d0e4;
+  }
+  .lcdPopBig {
+    font-size: clamp(88px, 28vw, 130px);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1;
+    color: #b9f73e;
+    text-shadow: 0 0 30px rgba(185, 247, 62, 0.55);
+  }
+  .lcdPopWord {
+    font-size: 30px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .lcdPopWhen {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .lcdPopClock {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .lcdPopClock div {
+    flex: 1;
+    padding: 8px 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .lcdPopClock b {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .lcdPopClock small {
+    font-size: 10px;
+    font-weight: 600;
+    color: #c3d0e4;
+  }
+  .lcdPopCta {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 16px;
+    padding: 12px;
+    border: 0;
+    border-radius: 99px;
+    background: #b9f73e;
+    color: #07152c;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .lcdPopDate {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #c3d0e4;
+  }
 </style>
 
 <div class="lcdWrap" id="lcdWrap">
@@ -214,7 +350,7 @@
         </svg>
         <div>
           <div class="lcdTitle" id="lcdCloseTitle">Entries close in</div>
-          <div class="lcdDate" id="lcdCloseDate">31 Dec 2026 · 8:00 pm AEDT</div>
+          <div class="lcdDate" id="lcdCloseDate">19 Jan 2027 · 8:00 pm AEDT</div>
         </div>
       </div>
       <div class="lcdTimer" role="timer">
@@ -246,7 +382,7 @@
         </svg>
         <div>
           <div class="lcdTitle">Live draw</div>
-          <div class="lcdDate" id="lcdDrawDate">31 Dec 2026 · 8:30 pm AEDT</div>
+          <div class="lcdDate" id="lcdDrawDate">19 Jan 2027 · 8:30 pm AEDT</div>
         </div>
       </div>
     </div>
@@ -254,13 +390,13 @@
 </div>
 
 <script>
-  var LMCT_TARGET_DATE = "2027-01-28 20:00:00"; /* entries close */
-  var LMCT_DRAW_DATE = "2027-01-28 20:30:00"; /* live draw */
+  var LMCT_TARGET_DATE = "2027-01-19 20:00:00"; /* entries close */
+  var LMCT_DRAW_DATE = "2027-01-19 20:30:00"; /* live draw */
   var LMCT_TIMEZONE = "Australia/Sydney";
 
   /* PROMO: fill in start and end to switch it on. Leave them "" for no promo.
      Example: start: "2026-12-29 00:00:00", end: "2026-12-30 23:59:00" */
-  var LMCT_PROMO = { name: "10x", start: "", end: "" };
+  var LMCT_PROMO = { name: "10x entries", start: "", end: "" };
 
   (function () {
     if (window.LMCT_COUNTDOWN_RUNNING) return;
@@ -327,7 +463,7 @@
         e = parts(promoEnd - 1000);
       var days = (Date.UTC(e.year, e.month - 1, e.day) - Date.UTC(n.year, n.month - 1, n.day)) / 86400000;
       var when = days > 1 ? "in" : days === 1 ? "tomorrow" : e.hour >= 17 ? "tonight" : "today";
-      return LMCT_PROMO.name + " ends " + when;
+      return LMCT_PROMO.name + " end " + when;
     }
 
     function tick() {
@@ -379,5 +515,135 @@
     window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onScroll);
     onScroll();
+  })();
+  /* promo offer popup on load, then back into the bar */
+  var LMCT_CTA_TEXT = "CLICK TO WIN"; /* words on the page button the popup should click */
+  var LMCT_POPUP_SECONDS = 5;
+  (function () {
+    var title = document.getElementById("lcdCloseTitle");
+    var line = document.getElementById("lcdPromoLine");
+    if (window.LMCT_POPUP_SHOWN || !title || !line || !line.textContent) return; /* promo not live */
+    if (!document.body.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    window.LMCT_POPUP_SHOWN = true;
+
+    /* once per visit; shows again when the message changes */
+    var seen = line.textContent + "|" + LMCT_PROMO.end;
+    try {
+      if (sessionStorage.getItem("lmctPromoCard") === seen) return;
+      sessionStorage.setItem("lmctPromoCard", seen);
+    } catch (e) {
+      /* storage blocked: just show it */
+    }
+
+    var words = LMCT_PROMO.name.split(" ");
+    var multiplier = words.shift().replace("x", "×");
+    var shade = document.createElement("div");
+    var pop = document.createElement("div");
+    shade.className = "lcdPopShade";
+    pop.className = "lcdPop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", line.textContent);
+    pop.innerHTML =
+      '<button type="button" class="lcdPopX" aria-label="Close">×</button>' +
+      '<p class="lcdPopKick">LIMITED TIME</p><p class="lcdPopBig"></p><p class="lcdPopWord"></p><p class="lcdPopWhen"></p>' +
+      '<div class="lcdPopClock">' +
+      ["DAYS", "HOURS", "MINS", "SECS"]
+        .map(function (u) {
+          return "<div><b></b><small>" + u + "</small></div>";
+        })
+        .join("") +
+      "</div>" +
+      '<button type="button" class="lcdPopCta"></button><p class="lcdPopDate"></p>';
+    function put(cls, text) {
+      pop.querySelector(cls).textContent = text;
+    }
+    put(".lcdPopBig", multiplier);
+    put(".lcdPopWord", words.join(" "));
+    put(".lcdPopWhen", "Ends " + line.textContent.replace(LMCT_PROMO.name + " end ", ""));
+    put(".lcdPopCta", "Get " + multiplier + " " + words.join(" "));
+    put(".lcdPopDate", document.getElementById("lcdCloseDate").textContent);
+    document.body.appendChild(shade);
+    document.body.appendChild(pop);
+
+    /* mirror the bar digits so both always show the same time */
+    var digits = pop.querySelectorAll(".lcdPopClock b");
+    function mirror() {
+      ["lcdDays", "lcdHours", "lcdMins", "lcdSecs"].forEach(function (id, i) {
+        digits[i].textContent = document.getElementById(id).textContent;
+      });
+      if (!line.textContent) sendBack(); /* promo finished while open */
+    }
+
+    var centre = "translate(-50%, -50%) ";
+    pop.animate(
+      [
+        { transform: centre + "scale(.6)", opacity: 0 },
+        { transform: centre + "scale(1.04)", opacity: 1, offset: 0.65 },
+        { transform: centre + "scale(1)", opacity: 1 },
+      ],
+      { duration: 450, easing: "ease-out" },
+    );
+    shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+    pop.querySelector(".lcdPopBig").animate(
+      [
+        { transform: "scale(2.2)", opacity: 0 },
+        { transform: "scale(.92)", opacity: 1, offset: 0.7 },
+        { transform: "scale(1)", opacity: 1 },
+      ],
+      { duration: 450, delay: 250, fill: "backwards", easing: "ease-in" },
+    );
+
+    var gone = false,
+      clock,
+      timer;
+    function finish() {
+      gone = true;
+      clearInterval(clock);
+      clearTimeout(timer);
+      document.removeEventListener("keydown", onKey);
+      shade.style.pointerEvents = pop.style.pointerEvents = "none";
+    }
+    function sendBack() {
+      if (gone) return;
+      finish();
+      var spot = title.getClientRects().length ? title : line;
+      var to = spot.getBoundingClientRect();
+      var from = pop.getBoundingClientRect();
+      var x = to.left + to.width / 2 - (from.left + from.width / 2);
+      var y = to.top + to.height / 2 - (from.top + from.height / 2);
+      shade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: "forwards" });
+      pop.animate(
+        [
+          { transform: centre + "scale(1)", opacity: 1 },
+          { opacity: 1, offset: 0.65 },
+          { transform: "translate(calc(-50% + " + x + "px), calc(-50% + " + y + "px)) scale(.08)", opacity: 0 },
+        ],
+        { duration: 650, easing: "cubic-bezier(.5, 0, .3, 1)", fill: "forwards" },
+      ).onfinish = function () {
+        shade.remove();
+        pop.remove();
+        spot.animate([{ transform: "scale(1)" }, { transform: "scale(1.18)", color: "#b9f73e" }, { transform: "scale(1)" }], { duration: 500 });
+      };
+    }
+    function onKey(e) {
+      if (e.key === "Escape") sendBack();
+    }
+
+    pop.querySelector(".lcdPopX").addEventListener("click", sendBack);
+    shade.addEventListener("click", sendBack);
+    document.addEventListener("keydown", onKey);
+    pop.querySelector(".lcdPopCta").addEventListener("click", function () {
+      finish();
+      shade.remove();
+      pop.remove();
+      var target = Array.prototype.filter.call(document.querySelectorAll("a, button"), function (el) {
+        return el.getClientRects().length && el.textContent.toUpperCase().indexOf(LMCT_CTA_TEXT.toUpperCase()) > -1;
+      })[0];
+      if (target) target.click();
+      else console.warn("LMCT popup: no button containing " + LMCT_CTA_TEXT);
+    });
+    mirror();
+    clock = setInterval(mirror, 250);
+    timer = setTimeout(sendBack, LMCT_POPUP_SECONDS * 1000);
   })();
 </script>

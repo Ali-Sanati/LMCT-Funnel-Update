@@ -26,7 +26,7 @@
         sans-serif;
       padding: 50px 0;
       /* background: #d7eeed; */
-      background-image: linear-gradient(180deg, #c2e5e3, #e9f6f5 42%, #d7eeed 62%, #ffffff);
+      background-image: linear-gradient(180deg, #c2e5e3, #e9f6f5 42%, #d7eeed 62%, #ffff);
     }
     .pb::before,
     .pb::after {
@@ -45,12 +45,12 @@
         radial-gradient(ellipse at 10% 18%, #1292fb73, transparent 48%), radial-gradient(ellipse at 88% 52%, #8adef787, transparent 46%),
         radial-gradient(ellipse at 48% 10%, #ffffffb3, transparent 48%);
     }
-    .pb::after {
+    /* .pb::after {
       bottom: -4%;
       height: min(58%, 950px);
-      /* background: radial-gradient(ellipse at 10% 83%, #4996f292, transparent 62%), radial-gradient(ellipse at 90% 78%, #72b9fa9c, transparent 64%); */
+      background: radial-gradient(ellipse at 10% 83%, #4996f292, transparent 62%), radial-gradient(ellipse at 90% 78%, #72b9fa9c, transparent 64%);
       animation-direction: alternate-reverse;
-    }
+    } */
     @keyframes pb-backdrop-drift {
       from {
         transform: translate3d(5%, 0, 0);
@@ -467,6 +467,20 @@
     }
 
     /* Feature cards: Petrol blue, Market lime, Tokens navy */
+    /* four cards as 2 x 2 on wider screens */
+    @container lmct-benefits (min-width: 861px) {
+      .pb .pb-fcards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .pb .pb-fc--sky {
+      color: #0a1f44;
+      background: linear-gradient(160deg, #e6f4ff, #a9daff 60%, #79c8ff);
+    }
+    .pb .pb-fc--sky .pb-fc-strip {
+      border-top-color: #0a1f4426;
+      background: #0a1f4414;
+    }
     .pb-sr {
       position: absolute;
       width: 1px;
@@ -567,11 +581,38 @@
       letter-spacing: -0.03em;
       text-transform: uppercase;
     }
+    .pb .pb-fc h3.pb-fc-word {
+      container-type: inline-size;
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+    .pb .pb-fc-word > span[aria-hidden] {
+      font-size: min(1em, 27cqw);
+    }
     .pb .pb-fc-desc {
       max-width: 34ch;
       font-size: 15px;
       line-height: 1.55;
       opacity: 0.92;
+    }
+    .pb .pb-fc-terms {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      opacity: 0.75;
+    }
+    /* longer bullets on the Earn card: let the strip sit in the flow so it can't cover text */
+    @container lmct-benefits (min-width: 861px) {
+      .pb .pb-fc.pb-fc--navy {
+        padding-bottom: 28px;
+      }
+      .pb .pb-fc-terms {
+        margin-bottom: 16px;
+      }
+      .pb .pb-fc--navy .pb-fc-strip {
+        position: relative;
+        margin: auto -28px -28px;
+      }
     }
     .pb-fc-strip {
       position: absolute;
@@ -1041,12 +1082,12 @@
       <ul class="pb-fcards">
         <li class="pb-fc pb-fc--blue" style="--i: 0">
           <div class="pb-fc-top">
-            <span class="pb-fc-count">01 / 03</span>
+            <span class="pb-fc-count">01 / 04</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3" /></svg>
           </div>
           <p class="pb-fc-kick">LMCT+ Petrol</p>
           <h3 class="pb-fc-word"><span aria-hidden="true">Fuel</span><span class="pb-sr">Wholesale petrol</span></h3>
-          <p class="pb-fc-desc">Save an estimated $10 per 50 L fill-up at LMCT+ Petrol locations.</p>
+          <p class="pb-fc-desc">Gain access to our wholesale petrol stations.</p>
           <div class="pb-fc-strip">
             <span class="pb-fc-ghost" aria-hidden="true">Fuel</span>
             <ul>
@@ -1057,12 +1098,12 @@
         </li>
         <li class="pb-fc pb-fc--lime" style="--i: 1">
           <div class="pb-fc-top">
-            <span class="pb-fc-count">02 / 03</span>
+            <span class="pb-fc-count">02 / 04</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h18l-2 11H5L3 9zM8 9l3-5M16 9l-3-5" /></svg>
           </div>
           <p class="pb-fc-kick">LMCT+ Market</p>
           <h3 class="pb-fc-word"><span aria-hidden="true">Shop</span><span class="pb-sr">Member grocery pricing</span></h3>
-          <p class="pb-fc-desc">Save an estimated $23 per $100 grocery shop at LMCT+ Market locations.</p>
+          <p class="pb-fc-desc">Gain access to our wholesale markets.</p>
           <div class="pb-fc-strip">
             <span class="pb-fc-ghost" aria-hidden="true">Shop</span>
             <ul>
@@ -1071,30 +1112,45 @@
             </ul>
           </div>
         </li>
-        <li class="pb-fc pb-fc--navy" style="--i: 2">
+        <li class="pb-fc pb-fc--sky" style="--i: 2">
           <div class="pb-fc-top">
-            <span class="pb-fc-count">03 / 03</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <span class="pb-fc-count">03 / 04</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6v12M17.5 6v12M3.5 9v6M20.5 9v6M6.5 12h11" /></svg>
+          </div>
+          <p class="pb-fc-kick">LMCT+ Gym</p>
+          <h3 class="pb-fc-word"><span aria-hidden="true">Train</span><span class="pb-sr">Upcoming gyms</span></h3>
+          <p class="pb-fc-desc">Gain access to our upcoming gyms.</p>
+          <div class="pb-fc-strip">
+            <span class="pb-fc-ghost" aria-hidden="true">Train</span>
+            <ul>
+              <li>Coming soon</li>
+            </ul>
+          </div>
+        </li>
+        <li class="pb-fc pb-fc--navy" style="--i: 3">
+          <div class="pb-fc-top">
+            <span class="pb-fc-count">04 / 04</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="stroke-width: 1.5">
               <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4" />
+              <path d="M14.75 9.25C14.4 8.2 13.3 7.5 12 7.5c-1.6 0-2.75.95-2.75 2.25S10.4 11.6 12 12s2.75 1 2.75 2.25c0 1.3-1.15 2.25-2.75 2.25-1.3 0-2.4-.7-2.75-1.75" />
+              <line x1="12" x2="12" y1="5.75" y2="7.5" />
+              <line x1="12" x2="12" y1="16.5" y2="18.25" />
             </svg>
           </div>
           <p class="pb-fc-kick">Tokens</p>
           <h3 class="pb-fc-word"><span aria-hidden="true">Earn</span><span class="pb-sr">Earn tokens</span></h3>
-          <p class="pb-fc-desc">Earn tokens for every 50 L of fuel or $20 spent in the petrol shop or market.</p>
+          <p class="pb-fc-desc">Get rewarded when you fill up or shop at participating LMCT+ Petrol and LMCT+ Market locations.</p>
+          <p class="pb-fc-terms">Token allocations vary by membership package. Eligibility and purchase conditions apply.</p>
           <div class="pb-fc-strip">
             <span class="pb-fc-ghost" aria-hidden="true">Earn</span>
             <ul>
-              <li>Per 50 L of fuel</li>
-              <li>Per $20 spent</li>
+              <li>Every 50L of fuel purchased</li>
+              <li>Every $20 spent in-store</li>
             </ul>
           </div>
         </li>
       </ul>
-      <p class="pb-access-note">
-        Estimated savings assume one 50 L fill-up or one $100 shop a week, which is about $520 and $1,200 a year. Actual savings vary with fuel prices and the products you buy. Your access period
-        depends on the package you choose.
-      </p>
+      <p class="pb-access-note">Your access period depends on the package selected.</p>
 
       <details class="pb-extras">
         <summary>
