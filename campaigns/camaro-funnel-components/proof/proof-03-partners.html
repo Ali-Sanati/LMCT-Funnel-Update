@@ -1,0 +1,241 @@
+<style>
+  .lmct-offers {
+    width: 100%;
+    max-width: 1170px;
+    margin: auto;
+    padding: 18px 0 10px;
+    text-align: center;
+    color: #071b40;
+    font:
+      500 15px/1.45 Montserrat,
+      Arial,
+      sans-serif;
+    container-type: inline-size;
+  }
+  .lmct-offers h2 {
+    margin: 0;
+    font:
+      italic 900 clamp(26px, 4cqw, 44px)/1.08 Montserrat,
+      Arial,
+      sans-serif;
+    color: inherit;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .lmct-offers h2 span {
+    color: #005ae8;
+  }
+  .lmct-offers p {
+    color: #455977;
+    margin: 12px auto 0;
+    font-size: 13px;
+    text-wrap: balance;
+  }
+  .lmct-offers .offer-brands {
+    margin-top: 20px;
+    display: flex;
+    overflow-x: auto;
+    overflow-anchor: none;
+    --edge: min(5%, 56px);
+    --fade: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+    scrollbar-width: thin;
+    gap: 10px;
+  }
+  .lmct-offers .offer-brands span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 clamp(116px, 21cqw, 246px);
+    box-sizing: border-box;
+    background: #fff;
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid #d7e6f6;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .lmct-offers img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+  .lmct-offers .offer-brands:not(.live) span {
+    background: #0a244b;
+    color: white;
+  }
+  /* The backup artwork consists of transparent wordmarks with no margins. */
+  .lmct-offers .offer-brands:not(.live) img {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: 84%;
+    max-height: 80%;
+  }
+  .lmct-offers .offer-brands.running {
+    scrollbar-width: none;
+  }
+  .lmct-offers .offer-brands.running::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+<section class="lmct-offers">
+  <h2><span>2,000+</span> partner discounts</h2>
+  <div class="offer-brands" tabindex="0" aria-label="Partner logos">
+    <span><img alt="Ultra Tune" src="https://images.clickfunnels.com/4b/92a806912a47b79e4ade4a9b561e3b/Untitled-3_0001_UT.png" /></span>
+    <span><img alt="Lotus Caravans" src="https://images.clickfunnels.com/33/8ce54dd43245b0a20f430e633f2ebb/Untitled-3_0005_lotus.png" /></span>
+    <span><img alt="Adore Beauty" src="https://images.clickfunnels.com/36/8f3a79fbf14bb3a29946b9797d5c3c/Untitled-3_0003_adore.png" /></span>
+    <span><img alt="Betta" src="https://images.clickfunnels.com/e0/dcf01335c54787b0a344d1e2ca3750/Untitled-3_0006_betta.png" /></span>
+    <span><img alt="Flipside" src="https://images.clickfunnels.com/7a/19042013274caeb76f74573b18ce93/Untitled-3_0004_flippy.png" /></span>
+    <span><img alt="Elite Supplements" src="https://images.clickfunnels.com/6a/7a0d3371d34f1ba7fffdba9be9de7a/Untitled-3_0000_Layer-7-copy.png" /></span>
+  </div>
+  <p>Partner access and discounts vary by membership level. Conditions apply.</p>
+</section>
+<script>
+  (function () {
+    const root = document.querySelector(".lmct-offers:not([data-proof-ready])");
+    if (!root) return;
+    root.setAttribute("data-proof-ready", "");
+    const grid = root.querySelector(".offer-brands");
+    // Recycle fully offscreen items so each story or logo exists only once.
+    function startMarquee(track, speed) {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      let visible = !window.IntersectionObserver;
+      let hovering = false;
+      let pressed = false;
+      let lastTime = 0;
+      let remainder = 0;
+      let resumeAt = 0;
+      let frame = 0;
+
+      function sync() {
+        cancelAnimationFrame(frame);
+        lastTime = 0;
+        if (visible && !reduced.matches && !pressed && !hovering && !track.querySelector(".expanded") && !track.matches(":focus-visible") && !track.querySelector(":focus-visible")) {
+          frame = requestAnimationFrame(tick);
+        }
+      }
+      function tick(now) {
+        if (!track.isConnected) return;
+        const elapsed = lastTime ? Math.min(now - lastTime, 60) : 0;
+        lastTime = now;
+        if (now >= resumeAt && track.children.length > 1 && track.scrollWidth > track.clientWidth) {
+          const first = track.firstElementChild;
+          const step = first.nextElementSibling.offsetLeft - first.offsetLeft;
+          let x = track.scrollLeft + remainder - (speed * elapsed) / 1000;
+          if (step > 0 && x < 0) {
+            track.prepend(track.lastElementChild);
+            x += step;
+          }
+          track.scrollLeft = x;
+          remainder = x - track.scrollLeft;
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      function delay() {
+        resumeAt = performance.now() + 1600;
+        remainder = 0;
+      }
+      reduced.addEventListener("change", sync);
+      track.addEventListener("pointerenter", (e) => {
+        hovering = e.pointerType === "mouse";
+        sync();
+      });
+      track.addEventListener("pointerleave", () => {
+        hovering = false;
+        sync();
+      });
+      track.addEventListener("pointerdown", () => {
+        pressed = true;
+        sync();
+      });
+      function release() {
+        if (!pressed) return;
+        pressed = false;
+        delay();
+        sync();
+      }
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+      track.addEventListener("touchend", delay, { passive: true });
+      track.addEventListener("focusin", sync);
+      track.addEventListener("focusout", () => requestAnimationFrame(sync));
+      track.addEventListener("click", sync);
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          sync();
+        }).observe(track);
+      }
+      sync();
+    }
+    grid.classList.add("running");
+    startMarquee(grid, 44);
+    grid.addEventListener(
+      "error",
+      (event) => {
+        if (event.target.tagName === "IMG") event.target.parentElement.textContent = event.target.alt;
+      },
+      true,
+    );
+
+    function render(data) {
+      const list = data.data
+        .filter((p) => p.status === "published" && p.name && /^https:\/\//.test(p.image))
+        .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+        .slice(0, 24);
+      if (list.length < 6) return false;
+      const total = Number(data.meta && data.meta.total);
+      if (total >= 100) {
+        root.querySelector("h2 span").textContent = (Math.floor(total / 100) * 100).toLocaleString("en-AU") + "+";
+      }
+      const brands = list.map((partner) => {
+        const tile = document.createElement("span");
+        const logo = document.createElement("img");
+        logo.alt = partner.name;
+        logo.loading = "lazy";
+        logo.src = partner.image;
+        tile.appendChild(logo);
+        return tile;
+      });
+      grid.classList.add("live");
+      grid.replaceChildren(...brands);
+      grid.scrollLeft = 0;
+      return true;
+    }
+    const endpoint = "https://api.lmctplus.com/api/v1/partners?offset=0&limit=100";
+    const cacheKey = "lmct:partners:v1:" + endpoint;
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached && render(JSON.parse(cached))) return;
+    } catch {
+      // Storage may be blocked or the saved data unreadable.
+    }
+    fetch(endpoint)
+      .then((response) => {
+        if (!response.ok) throw new Error("Partner feed unavailable");
+        return response.json();
+      })
+      .then((data) => {
+        if (!render(data)) return;
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify(data));
+        } catch {
+          // The live logos are still usable without storage.
+        }
+      })
+      .catch(() => {
+        /* Keep the six supplied partner logos. */
+      });
+  })();
+</script>

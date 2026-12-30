@@ -1,0 +1,116 @@
+<style>
+/* Shared styles for the LMCT+ monthly Entry offer */
+.lmct-mo, .lmct-mo * { box-sizing:border-box }
+.lmct-mo {
+  --ink:#071a43; --blue:#004bdd;
+  font:500 16px/1.4 "Segoe UI",Arial,sans-serif;
+  background:#0059e8 url("https://images.clickfunnels.com/ee/daae7f50d54b8d9bab1ec271cbd9b2/lmct27b-sky.jpg") center/cover no-repeat;
+  color:var(--ink); text-align:center; overflow:hidden;
+}
+.lmct-mo :is(p,h1,h2,ul,li,figure) { margin:0; padding:0 }
+.lmct-mo .mo-stage {
+  width:min(94%,1050px); margin:auto; display:grid; grid-template-columns:1.08fr 1fr;
+  gap:4%; align-items:center; padding:clamp(36px,4vw,64px) 0;
+}
+.lmct-mo .mo-poster,.lmct-mo .mo-ticket { container-type:inline-size; min-width:0 }
+.lmct-mo .mo-brand { display:block; width:34%; margin:auto }
+.lmct-mo .mo-poster h1 { line-height:1; margin:4cqw 0 0 }
+.lmct-mo .mo-display {
+  display:block; width:100%; height:auto; overflow:visible;
+  font:900 134px Impact,"Arial Black",Arial,sans-serif;
+  font-synthesis:none; text-anchor:middle; stroke:#061a40; stroke-width:12;
+  stroke-linejoin:round; paint-order:stroke fill;
+  filter:drop-shadow(0 5px 0 #061a40) drop-shadow(0 3px 0 white) drop-shadow(0 7px 5px #002e8688);
+}
+.lmct-mo .mo-ribbon {
+  position:relative; isolation:isolate; width:80%; margin:1cqw auto 0; transform:rotate(-3deg);
+  font:italic 900 5.1cqw/1.12 "Segoe UI",Arial,sans-serif; text-transform:uppercase;
+  color:white; letter-spacing:-.035em; filter:drop-shadow(0 4px 2px #00237170);
+}
+.lmct-mo .mo-ribbon span {
+  display:block; padding:2.1cqw 0; border-radius:1cqw; border:.6cqw solid #ffda3e;
+  background:linear-gradient(#ff3246,#bf0022); text-shadow:0 2px #90051b;
+}
+.lmct-mo .mo-ribbon::before {
+  position:absolute; content:""; inset:18% -10% -12%; background:#ac0724; z-index:-1;
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+}
+.lmct-mo .mo-art { position:relative; height:47cqw; margin-top:6cqw }
+.lmct-mo .mo-pass {
+  position:absolute; width:58%; height:79%; top:5%; left:21%; transform:rotate(-9deg);
+  overflow:hidden; border-radius:3.6cqw; border:.4cqw solid #93edff; color:white;
+  background:linear-gradient(128deg,#098cff,#0734ba 48%,#031750);
+  box-shadow:0 .8cqw 0 #001b62,0 3cqw 5cqw #00236780;
+  text-align:left; padding:4cqw;
+}
+.lmct-mo .mo-pass::before {
+  content:""; position:absolute; inset:0;
+  background:repeating-radial-gradient(ellipse at 120% 125%,transparent 0 2cqw,#80eaff38 2.1cqw 2.25cqw);
+  mask-image:linear-gradient(115deg,transparent 30%,#000);
+}
+.lmct-mo .mo-pass img { width:50%; display:block }
+.lmct-mo .mo-pass span { display:block; margin-top:9cqw; font-size:2.5cqw; font-weight:700; letter-spacing:.16em }
+.lmct-mo .mo-pass b { font:italic 900 6cqw/1 "Segoe UI",Arial,sans-serif }
+.lmct-mo .mo-prop { position:absolute; object-fit:contain; filter:drop-shadow(0 2cqw 1.3cqw #05257245) }
+.lmct-mo .mo-fuel { width:30%; height:76%; left:0; bottom:0 }
+.lmct-mo .mo-food { width:39%; height:85%; right:0; bottom:1% }
+.lmct-mo .mo-ticket {
+  background:white; border-radius:24px; border:4px solid white;
+  box-shadow:0 6px #0038ae,0 18px 40px #002c8560; overflow:hidden;
+}
+.lmct-mo .mo-price { background:linear-gradient(#eaf6ff,#fff); padding:5cqw 4cqw 4cqw }
+.lmct-mo .mo-price h2 { font-size:clamp(17px,5cqw,24px); font-weight:900; letter-spacing:-.035em; line-height:1.2 }
+.lmct-mo .mo-rate { display:flex; justify-content:center; align-items:center; gap:3cqw; margin:2cqw 0; color:var(--blue) }
+.lmct-mo .mo-rate strong { font-size:clamp(64px,21cqw,104px); line-height:.98; letter-spacing:-.08em; font-weight:900; transform:skew(-5deg) }
+.lmct-mo .mo-rate span { font-size:clamp(15px,4.4cqw,21px); font-weight:800; text-align:left; line-height:1.15 }
+.lmct-mo .mo-rate small { display:block; color:var(--ink); font-size:.82em; margin-top:.25em }
+.lmct-mo .mo-saving { display:inline-block; padding:.38em .92em; background:#ffea51; border-radius:6px; font-size:clamp(13px,3.85cqw,18px); font-weight:800 }
+.lmct-mo .mo-benefits {
+  list-style:none; padding:4cqw 6cqw; border-block:2px dashed #c2d8f3; text-align:left;
+  display:grid; gap:3cqw; font-size:clamp(13px,3.9cqw,18px);
+}
+.lmct-mo .mo-benefits li { display:flex; align-items:center; gap:3cqw; font-weight:700; line-height:1.2 }
+.lmct-mo .mo-benefits svg { flex:none; width:1.45em; height:1.45em; fill:none; stroke:var(--blue); stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round }
+.lmct-mo .mo-benefits small { display:block; color:#455879; font-weight:500; font-size:.87em; margin-top:.22em }
+.lmct-mo .mo-terms { margin:4cqw 4cqw 3cqw; font-size:clamp(14px,3.85cqw,18px); line-height:1.35; font-weight:600 }
+.lmct-mo .mo-terms b { display:block; font-weight:800 }
+.lmct-mo .mo-join {
+  display:block; width:92%; margin:0 auto; padding:4cqw 1em; border-radius:14px; border:0;
+  background:linear-gradient(165deg,#caff40,#78f414); box-shadow:0 5px #38810b;
+  font:italic 900 clamp(16px,4.8cqw,23px)/1.2 "Segoe UI",Arial,sans-serif; color:#071a32; text-decoration:none;
+}
+.lmct-mo .mo-join:hover { filter:brightness(1.05) }
+.lmct-mo .mo-decline { display:inline-block; margin:9px 0 4px; padding:12px; color:#405378; text-decoration:underline; font-size:14px; font-weight:600 }
+.lmct-mo a:focus-visible { outline:3px solid #0053ed; outline-offset:5px }
+@media(max-width:799px) {
+  .lmct-mo { background-position:center top; background-size:auto 100% }
+  .lmct-mo .mo-stage { display:block; max-width:475px; padding:15px 0 20px }
+  .lmct-mo .mo-poster { width:min(79%,305px); margin:auto }
+  .lmct-mo .mo-art { height:39cqw; margin-top:5cqw }
+  .lmct-mo .mo-pass { width:50%; left:25%; padding:3cqw }
+  .lmct-mo .mo-pass span { margin-top:6cqw }
+  .lmct-mo .mo-fuel { left:4% }
+  .lmct-mo .mo-food { right:4% }
+  .lmct-mo .mo-price { padding:3.5cqw 3cqw }
+  .lmct-mo .mo-benefits { padding:3.5cqw 5cqw; gap:2.7cqw }
+  .lmct-mo .mo-terms { margin:3cqw 2cqw }
+  .lmct-mo .mo-ticket { margin-top:4px; border-radius:18px }
+}
+
+/* For separate ClickFunnels elements within the membership section */
+[data-title="entry-monthly-offer"] {
+  background:#0059e8 url("https://images.clickfunnels.com/ee/daae7f50d54b8d9bab1ec271cbd9b2/lmct27b-sky.jpg") center/cover no-repeat !important;
+  padding:16px 0 !important;
+}
+[data-title="entry-monthly-offer"] .lmct-mo { background:transparent; max-width:465px; margin:auto }
+[data-title="entry-monthly-offer"] .mo-poster { max-width:340px; margin:0 auto 10px }
+[data-title="entry-monthly-offer"] .mo-ticket { border-radius:18px 18px 0 0; box-shadow:none }
+[data-title="entry-monthly-offer"] .mo-ticket.mo-bottom { border-radius:0 0 18px 18px; border-top:0; padding-bottom:4px }
+[data-title="entry-monthly-offer"] .mo-ticket.mo-middle { border-radius:0; border-block:0 }
+[data-title="entry-monthly-offer"] [data-title="real-membership-oto"] a {
+  color:#061636!important; background:linear-gradient(165deg,#caff40,#78f414)!important;
+  box-shadow:0 5px #38810b!important; border-radius:14px!important; text-shadow:none!important;
+  font:italic 900 18px/1.25 "Segoe UI",Arial,sans-serif!important; padding:16px!important;
+}
+[data-title="entry-monthly-offer"] a[href$="#no-link"] { color:#061636!important; background:white!important; text-decoration:underline!important; text-shadow:none!important }
+</style>

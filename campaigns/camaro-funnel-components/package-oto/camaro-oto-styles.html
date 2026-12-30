@@ -1,0 +1,225 @@
+<style>
+  /* Shared offer section. Native product visibility stays with ClickFunnels. */
+  [data-title="1-Both-Oto-Section"]:has(.otoBenefitsIntro) {
+    background: linear-gradient(180deg, #0039b344, transparent 30%, #f4faff 64%, white),
+      url("https://images.clickfunnels.com/ee/daae7f50d54b8d9bab1ec271cbd9b2/lmct27b-sky.jpg") center top / 100% 64% no-repeat,
+      #0053ed !important;
+    padding: 0 0 18px !important; margin: 0 auto !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  [data-title="1-Both-Oto-Section"]:has(.otoBenefitsIntro) > .containerInner { width: 100% !important; max-width: none !important; padding: 0 !important; }
+  @media (max-width: 800px) {
+    [data-title="1-Both-Oto-Section"]:has(.otoBenefitsIntro) {
+      background-size: auto, auto 64%, auto !important;
+    }
+  }
+  [data-title="1-Both-Oto-Section"] .row:has(.otoBenefitsIntro,.otoBoostDesign,[data-title="otoDeclineLink"]) {
+    max-width: 500px !important;
+    width: 94% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  [data-title="1-Both-Oto-Section"] .row:has(.otoBenefitsIntro,.otoBoostDesign,[data-title="otoDeclineLink"]) :is(.innerContent,.col-inner) {
+    padding: 0 !important;
+  }
+  [data-title="1-Both-Oto-Section"] .de:has(.otoBenefitsIntro,.otoImageFrame,.otoCheckoutOffer,.otoOneClick,.otoScreenTimer),
+  [data-title="1-Both-Oto-Section"] [data-title="otoDeclineLink"] { margin-top: 0 !important; }
+  [data-title="2-UrgencyBar-Row"]:has(.epsBannerRoot) {
+    max-width: none !important; width: 100% !important; padding: 0 !important;
+    background: repeating-linear-gradient(130deg,#ffffff0c 0 10px,transparent 10px 20px),linear-gradient(110deg,#ad0323,#ed1036,#b80822);
+    border-bottom: 2px solid #ffc829 !important;
+  }
+  :is(.otoBenefitsIntro,.otoImageFrame,.otoCheckoutOffer,.otoScreenTimer,.epsBannerRoot,.otoOneClick) {
+    box-sizing: border-box;
+    font-family: "Segoe UI",Arial,sans-serif;
+    color: #061636;
+    text-align: center;
+  }
+  .epsBannerRoot .epsBannerInner {
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    padding: 7px 0; color:white; text-transform:uppercase; font:italic 900 16px/1 "Segoe UI",Arial,sans-serif;
+  }
+  .epsBannerRoot .otoScreenTimerBox {
+    display:flex; align-items:center; gap:6px; font:900 21px/1 "Segoe UI",Arial,sans-serif;
+    font-variant-numeric: tabular-nums; padding:6px 10px; background:#07183b; color:#fff9d8; border-radius:7px;
+  }
+  .epsBannerRoot svg, .otoOneClick svg { width:1em; height:1em; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; }
+  /* Keep the original countdown's secondary text hook. Show its text at expiry. */
+  .epsBannerRoot #epsCountText { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .epsBannerRoot:has([aria-label="This deal has expired"]) strong { display:none; }
+  .epsBannerRoot:has([aria-label="This deal has expired"]) #epsCountText { position:static; clip-path:none; width:auto; height:auto; order:-1; }
+  .otoScreenTimer { padding:10px 0 7px; font-size:13px; line-height:1.3; font-weight:700; color:white; text-shadow:0 1px 4px #003578; }
+  .otoBenefitsIntro { container-type:inline-size; padding-bottom:16px; }
+  .otoBenefitsIntro h1 { margin:0; line-height:1; }
+  .otoBenefitsIntro h1 svg {
+    display:block; width:100%; height:auto;
+    font-family:Impact,"Arial Black",sans-serif; font-weight:900; font-synthesis:none; text-anchor:middle;
+    stroke:none;
+    filter:drop-shadow(0 4px 0 #061636) drop-shadow(0 2px 0 white);
+  }
+  .otoBenefitsIntro text { stroke:#071939; stroke-width:9; }
+  .otoBenefitsIntro p {
+    position:relative; isolation:isolate; margin:1.5cqw auto 1cqw; width:82%; transform:rotate(-2deg);
+    font: italic 900 4.1cqw/1.25 "Segoe UI",Arial,sans-serif; text-transform:uppercase; letter-spacing:-.03em;
+    color:white; filter:drop-shadow(0 3px 1px #05216661);
+  }
+  .otoBenefitsIntro p span {
+    display:block; background:linear-gradient(#ff3845,#c90028); padding:1.4cqw 0;
+    border:2px solid #ffd338; border-radius:5px;
+  }
+  .otoBenefitsIntro p::before {
+    content:""; position:absolute; inset:17% -8% -12%; z-index:-1; background:#b60526;
+    clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+  }
+  .otoBenefitsIntro b { color:#fff14b; font-weight:900; }
+  .otoImageFrame {
+    border-radius:19px; overflow:hidden; background:white; border:3px solid #0748ce;
+    box-shadow:0 5px 0 #073399,0 12px 24px #023d9444;
+  }
+  .otoBoostDesign {
+    display:grid; grid-template-columns:40% 60%; container-type:inline-size; background:white;
+  }
+  .otoBoostPhotoWrap {
+    display:grid; align-content:center; justify-items:center; gap:.4cqw; padding:1.5cqw 0;
+    background:radial-gradient(ellipse,white 30%,#e6f3ff); border-right:1px dashed #a2bee2;
+    font-size:clamp(11px,3.3cqw,18px); font-weight:800; line-height:1.15;
+  }
+
+  .otoBoostPhotoWrap strong { font-size:1.12em; font-weight:900; font-style:italic; letter-spacing:-.04em; }
+  .otoBoostPhotoWrap span { color:#0053d3; }
+  .otoImageFrame .otoBoostPhoto { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+  .otoBoostPanel { padding:2cqw 2cqw 1cqw; display:grid; align-content:space-evenly; }
+  .otoBoostDesign .otoBoostHead,
+  .otoBoostDesign .otoBoostRow {
+    display: grid;
+    grid-template-columns: 1fr 6cqw 1fr;
+    align-items: center;
+    text-transform: uppercase;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #455671;
+    font-size: clamp(10px, 2.6cqw, 13px);
+    letter-spacing: .04em;
+  }
+  .otoBoostDesign .otoBoostHead span:last-child {
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .22em;
+    background: #0056ed;
+    border-radius: 5px;
+    padding: .35em 0;
+    color: white;
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+  .otoBoostHead svg { width: .8em; height: 1em; fill: currentColor; }
+  .otoBoostDesign .otoBoostRow { padding: 1.25cqw 0; }
+  .otoBoostRow + .otoBoostRow { border-top: 1px solid #c6d9f1; }
+  .otoBoostDesign .otoBoostRow b {
+    display: block;
+    font-size: clamp(21px, 6.4cqw, 34px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.035em;
+    color: #061636;
+    margin-bottom: .15em;
+    text-transform: none;
+  }
+  .otoBoostDesign .otoBoostRow .otoBoostDays { font-size: clamp(16px, 4.9cqw, 26px); }
+  .otoBoostDesign .otoBoostRow span:last-child b { color: #0053ed; }
+  .otoBoostDesign .otoBoostRow:last-child {
+    font-size: clamp(10px, 2.45cqw, 13px);
+    letter-spacing: 0;
+  }
+  .otoBoostDesign .otoAccessBenefits {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: 2cqw 0;
+    background: #edf6ff;
+    border-top: 1px solid #c6d9f1;
+    list-style: none;
+    font-size: clamp(12px, 3.35cqw, 16px);
+    line-height: 1.16;
+    font-weight: 700;
+  }
+  .otoAccessBenefits li {
+    display: grid;
+    justify-items: center;
+    gap: .4em;
+    margin: 0;
+    padding: 0;
+  }
+  .otoAccessBenefits li + li { border-left: 1px solid #c6d9f1; }
+  .otoAccessBenefits span { max-width: 6em; }
+  .otoBoostDesign .otoAccessBenefits svg {
+    color: #0053ed;
+    stroke-width: 1.8;
+    width: 1.65em;
+    height: 1.65em;
+  }
+  .otoAccessBenefits svg,
+  .otoBoostDesign .otoBoostArrow,
+  .otoBoostDesign .otoBoostBonus svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .otoBoostDesign .otoBoostArrow { color: #0053ed; justify-self: center; }
+  .otoBoostDesign .otoBoostBonus {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 2cqw 0;
+    background: linear-gradient(#fff179, #ffcd25);
+    color: #061636;
+    font-size: clamp(11px, 3.55cqw, 18px);
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .otoBoostDesign .otoBoostBonus > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .42em;
+  }
+  .otoBoostBonus > span + span { border-left: 1px solid #06380b66; }
+  .otoCheckoutOffer { container-type:inline-size; margin:18px auto 0; }
+  .otoPriceLine { display:flex; align-items:center; justify-content:center; gap:3cqw; line-height:1; }
+  .otoPriceLabel { text-align:right; font-size:clamp(13px,3.6cqw,18px); font-weight:800; }
+  .otoPriceLabel s { display:block; color:#586882; margin-top:4px; text-decoration:line-through #db1134 2px; }
+  .otoPriceLine strong { font-size:clamp(44px,13cqw,65px); letter-spacing:-.055em; font-weight:900; transform:skew(-5deg); }
+  .otoHalf { padding:.36em .58em; border-radius:6px; background:#d90d30; color:white; font-size:clamp(12px,3.7cqw,18px); font-weight:900; transform:rotate(-5deg); }
+  .otoCheckoutOffer p { margin:7px auto 0; color:#364863; font-size:clamp(12px,3.2cqw,14px); line-height:1.3; font-weight:600; }
+  [data-title="1-Both-Oto-Section"] [data-title="claim-offer"] a[href*="#yes-link-multi"] {
+    display:flex !important; justify-content:center; align-items:center; position:relative; width:100% !important;
+    box-sizing:border-box; padding:16px 32px !important; border:0 !important; border-radius:14px !important;
+    background:linear-gradient(165deg,#caff41,#78f614) !important; color:#061636 !important;
+    box-shadow:0 5px 0 #377707,0 9px 14px #0e601524 !important; text-shadow:none !important;
+    text-decoration:none !important; font:italic 900 clamp(16px,4.6vw,22px)/1.2 "Segoe UI",Arial,sans-serif !important;
+  }
+  [data-title="1-Both-Oto-Section"] :is([data-title="claim-offer"],[data-title="otoDeclineLink"]) .elButtonMain { font:inherit !important; color:inherit !important; }
+  [data-title="1-Both-Oto-Section"] [data-title="claim-offer"] a[href*="#yes-link-multi"]::after {
+    content:""; position:absolute; right:5%; width:1em; height:1em; background:currentColor;
+    clip-path:polygon(0 42%,70% 42%,40% 12%,52% 0,100% 50%,52% 100%,40% 88%,70% 58%,0 58%);
+  }
+  .otoOneClick { display:flex; align-items:center; justify-content:center; gap:5px; margin:15px 0 2px; font-size:13px; font-weight:700; }
+  [data-title="1-Both-Oto-Section"] [data-title="otoDeclineLink"] a[href$="#no-link"] {
+    display:block; padding:12px 0 !important; background:transparent !important; color:#405476 !important;
+    text-decoration:underline !important; font:700 14px/1.4 "Segoe UI",Arial,sans-serif !important;
+    box-shadow:none !important; text-shadow:none !important; border:0 !important; text-align:center;
+  }
+  [data-title="1-Both-Oto-Section"] :is([data-title="claim-offer"],[data-title="otoDeclineLink"]) a:focus-visible {
+    outline:3px solid #0053ed; outline-offset:5px;
+  }
+</style>
+
+

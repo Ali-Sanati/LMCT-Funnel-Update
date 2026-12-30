@@ -1,0 +1,178 @@
+<!-- LMCT+ partner credit prizes | ClickFunnels Custom HTML -->
+<style>
+  .lmct-credit-prizes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1170px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    font-family: Montserrat, Arial, sans-serif;
+    color: #061938;
+    text-align: left;
+  }
+
+  .lmct-credit-prizes * { box-sizing: border-box; }
+  .lmct-credit-prizes .credit-ticket {
+    --paper: linear-gradient(122deg, #b7cbe1, #f8fcff 30%, #deebf8 56%, #9bafc9 85%, #e6f1ff);
+    --edge: #8da5c3;
+    --shine: #f4fbff;
+    --accent: #85d8ff;
+    --foil: #1664c7;
+    position: relative;
+    container-type: inline-size;
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 2px var(--shine), 0 4px var(--edge), 0 12px 23px #020f2552;
+    margin: 0 0 5px;
+    min-width: 0;
+    -webkit-mask: radial-gradient(circle 10px at 59% 0, transparent 94%, black 100%),
+                  radial-gradient(circle 10px at 59% 100%, transparent 94%, black 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .lmct-credit-prizes .credit-bronze {
+    --paper: linear-gradient(122deg, #dc9767, #ffe7cd 31%, #ffcda4 57%, #ce7849 87%, #ffcd9e);
+    --edge: #ad5a35;
+    --shine: #ffe9d1;
+    --accent: #ffce88;
+    --foil: #cc541d;
+  }
+
+  .lmct-credit-prizes .credit-body {
+    display: grid;
+    grid-template-columns: 59% 41%;
+    align-items: stretch;
+    background: repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 3px);
+  }
+  .lmct-credit-prizes .credit-label {
+    padding: 5.7cqw 2cqw 6cqw 6cqw;
+    position: relative;
+  }
+  .lmct-credit-prizes .credit-label::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    inset-block: 14px;
+    border-right: 2px dashed #06193844;
+  }
+  .lmct-credit-prizes .credit-place {
+    display: inline-block;
+    padding: 1.15cqw 3.1cqw;
+    background: #071b3e;
+    border-radius: 1.2cqw;
+    transform: skew(-9deg);
+    font-size: clamp(11px, 3cqw, 17px);
+    font-weight: 850;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .lmct-credit-prizes .credit-value {
+    display: block;
+    font: 900 13.2cqw/1.16 Montserrat, "Arial Black", Arial, sans-serif;
+    transform: skewX(-8deg);
+    letter-spacing: -.012em;
+    margin: 1.4cqw 0 .55cqw -.35cqw;
+    text-shadow: 0 .45cqw #ffffffb0;
+  }
+  .lmct-credit-prizes .credit-type {
+    display: block;
+    font-size: 4.15cqw;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+  }
+  .lmct-credit-prizes .credit-art {
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+  }
+  .lmct-credit-prizes .credit-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(from 6deg, #fffa 0 5deg, transparent 5deg 14deg);
+    opacity: .32;
+    mask-image: radial-gradient(ellipse, black 20%, transparent 72%);
+    z-index: -1;
+  }
+  .lmct-credit-prizes .credit-pass {
+    display: grid;
+    place-items: center;
+    width: 78%;
+    aspect-ratio: 1.55;
+    border-radius: 2.2cqw;
+    transform: rotate(-12deg);
+    border: 1px solid #ffffffad;
+    background:
+      linear-gradient(115deg, transparent 48%, #ffffff1f 48% 62%, transparent 62%),
+      linear-gradient(118deg, transparent 72%, var(--foil) 72% 79%, transparent 79% 82%, var(--accent) 82% 85%, transparent 85%),
+      linear-gradient(145deg,#1d4073,#071937 52%,#020d24);
+    box-shadow: 0 .55cqw #09152b, 0 2.4cqw 3cqw #0719384a;
+    position: relative;
+  }
+  .lmct-credit-prizes .credit-pass img {
+    display: block;
+    width: 63%;
+    height: auto;
+    margin-right: 12%;
+  }
+  .lmct-credit-prizes .credit-pass::before,
+  .lmct-credit-prizes .credit-pass::after {
+    content: "";
+    position: absolute;
+    background: white;
+    width: 4.5cqw;
+    height: 5.8cqw;
+    top: -2.7cqw;
+    right: 2cqw;
+    clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  }
+  .lmct-credit-prizes .credit-pass::after {
+    top: auto;
+    right: auto;
+    left: 1cqw;
+    bottom: -2.6cqw;
+    transform: scale(.62);
+  }
+  @media (max-width: 730px) {
+    .lmct-credit-prizes { grid-template-columns: 1fr; gap: 12px; }
+    .lmct-credit-prizes .credit-ticket { border-radius: 15px; }
+  }
+</style>
+<section class="lmct-credit-prizes" aria-label="Second and third prizes">
+  <div class="credit-ticket">
+    <div class="credit-body">
+      <div class="credit-label">
+        <span class="credit-place">2nd prize</span>
+        <strong class="credit-value">$2,500</strong>
+        <span class="credit-type">Partner credit</span>
+      </div>
+      <div class="credit-art" aria-hidden="true">
+        <span class="credit-pass">
+          <img src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="">
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="credit-ticket credit-bronze">
+    <div class="credit-body">
+      <div class="credit-label">
+        <span class="credit-place">3rd prize</span>
+        <strong class="credit-value">$1,000</strong>
+        <span class="credit-type">Partner credit</span>
+      </div>
+      <div class="credit-art" aria-hidden="true">
+        <span class="credit-pass">
+          <img src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="">
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

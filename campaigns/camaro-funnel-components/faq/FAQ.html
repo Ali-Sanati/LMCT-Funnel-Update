@@ -1,0 +1,173 @@
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,900&display=swap" rel="stylesheet">
+<style>
+.lmctFaqWrap {
+  --ink:#081e40; --blue:#0056df;
+  width:100%; max-width:1170px; margin:auto; padding:clamp(24px,5vw,56px) 0;
+  text-align:left; font:500 16px/1.6 Montserrat,Arial,sans-serif; color:var(--ink);
+  container-type:inline-size;
+}
+.lmctFaqWrap * {box-sizing:border-box}
+.lmctFaqWrap .lmctFaqHeading {
+  margin:0 0 20px; font:italic 900 clamp(28px,7cqw,52px)/1.1 Montserrat,Arial,sans-serif;
+  text-align:center; text-transform:uppercase; letter-spacing:-.045em; color:var(--ink);
+}
+.lmctFaqWrap .lmctFaqHeading span {color:var(--blue)}
+.lmctFaqWrap .lmctFaqList {
+  background:white; border:1px solid #ccdef6; border-radius:18px;
+  box-shadow:0 8px 26px #0828560c; overflow:hidden;
+}
+.lmctFaqWrap .lmctFaqCard + .lmctFaqCard {border-top:1px solid #dae6f6}
+.lmctFaqWrap .lmctFaqCard[open] {background:#f1f8ff}
+.lmctFaqWrap .lmctFaqBtn {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  list-style:none; cursor:pointer; padding:17px clamp(14px,4cqw,28px);
+  font:800 clamp(15px,2.5cqw,18px)/1.4 Montserrat,Arial,sans-serif; color:var(--ink);
+}
+.lmctFaqWrap summary::-webkit-details-marker {display:none}
+.lmctFaqWrap .lmctFaqBtn::after {
+  content:""; flex:0 0 30px; height:30px; border-radius:50%;
+  background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center/2px 14px no-repeat #eaf3ff;
+  color:var(--blue);
+}
+.lmctFaqWrap [open] .lmctFaqBtn::after {background-size:14px 2px,0 0; background-color:var(--blue); color:white}
+.lmctFaqWrap [open] .lmctFaqBtn,.lmctFaqWrap .lmctFaqBtn:hover {color:var(--blue)}
+.lmctFaqWrap .lmctFaqBtn:focus-visible {outline:3px solid var(--blue); outline-offset:-4px}
+.lmctFaqWrap .lmctFaqBody {padding:0 clamp(14px,4cqw,28px) 20px; color:#273e5d}
+.lmctFaqWrap .lmctFaqBody p {margin:0; font:inherit; color:inherit}
+.lmctFaqWrap .lmctFaqBody p+p {margin-top:10px}
+.lmctFaqWrap table {width:100%; margin:14px 0; table-layout:fixed; border-collapse:collapse; background:white; font-size:15px}
+.lmctFaqWrap th,.lmctFaqWrap td {padding:10px 2px; text-align:center; line-height:1.35; border-bottom:1px solid #dae6f6; vertical-align:middle}
+.lmctFaqWrap th {font-weight:800}
+.lmctFaqWrap thead {background:var(--ink); color:white; font-size:13px}
+.lmctFaqWrap tbody td:first-of-type {color:var(--blue); font-weight:800}
+.lmctFaqWrap .lmctFaqBody small {display:block; font-size:13px; line-height:1.5}
+@container (max-width:520px) {
+  .lmctFaqWrap .lmctFaqBody {font-size:14px}
+  .lmctFaqWrap table {font-size:clamp(11px,3.7cqw,14px)}
+  .lmctFaqWrap thead {font-size:clamp(10px,3.4cqw,13px)}
+}
+  .lmctFaqWrap .lmctFaqCard { overflow: hidden; }
+  .lmctFaqWrap .lmctFaqCard.isClosing { background: white; }
+  .lmctFaqWrap .isClosing .lmctFaqBtn { color: var(--ink); }
+  .lmctFaqWrap .isClosing .lmctFaqBtn::after {
+    background-size: 14px 2px, 2px 14px;
+    background-color: #eaf3ff;
+    color: var(--blue);
+  }
+</style>
+<section class="lmctFaqWrap" aria-label="Frequently asked questions">
+  <h2 class="lmctFaqHeading">Any <span>questions?</span></h2>
+  <div class="lmctFaqList">
+    <details class="lmctFaqCard" open>
+      <summary class="lmctFaqBtn">What does my package include?</summary>
+      <div class="lmctFaqBody">
+        <p><strong>Pay once. No automatic renewal.</strong> Your package gives you access to partner discounts and wholesale prices at participating LMCT+ Petrol and LMCT+ Market locations.</p>
+        <table aria-label="LMCT+ package comparison">
+          <thead><tr><th scope="col">Package</th><th scope="col">Free entries</th><th scope="col">Access</th><th scope="col">Partner offers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Entry</th><td data-lmct-base-entries="2">2</td><td>3 days</td><td>40%</td></tr>
+            <tr><th scope="row">Premium</th><td data-lmct-base-entries="10">10</td><td>10 days</td><td>70%</td></tr>
+            <tr><th scope="row">Elite</th><td data-lmct-base-entries="30">30</td><td>21 days</td><td>100%</td></tr>
+          </tbody>
+        </table>
+        <small>Percentages show how many of our partner offers you can access, not the size of the discount.</small>
+        <p style="margin-top:12px"><span data-lmct-text="promotionIntro"></span>We automatically add your free entries to the <span data-lmct-text="drawName">featured</span> draw. No tokens needed.</p>
+      </div>
+    </details>
+    <details class="lmctFaqCard">
+      <summary class="lmctFaqBtn">Will I be charged again?</summary>
+      <div class="lmctFaqBody"><p>No. This package is a one-off purchase. Any existing subscription continues unchanged.</p></div>
+    </details>
+    <details class="lmctFaqCard">
+      <summary class="lmctFaqBtn">What if I’m already an LMCT+ member?</summary>
+      <div class="lmctFaqBody"><p>Use your LMCT+ account email at checkout. Your free entries go into the draw straight away.</p><p>We save your package days as time credit. If you cancel your loyalty membership, those days start once your membership ends.</p></div>
+    </details>
+    <details class="lmctFaqCard">
+      <summary class="lmctFaqBtn">Where can I see my entries and discounts?</summary>
+      <div class="lmctFaqBody"><p>Log in to the LMCT+ app with your checkout email. You can check your entries, browse offers from our network of 2,000+ retailers across Australia and access participating LMCT+ Petrol and LMCT+ Market locations.</p></div>
+    </details>
+    <details class="lmctFaqCard">
+      <summary class="lmctFaqBtn">Who can enter the giveaway?</summary>
+      <div class="lmctFaqBody"><p>Australian residents aged 18 or over with a valid LMCT+ membership or qualifying package can enter. <strong>South Australian residents are excluded.</strong></p><p>Directors, officers, employees and contractors of the promoter and related companies, and their immediate families, are also excluded.</p></div>
+    </details>
+    <details class="lmctFaqCard">
+      <summary class="lmctFaqBtn">When do entries close and where can I watch?</summary>
+      <div class="lmctFaqBody"><p>Entries close at <strong>8:00 pm AEDT</strong> on <span data-lmct-text="dateShort">the draw date</span>. Watch the draw on the official LMCT+ Facebook page at <strong>8:30 pm AEDT</strong> that evening.</p></div>
+    </details>
+    <details class="lmctFaqCard">
+      <summary class="lmctFaqBtn">What if I miss Adrian’s call?</summary>
+      <div class="lmctFaqBody"><p>You don’t need to watch live or answer the first call to win. We’ll try again and help you claim your prize before the deadline.</p></div>
+    </details>
+    <details class="lmctFaqCard">
+      <summary class="lmctFaqBtn">What happens if I win first prize?</summary>
+      <div class="lmctFaqBody"><p>The first prize is <span data-lmct-text="drawName">listed above</span>. We’ll contact you to explain how to accept your prize. If you choose cash, we’ll confirm your bank transfer details with you.</p></div>
+    </details>
+  </div>
+</section>
+<script>
+(function () {
+  function updateFaqs() {
+    const config = window.LMCT_GIVEAWAY;
+    if (!config) return;
+    document.querySelectorAll(".lmctFaqWrap").forEach(function (faq) {
+      function write(key, text) {
+        faq.querySelectorAll('[data-lmct-text="' + key + '"]').forEach(function (node) {
+          node.textContent = text;
+        });
+      }
+      if (config.drawName) write("drawName", config.drawName);
+      const date = new Date(config.endDate + "T00:00:00Z");
+      if (Number.isFinite(date.getTime())) {
+        write("dateShort", date.toLocaleDateString("en-AU", {
+          timeZone:"UTC", day:"numeric", month:"short", year:"numeric"
+        }));
+      }
+      const multiplier = Number(config.multiplier);
+      if (!Number.isFinite(multiplier) || multiplier < 1) return;
+      faq.querySelectorAll("[data-lmct-base-entries]").forEach(function (cell) {
+        cell.textContent = (Number(cell.dataset.lmctBaseEntries) * multiplier).toLocaleString("en-AU");
+      });
+      write("promotionIntro", multiplier > 1 ? "These totals include the " + multiplier + "× promotion. " : "");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", updateFaqs, {once:true});
+  else updateFaqs();
+  if (document.readyState !== "complete") window.addEventListener("load", updateFaqs, {once:true});
+})();
+(function () {
+  function init() {
+    document.querySelectorAll(".lmctFaqCard").forEach(function (card) {
+      if (card.dataset.smooth || !card.animate) return;
+      card.dataset.smooth = "1";
+      var button = card.querySelector("summary");
+      var body = card.querySelector(".lmctFaqBody");
+      var animation = null;
+
+      button.addEventListener("click", function (event) {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        event.preventDefault();
+
+        var opening = !card.open || card.classList.contains("isClosing");
+        var from = card.offsetHeight;
+        if (animation) animation.cancel();
+        card.open = true;
+        card.classList.toggle("isClosing", !opening);
+        var to = opening ? card.offsetHeight : card.offsetHeight - body.offsetHeight;
+
+        animation = card.animate(
+          { height: [from + "px", to + "px"] },
+          { duration: 320, easing: "cubic-bezier(.22,.8,.28,1)" }
+        );
+        animation.onfinish = function () {
+          animation = null;
+          card.open = opening;
+          card.classList.remove("isClosing");
+        };
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>

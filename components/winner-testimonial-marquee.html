@@ -1,0 +1,419 @@
+<style>
+  .lmct-winner-marquee {
+    --keys-art: url(https://images.clickfunnels.com/38/3656847857440c8b28f207a16e228e/key.svg);
+    --cash-art: url(https://images.clickfunnels.com/11/0e7e8d6d1b43a9bfc69d724c98feb4/lmct_cash_band_2.png);
+    --winner-ink: #061636;
+    --card-unit: min(4.3px, 0.82vw);
+    width: 100%;
+    max-width: 1170px;
+    margin-inline: auto;
+    color: var(--winner-ink);
+    font:
+      400 16px/1.45 LBCampaign,
+      Poppins,
+      Arial,
+      sans-serif;
+  }
+  .lmct-winner-marquee [hidden] {
+    display: none;
+  }
+  .lmct-winner-marquee .winner-viewport {
+    overflow-x: auto;
+  }
+  .lmct-winner-marquee .winner-viewport:focus-visible {
+    outline: 2px solid #0053ed;
+    outline-offset: -2px;
+  }
+  .lmct-winner-marquee .winner-track,
+  .lmct-winner-marquee .winner-sequence {
+    display: flex;
+    width: max-content;
+  }
+  .lmct-winner-marquee .winner-sequence {
+    flex: none;
+    gap: 16px;
+    padding-inline-end: 16px;
+  }
+  .lmct-winner-marquee .winner-card {
+    --card-blue: #0ea1fd;
+    --prize-color: #154085;
+    --art-width: 28%;
+    --art-right: 10%;
+    --art-top: calc(76 * var(--card-unit));
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: calc(100 * var(--card-unit));
+    min-height: calc(141.6 * var(--card-unit));
+    padding: calc(6.32 * var(--card-unit));
+    padding-bottom: calc(2.6 * var(--card-unit));
+    border-radius: calc(5.6 * var(--card-unit));
+    background: var(--card-blue);
+    color: #fff;
+    font:
+      400 clamp(14px, 3.9 * var(--card-unit), 17px)/1.28 Arial,
+      sans-serif;
+  }
+  .lmct-winner-marquee .winner-card--cash {
+    --prize-color: #0e8c17;
+    --art-width: 41%;
+    --art-right: 2.6%;
+    --art-top: calc(69.8 * var(--card-unit));
+    background: #0fc924;
+  }
+  .lmct-winner-marquee .winner-photo {
+    display: block;
+    width: 100% !important;
+    max-width: none;
+    aspect-ratio: 498 / 377;
+    height: auto !important;
+    margin: 0;
+    border-radius: calc(2.8 * var(--card-unit));
+    background: var(--prize-color);
+    box-shadow: 0 calc(2.2 * var(--card-unit)) calc(1.65 * var(--card-unit)) #0004;
+    object-fit: cover;
+  }
+  .lmct-winner-marquee .winner-card::after {
+    position: absolute;
+    top: var(--art-top);
+    right: var(--art-right);
+    width: var(--art-width);
+    aspect-ratio: 157 / 149;
+    background: var(--keys-art) center / contain no-repeat;
+    content: "";
+    pointer-events: none;
+  }
+  .lmct-winner-marquee .winner-card--cash::after {
+    aspect-ratio: 236 / 184;
+    background-image: var(--cash-art);
+  }
+  .lmct-winner-marquee .winner-prize-row {
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(18 * var(--card-unit));
+  }
+  .lmct-winner-marquee .winner-prize {
+    box-sizing: border-box;
+    max-width: 62%;
+    padding: calc(1.2 * var(--card-unit)) calc(4.4 * var(--card-unit));
+    border-radius: 999px;
+    background: var(--prize-color);
+    color: #fff;
+    font:
+      600 calc(7.35 * var(--card-unit))/1.05 Montserrat,
+      Arial,
+      sans-serif;
+  }
+  .lmct-winner-marquee .winner-prize--wide {
+    padding-block: calc(0.8 * var(--card-unit));
+    font-size: calc(6.5 * var(--card-unit));
+  }
+  .lmct-winner-marquee .winner-card--cash .winner-prize {
+    min-width: 34%;
+    margin-bottom: calc(1.2 * var(--card-unit));
+    text-align: center;
+  }
+  .lmct-winner-marquee .winner-title {
+    margin: calc(1.5 * var(--card-unit)) 0 calc(3.3 * var(--card-unit));
+    color: inherit;
+    font:
+      900 calc(9.65 * var(--card-unit))/1 Montserrat,
+      "Arial Black",
+      Arial,
+      sans-serif;
+  }
+  .lmct-winner-marquee blockquote {
+    margin: 0 0 calc(1.4 * var(--card-unit));
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font: inherit;
+  }
+  .lmct-winner-marquee blockquote p {
+    margin: 0;
+  }
+  .lmct-winner-marquee .winner-name {
+    margin: auto 0 0;
+    text-align: right;
+    font-size: calc(5 * var(--card-unit));
+    font-weight: 700;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lmct-winner-marquee .winner-sequence[aria-hidden="true"] {
+      display: none;
+    }
+  }
+
+  /* upgrade: smaller cards, no scrollbar, soft edges */
+  .lmct-winner-marquee {
+    --card-unit: clamp(3px, 0.82vw, 3.5px);
+  }
+  .lmct-winner-marquee .winner-viewport {
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .lmct-winner-marquee .winner-viewport::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<section class="lmct-winner-marquee" data-speed="80" aria-label="Past LMCT+ giveaway winners">
+  <div class="winner-viewport" role="region" aria-label="Scrollable winner testimonials" tabindex="0">
+    <div class="winner-track">
+      <div class="winner-sequence">
+        <article class="winner-card winner-card--cash">
+          <img
+            class="winner-photo"
+            data-winner-photo="holly"
+            src="https://images.clickfunnels.com/e1/9a8bb0e4f947fda0c2ce450ce72d3a/Holly-W2.jpg"
+            alt="Holly W holding her $8 million prize cheque"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">$8M</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote>
+            <p>
+              I still can’t believe it... winning $8 million through LMCT+ has completely changed my life. Not long ago, i had to sell my car and was struggling just to make ends meet, doing
+              everything i could to hold onto my home. I never thought something life changing like this could happen to me!!
+            </p>
+          </blockquote>
+          <p class="winner-name">-Holly W</p>
+        </article>
+        <article class="winner-card">
+          <img
+            class="winner-photo"
+            data-winner-photo="liam"
+            src="https://images.clickfunnels.com/35/17c034eb6c43249f1d02732e6d4e57/Liam2.jpg"
+            alt="Liam and family with the HSV King prize"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">Hsv King</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote><p>Still cant believe we won! Can’t thank the Adrian, Troy and the LMCT+ team enough for this!!</p></blockquote>
+          <p class="winner-name">-Liam</p>
+        </article>
+        <article class="winner-card winner-card--cash">
+          <img
+            class="winner-photo"
+            data-winner-photo="naomi"
+            src="https://images.clickfunnels.com/66/da798760584421bf42bcc902bea28b/Naomi-S2.jpg"
+            alt="Naomi S holding her $1.8 million prize cheque"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">$1.8M</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote><p>I can’t believe i won! The whole experience has been surreal. Winning $1.8 million has completely changed my life. Thank you Adrian and the whole team!!</p></blockquote>
+          <p class="winner-name">-Naomi S</p>
+        </article>
+        <article class="winner-card">
+          <img
+            class="winner-photo"
+            data-winner-photo="luke"
+            src="https://images.clickfunnels.com/b6/b281a7a1c542b986c8e1381c1b4634/Luke-B2.jpg"
+            alt="Luke B at the LandCruiser prize handover"
+            decoding="async" />
+          <div class="winner-prize-row">
+            <span class="winner-prize winner-prize--wide">LC79 &amp;<br />Barcrusher</span>
+          </div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote>
+            <p>
+              It didn’t feel real until Adrian and the crew dropped it off at my house. I literally took the boat on the water the next day I was smiling the whole drive. I still have the stickers on
+              the landcruiser.
+            </p>
+          </blockquote>
+          <p class="winner-name">-Luke B</p>
+        </article>
+        <article class="winner-card winner-card--cash">
+          <img
+            class="winner-photo"
+            data-winner-photo="pam"
+            src="https://images.clickfunnels.com/aa/6bf97cf3104fd4acb6f6511e9bf7ad/Pam-T2.jpg"
+            alt="Pam T holding her $100,000 prize cheque"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">$100K</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote>
+            <p>
+              My husband and I were very giddy when we saw the money in our account and the reality set in. It has helped us immensely with our mortgage, and we can fast track our renovation plans by
+              nearly a decade! We are grateful every day for how this money has changed our lives for the better. Thank you!!
+            </p>
+          </blockquote>
+          <p class="winner-name">-Pam T</p>
+        </article>
+        <article class="winner-card">
+          <img
+            class="winner-photo"
+            data-winner-photo="mitchell"
+            src="https://images.clickfunnels.com/9a/16b2f3d57540b6970bf8b9c2bc4e0d/Mitchel-R2.jpg"
+            alt="Mitchell R with the red LC79 prize"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">LC79</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote><p>BIG RED!! It’s insane to me that i won, thank you so much LMCT+ im still in disbelief from that call from Adrian.</p></blockquote>
+          <p class="winner-name">-Mitchell R</p>
+        </article>
+        <article class="winner-card">
+          <img
+            class="winner-photo"
+            data-winner-photo="bobbi"
+            src="https://images.clickfunnels.com/5d/fed241ae174823858f8b4c9758d96e/Bobbi2.jpg"
+            alt="Bobbi beside her G Wagon prize"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">G Wagon</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote><p>The team were so great and the call has completely changed my life. I always wanted a fancy luxury car and Adrian made my dream come true!</p></blockquote>
+          <p class="winner-name">-Bobbi</p>
+        </article>
+        <article class="winner-card winner-card--cash">
+          <img
+            class="winner-photo"
+            data-winner-photo="sash"
+            src="https://images.clickfunnels.com/2c/6cfef9631c46fcbdf2393271e776bc/Sash-D2.jpg"
+            alt="Sash D holding his $250,000 prize cheque"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">$250K</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote>
+            <p>
+              A massive thank you to LMCT+ and Adrian for not only giving us the opportunity to participate, but for the amazing work you and your team do in changing lives. Being part of this
+              experience has been nothing short of life-changing.
+            </p>
+          </blockquote>
+          <p class="winner-name">-Sash D</p>
+        </article>
+        <article class="winner-card">
+          <img
+            class="winner-photo"
+            data-winner-photo="judd"
+            src="https://images.clickfunnels.com/4c/f643f04d45432397ab040a7caf19e6/Judd-K3---Copy.jpg"
+            alt="Judd K beside the VF Maloo prize"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">VF MALOO</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote><p>I grabbed a package because the cars a weapon, next minute I get a call and I could not believe it. Complete disbelief!</p></blockquote>
+          <p class="winner-name">-Judd K</p>
+        </article>
+        <article class="winner-card winner-card--cash">
+          <img
+            class="winner-photo"
+            data-winner-photo="paul"
+            src="https://images.clickfunnels.com/50/73406fa13f4d69bc1903caa8a616d5/Paul-A2.jpg"
+            alt="Paul A and family with his $1 million prize cheque"
+            decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">$1M</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote>
+            <p>
+              After winning the $1M draw, I couldn’t sleep - kept checking my bank account in disbelief!! I paid off my home loan and invested the rest. I still watch ever LMCT+ draw, love see others
+              win and their reactions. Truly grateful to the Adrian and the LMCT+ family!
+            </p>
+          </blockquote>
+          <p class="winner-name">-Paul A</p>
+        </article>
+        <article class="winner-card">
+          <img class="winner-photo" data-winner-photo="tom" src="https://images.clickfunnels.com/6d/ffd1cebf3549e7b2cb0aec3147f82b/Tom-W2.jpg" alt="Tom W beside the red XY prize" decoding="async" />
+          <div class="winner-prize-row"><span class="winner-prize">XY</span></div>
+          <h3 class="winner-title">WINNER</h3>
+          <blockquote>
+            <p>
+              Didn’t grab a win the first time round but it come up for a quick giveaway and snagged the one I wanted. The team were so easy to deal with even met me out in the sticks for the
+              handover.
+            </p>
+          </blockquote>
+          <p class="winner-name">-Tom W</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    // Local copies of the supplied photos keep the cards usable if the CDN blocks a request.
+    const fallbackPhotos = {};
+
+    document.querySelectorAll(".lmct-winner-marquee:not([data-marquee-ready])").forEach((marquee) => {
+      marquee.setAttribute("data-marquee-ready", "");
+      const viewport = marquee.querySelector(".winner-viewport");
+      const track = marquee.querySelector(".winner-track");
+      const original = track.firstElementChild;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const speed = Number(marquee.dataset.speed) || 80;
+      function restorePhoto(image) {
+        const fallback = fallbackPhotos[image.dataset.winnerPhoto];
+        if (fallback && image.getAttribute("src") !== fallback) image.src = fallback;
+      }
+      track.addEventListener(
+        "error",
+        (event) => {
+          if (event.target.matches?.("img[data-winner-photo]")) restorePhoto(event.target);
+        },
+        true,
+      );
+      track.querySelectorAll("img[data-winner-photo]").forEach((image) => {
+        if (image.complete && !image.naturalWidth) restorePhoto(image);
+      });
+      let hovering = false;
+      let interacting = false;
+      let sequenceWidth = 0;
+      let position = 0;
+      let lastScroll = 0;
+      let lastTime;
+      let frame;
+
+      function tick(time) {
+        const elapsed = lastTime === undefined ? 0 : Math.min((time - lastTime) / 1000, 0.05);
+        lastTime = time;
+        if (!hovering && !interacting && !viewport.contains(document.activeElement)) {
+          if (viewport.scrollLeft !== lastScroll) position = viewport.scrollLeft;
+          const rate = window.innerWidth <= 768 ? speed * 0.8 : speed;
+          position = (position + rate * elapsed) % sequenceWidth;
+          viewport.scrollLeft = position;
+          lastScroll = viewport.scrollLeft;
+        }
+        frame = requestAnimationFrame(tick);
+      }
+
+      function refresh() {
+        cancelAnimationFrame(frame);
+        lastTime = undefined;
+        sequenceWidth = original.offsetWidth;
+        const canScroll = !reducedMotion.matches && viewport.clientWidth > 0 && sequenceWidth > 0;
+        const count = canScroll ? 1 + Math.ceil(viewport.clientWidth / sequenceWidth) : 1;
+        while (track.children.length > count) track.lastElementChild.remove();
+        while (track.children.length < count) {
+          const copy = original.cloneNode(true);
+          copy.setAttribute("aria-hidden", "true");
+          copy.inert = true;
+          track.append(copy);
+        }
+        if (canScroll) frame = requestAnimationFrame(tick);
+      }
+      viewport.addEventListener("pointerenter", (event) => {
+        hovering = event.pointerType === "mouse";
+      });
+      viewport.addEventListener("pointerleave", () => {
+        hovering = false;
+      });
+      viewport.addEventListener("pointerdown", () => {
+        interacting = true;
+      });
+      window.addEventListener("pointerup", () => {
+        interacting = false;
+      });
+      window.addEventListener("pointercancel", () => {
+        interacting = false;
+      });
+      reducedMotion.addEventListener("change", refresh);
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(refresh);
+        observer.observe(viewport);
+        observer.observe(original);
+      } else {
+        window.addEventListener("resize", refresh);
+      }
+      refresh();
+    });
+  })();
+</script>

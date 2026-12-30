@@ -1,340 +1,389 @@
-<!-- LMCT PACKAGE INCLUSIONS v3 CF1-HARDENED -->
+<!-- LMCT PACKAGE INCLUSIONS v5 (table) -->
 <style>
-  .lmctPkgInclV3_container,
-  .lmctPkgInclV3_container * {
-    box-sizing: border-box !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  .lmInc,
+  .lmInc * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", Arial, sans-serif;
   }
-  .lmctPkgInclV3_container {
-    padding: 20px !important;
-    background: transparent !important;
-    margin: 0 auto !important;
-    max-width: 1170px !important;
+  .lmInc {
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 16px 10px;
+    text-align: center;
   }
-  .lmctPkgInclV3_toggleBtn {
-    background: #f0f0f0 !important;
-    color: #1a1a1a !important;
-    font-size: 17px !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.05em !important;
-    width: 100% !important;
-    padding: 22px 36px !important;
-    border: none !important;
-    border-radius: 14px !important;
-    cursor: pointer !important;
-    text-align: center !important;
-    margin: 0 0 10px !important;
-    transition:
-      background 0.2s ease,
-      transform 0.2s ease !important;
-    -webkit-appearance: none !important;
-    appearance: none !important;
-    outline: none !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
-    text-shadow: none !important;
-    background-image: none !important;
-    line-height: 1.2 !important;
+  .lmInc .lmInc-toggle {
+    width: 100%;
+    padding: 20px;
+    border: 0;
+    border-radius: 14px;
+    background: #f0f0f0;
+    color: #1a1a1a;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
   }
-  .lmctPkgInclV3_toggleBtn:hover {
-    background: #e4e4e4 !important;
-    transform: translateY(-1px) !important;
-  }
-  .lmctPkgInclV3_toggleBtn:active {
-    transform: translateY(0) !important;
-  }
-  .lmctPkgInclV3_chevron {
-    display: inline-block !important;
-    margin-left: 10px !important;
-    font-size: 14px !important;
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  }
-  .lmctPkgInclV3_toggleBtn.lmctPkgInclV3_open .lmctPkgInclV3_chevron {
-    transform: rotate(180deg) !important;
-  }
-  .lmctPkgInclV3_drawer {
-    overflow: hidden !important;
-    max-height: 0 !important;
-    opacity: 0 !important;
-    transition:
-      max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.4s ease !important;
-  }
-  .lmctPkgInclV3_drawer.lmctPkgInclV3_drawerOpen {
-    max-height: 3000px !important;
-    opacity: 1 !important;
-  }
-  .lmctPkgInclV3_list {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 16px !important;
-    padding: 12px 0 0 !important;
-    margin: 0 !important;
-  }
-  .lmctPkgInclV3_list .lmctPkgInclV3_platinum {
-    grid-column: 1 / -1 !important;
-  }
-  .lmctPkgInclV3_card {
-    position: relative !important;
-    padding: 22px 24px 24px !important;
-    border-radius: 16px !important;
-    color: #fff !important;
-    overflow: hidden !important;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14) !important;
+  .lmInc-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
     opacity: 0;
-    transform: translateY(18px);
+    visibility: hidden;
     transition:
-      opacity 0.4s ease,
-      transform 0.4s ease,
-      box-shadow 0.3s ease !important;
-    margin: 0 !important;
+      grid-template-rows 0.4s ease,
+      opacity 0.3s ease,
+      visibility 0.4s;
   }
-  .lmctPkgInclV3_drawer.lmctPkgInclV3_drawerOpen .lmctPkgInclV3_card {
+  .lmInc.is-open .lmInc-drawer {
+    grid-template-rows: 1fr;
     opacity: 1;
-    transform: translateY(0);
+    visibility: visible;
   }
-  .lmctPkgInclV3_card:hover {
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2) !important;
+  .lmInc-inner {
+    min-height: 0;
+    overflow: hidden;
   }
-  .lmctPkgInclV3_drawer.lmctPkgInclV3_drawerOpen .lmctPkgInclV3_card:nth-child(1) {
-    transition-delay: 0.05s;
+  .lmInc-box {
+    margin-top: 14px !important;
+    overflow: hidden;
+    border: 1px solid #d8e5f0;
+    border-radius: 16px;
+    background: #fff;
   }
-  .lmctPkgInclV3_drawer.lmctPkgInclV3_drawerOpen .lmctPkgInclV3_card:nth-child(2) {
-    transition-delay: 0.1s;
+  .lmInc table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    color: #07142d;
   }
-  .lmctPkgInclV3_drawer.lmctPkgInclV3_drawerOpen .lmctPkgInclV3_card:nth-child(3) {
-    transition-delay: 0.18s;
+  .lmInc th,
+  .lmInc td {
+    padding: 13px 8px;
+    border: 0;
+    border-bottom: 1px solid #e3ecf4;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
   }
-  .lmctPkgInclV3_drawer:not(.lmctPkgInclV3_drawerOpen) .lmctPkgInclV3_card {
-    transition-delay: 0s !important;
+  .lmInc tbody th {
+    width: 28%;
+    padding-left: 16px;
+    text-align: left;
+    font-weight: 700;
+    color: #40566b;
   }
-  .lmctPkgInclV3_card::after {
-    content: "" !important;
-    position: absolute !important;
-    top: 0 !important;
-    left: -100% !important;
-    width: 50% !important;
-    height: 100% !important;
-    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%) !important;
-    transition: left 0.55s ease !important;
-    pointer-events: none !important;
+  .lmInc thead td {
+    width: 28%;
   }
-  .lmctPkgInclV3_card:hover::after {
-    left: 130% !important;
+  .lmInc thead th {
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
   }
-  .lmctPkgInclV3_entry {
-    background: linear-gradient(140deg, #6db3f0 0%, #8aa8db 40%, #a89ec8 75%, #b89fcf 100%) !important;
+  .lmInc thead small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
   }
-  .lmctPkgInclV3_gold {
-    background: linear-gradient(140deg, #f0c832 0%, #e0b420 35%, #cca010 65%, #ba8e08 100%) !important;
+  .lmInc tbody tr:nth-child(even) {
+    background: #f7fbff;
   }
-  .lmctPkgInclV3_platinum {
-    background: linear-gradient(140deg, #e04aaf 0%, #c040b8 25%, #9535c4 55%, #7028c8 85%, #5a1ebd 100%) !important;
+  .lmInc tr:last-child th,
+  .lmInc tr:last-child td {
+    border-bottom: 0;
   }
-  .lmctPkgInclV3_header {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    margin: 0 0 16px !important;
-    padding: 0 !important;
-    flex-wrap: wrap !important;
+  .lmInc .lmInc-entries {
+    font-size: 28px;
+    font-weight: 800;
   }
-  .lmctPkgInclV3_badge {
-    display: inline-block !important;
-    background: rgba(255, 255, 255, 0.25) !important;
-    backdrop-filter: blur(6px) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
-    padding: 5px 16px !important;
-    border-radius: 20px !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
-    color: #fff !important;
-    line-height: 1.4 !important;
-    margin: 0 !important;
+  .lmInc .lmInc-entry {
+    background: #0068ad;
+    color: #fff;
   }
-  .lmctPkgInclV3_price {
-    display: inline-block !important;
-    background: rgba(0, 0, 0, 0.18) !important;
-    backdrop-filter: blur(6px) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
-    padding: 5px 16px !important;
-    border-radius: 20px !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.02em !important;
-    color: #fff !important;
-    line-height: 1.4 !important;
-    margin: 0 !important;
+  .lmInc .lmInc-premium {
+    background: #ffd451;
+    color: #3a2500;
   }
-  .lmctPkgInclV3_card ul {
-    list-style: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
+  .lmInc .lmInc-elite {
+    background: #5b2181;
+    color: #fff;
   }
-  .lmctPkgInclV3_card li {
-    margin: 0 0 8px !important;
-    padding: 0 0 0 30px !important;
-    position: relative !important;
-    display: block !important;
-    font-size: 14.5px !important;
-    font-weight: 500 !important;
-    line-height: 1.5 !important;
-    color: rgba(255, 255, 255, 0.95) !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
-    list-style: none !important;
-    background: none !important;
+  .lmInc .lmInc-cta {
+    width: 100%;
+    min-height: 46px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
   }
-  .lmctPkgInclV3_card li::before {
-    content: "✓" !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    position: absolute !important;
-    left: 0 !important;
-    top: 1px !important;
-    width: 20px !important;
-    height: 20px !important;
-    background: rgba(255, 255, 255, 0.22) !important;
-    border-radius: 50% !important;
-    font-size: 11px !important;
-    font-weight: 800 !important;
-    color: #fff !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .lmctPkgInclV3_card li:last-child {
-    margin-bottom: 0 !important;
-  }
-  .lmctPkgInclV3_card strong {
-    font-weight: 700 !important;
-    color: #fff !important;
-  }
-  .lmctPkgInclV3_platinum ul {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px 28px !important;
-  }
-  .lmctPkgInclV3_note {
-    grid-column: 1 / -1 !important;
-    margin: 0 !important;
-    padding: 0 6px !important;
-    font-size: 13.5px !important;
-    line-height: 1.5 !important;
-    color: #52647e !important;
-    text-align: center !important;
-  }
-  @media (max-width: 767px) {
-    .lmctPkgInclV3_container {
-      padding: 10px !important;
+  @media (max-width: 600px) {
+    .lmInc th,
+    .lmInc td {
+      padding: 10px 3px;
+      font-size: 11.5px;
     }
-    .lmctPkgInclV3_toggleBtn {
-      font-size: 14px !important;
-      padding: 20px !important;
+    .lmInc tbody th {
+      padding-left: 8px;
     }
-    .lmctPkgInclV3_list {
-      grid-template-columns: 1fr !important;
+    .lmInc thead th {
+      font-size: 12px;
     }
-    .lmctPkgInclV3_card {
-      padding: 18px 18px 20px !important;
+    .lmInc thead small {
+      font-size: 10px;
     }
-    .lmctPkgInclV3_card li {
-      font-size: 13.5px !important;
+    .lmInc .lmInc-entries {
+      font-size: 20px;
     }
-    .lmctPkgInclV3_badge {
-      font-size: 12px !important;
-      padding: 4px 13px !important;
+    .lmInc .lmInc-cta {
+      font-size: 11px;
     }
-    .lmctPkgInclV3_price {
-      font-size: 12px !important;
-      padding: 4px 13px !important;
+  }
+  .lmInc thead th,
+  .lmInc thead td {
+    border-bottom: 0;
+  }
+  .lmInc thead .lmInc-what {
+    padding-left: 16px;
+    background: #07173a;
+    color: #fff;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .lmInc thead .lmInc-entry {
+    background: linear-gradient(135deg, #0a4fc4, #0a7cf0);
+    color: #fff;
+  }
+  .lmInc thead .lmInc-premium {
+    background: linear-gradient(135deg, #ffe066, #ffb80f 60%, #ffcf3f);
+    color: #1c1600;
+  }
+  .lmInc thead .lmInc-elite {
+    background: linear-gradient(135deg, #5b1ec4, #8a2cf0);
+    color: #fff;
+  }
+  @media (max-width: 600px) {
+    .lmInc thead .lmInc-what {
+      padding-left: 8px;
+      font-size: 12px;
     }
-    .lmctPkgInclV3_platinum ul {
-      grid-template-columns: 1fr !important;
+  }
+  .lmInc-note {
+    margin-top: 14px !important;
+    font-size: 13px;
+    color: #52647e;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lmInc-drawer {
+      transition: none;
     }
+  }
+  .lmInc-appline {
+    margin-top: 16px !important;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #52647e;
+  }
+  .lmInc .lmInc-appbtn {
+    border: 0;
+    background: none;
+    color: #0057e7;
+    font-size: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .lmInc .lmInc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(5, 22, 42, 0.65);
+  }
+  .lmInc .lmInc-modal[hidden] {
+    display: none;
+  }
+  .lmInc .lmInc-dialog {
+    position: relative;
+    width: min(445px, 100%);
+    padding: 30px 26px;
+    border-radius: 20px;
+    background: #fff;
+    color: #07173a;
+    text-align: left;
+  }
+  .lmInc .lmInc-dialog h3 {
+    padding-right: 40px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .lmInc .lmInc-dialog p {
+    margin: 18px 0 8px;
+    font-size: 15px;
+  }
+  .lmInc .lmInc-dialog a {
+    display: block;
+    width: fit-content;
+    padding: 8px 0;
+    color: #0057e7;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .lmInc .lmInc-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #eef4ff;
+    color: #07173a;
+    font-size: 22px;
+    cursor: pointer;
   }
 </style>
-<div class="lmctPkgInclV3_container">
-  <button class="lmctPkgInclV3_toggleBtn" id="lmctPkgInclV3_btn" type="button">Click To View Full Inclusions <span class="lmctPkgInclV3_chevron">▼</span></button>
-  <div class="lmctPkgInclV3_drawer" id="lmctPkgInclV3_drawer">
-    <div class="lmctPkgInclV3_list">
-      <div class="lmctPkgInclV3_card lmctPkgInclV3_entry">
-        <div class="lmctPkgInclV3_header">
-          <span class="lmctPkgInclV3_badge">Entry</span>
-          <span class="lmctPkgInclV3_price">$20 one-off</span>
-        </div>
-        <ul>
-          <li>
-            <strong><span class="lmctPkgInclV3_entries" data-lmct-base-entries="2">2 free entries</span></strong>
-          </li>
-          <li><strong>3 days</strong> access to wholesale petrol</li>
-          <li><strong>3 days</strong> access to wholesale groceries</li>
-          <li><strong>3 days</strong> access to nationwide partner discounts</li>
-          <li>Access to <strong>40%</strong> of partner offers</li>
-          <li><strong>5% off</strong> at the petrol station shop</li>
-          <li>Every <strong>10th coffee</strong> free</li>
-          <li><strong>Standard</strong> event and game invitations</li>
-          <li><strong>1 token</strong> per qualifying purchase</li>
-        </ul>
+<div class="lmInc" id="lmInc">
+  <button type="button" class="lmInc-toggle" aria-expanded="false">Click to view full inclusions ▼</button>
+  <div class="lmInc-drawer">
+    <div class="lmInc-inner">
+      <div class="lmInc-box">
+        <table>
+          <thead>
+            <tr>
+              <td class="lmInc-what">What you get</td>
+              <th scope="col" class="lmInc-entry">Entry<small>$20 one-off</small></th>
+              <th scope="col" class="lmInc-premium">Premium<small>$50 one-off</small></th>
+              <th scope="col" class="lmInc-elite">Elite<small>$100 one-off</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Free entries</th>
+              <td><b class="lmInc-entries" data-lmct-base-entries="2">2</b></td>
+              <td><b class="lmInc-entries" data-lmct-base-entries="10">10</b></td>
+              <td><b class="lmInc-entries" data-lmct-base-entries="30">30</b></td>
+            </tr>
+            <tr>
+              <th scope="row">Wholesale petrol</th>
+              <td>3 days</td>
+              <td>10 days</td>
+              <td>21 days</td>
+            </tr>
+            <tr>
+              <th scope="row">Wholesale groceries</th>
+              <td>3 days</td>
+              <td>10 days</td>
+              <td>21 days</td>
+            </tr>
+            <tr>
+              <th scope="row">Partner discounts</th>
+              <td>3 days</td>
+              <td>10 days</td>
+              <td>21 days</td>
+            </tr>
+            <tr>
+              <th scope="row">Partner network</th>
+              <td>40%</td>
+              <td>70%</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <th scope="row">Petrol shop discount</th>
+              <td>5% off</td>
+              <td>7.5% off</td>
+              <td>10% off</td>
+            </tr>
+            <tr>
+              <th scope="row">Free coffee</th>
+              <td>Every 10th</td>
+              <td>Every 7th</td>
+              <td>Every 5th</td>
+            </tr>
+            <tr>
+              <th scope="row">Event and game invites</th>
+              <td>Standard</td>
+              <td>VIP</td>
+              <td>Priority VIP</td>
+            </tr>
+            <tr>
+              <th scope="row">Tokens per 50 L or $20</th>
+              <td>1</td>
+              <td>5</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><button type="button" class="lmInc-cta lmInc-entry" data-pick="css-order-entry" aria-label="Select Entry">Select</button></td>
+              <td><button type="button" class="lmInc-cta lmInc-premium" data-pick="css-order-premium" aria-label="Select Premium">Select</button></td>
+              <td><button type="button" class="lmInc-cta lmInc-elite" data-pick="css-order-elite" aria-label="Select Elite">Select</button></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="lmctPkgInclV3_card lmctPkgInclV3_gold">
-        <div class="lmctPkgInclV3_header">
-          <span class="lmctPkgInclV3_badge">Premium</span>
-          <span class="lmctPkgInclV3_price">$50 one-off</span>
-        </div>
-        <ul>
-          <li>
-            <strong><span class="lmctPkgInclV3_entries" data-lmct-base-entries="10">10 free entries</span></strong>
-          </li>
-          <li><strong>10 days</strong> access to wholesale petrol</li>
-          <li><strong>10 days</strong> access to wholesale groceries</li>
-          <li><strong>10 days</strong> access to nationwide partner discounts</li>
-          <li>Access to <strong>70%</strong> of partner offers</li>
-          <li><strong>7.5% off</strong> at the petrol station shop</li>
-          <li>Every <strong>7th coffee</strong> free</li>
-          <li><strong>VIP</strong> event and game invitations</li>
-          <li><strong>5 tokens</strong> per qualifying purchase</li>
-        </ul>
-      </div>
-      <div class="lmctPkgInclV3_card lmctPkgInclV3_platinum">
-        <div class="lmctPkgInclV3_header">
-          <span class="lmctPkgInclV3_badge">Elite</span>
-          <span class="lmctPkgInclV3_price">$100 one-off</span>
-        </div>
-        <ul>
-          <li>
-            <strong><span class="lmctPkgInclV3_entries" data-lmct-base-entries="30">30 free entries</span></strong>
-          </li>
-          <li><strong>21 days</strong> access to wholesale petrol</li>
-          <li><strong>21 days</strong> access to wholesale groceries</li>
-          <li><strong>21 days</strong> access to nationwide partner discounts</li>
-          <li>Access to <strong>100%</strong> of partner offers</li>
-          <li><strong>10% off</strong> at the petrol station shop</li>
-          <li>Every <strong>5th coffee</strong> free</li>
-          <li><strong>Priority VIP</strong> event and game invitations</li>
-          <li><strong>15 tokens</strong> per qualifying purchase</li>
-        </ul>
-      </div>
-      <p class="lmctPkgInclV3_note">Earn tokens separately for every 50 L of fuel or $20 spent at the petrol shop or market.</p>
+      <p class="lmInc-appline">
+        Check the <button type="button" class="lmInc-appbtn">app</button> for participating partners, selected event tickets and game invitations. Offers and availability vary.
+      </p>
+      <p class="lmInc-note">Prices in AUD.</p>
+    </div>
+  </div>
+  <div class="lmInc-modal" hidden>
+    <div class="lmInc-dialog" role="dialog" aria-modal="true" aria-labelledby="lmIncAppTitle">
+      <button type="button" class="lmInc-close" aria-label="Close">×</button>
+      <h3 id="lmIncAppTitle">Get the LMCT+ app</h3>
+      <p>Choose your device.</p>
+      <a href="https://apps.apple.com/au/app/id1621538736" target="_blank" rel="noopener">Download on the App Store ↗</a>
+      <a href="https://play.google.com/store/apps/details?id=com.lmctmembers" target="_blank" rel="noopener">Get it on Google Play ↗</a>
     </div>
   </div>
 </div>
 <script>
   (function () {
-    const multiplier = window.LMCT_GIVEAWAY?.multiplier ?? 1;
-    document.querySelectorAll(".lmctPkgInclV3_entries").forEach(function (label) {
-      const entries = Number(label.dataset.lmctBaseEntries) * multiplier;
-      label.textContent = entries.toLocaleString("en-AU") + (entries === 1 ? " free entry" : " free entries");
+    var root = document.getElementById("lmInc");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "true");
+    var multiplier = (window.LMCT_GIVEAWAY && window.LMCT_GIVEAWAY.multiplier) || 1;
+    root.querySelectorAll(".lmInc-entries").forEach(function (el) {
+      el.textContent = (Number(el.getAttribute("data-lmct-base-entries")) * multiplier).toLocaleString("en-AU");
     });
-
-    const btn = document.getElementById("lmctPkgInclV3_btn");
-    const drawer = document.getElementById("lmctPkgInclV3_drawer");
-    if (!btn || !drawer || btn.dataset.lmctDrawerReady) return;
-    btn.dataset.lmctDrawerReady = "true";
-    btn.addEventListener("click", function () {
-      const open = drawer.classList.toggle("lmctPkgInclV3_drawerOpen");
-      btn.classList.toggle("lmctPkgInclV3_open", open);
+    var toggle = root.querySelector(".lmInc-toggle");
+    toggle.addEventListener("click", function () {
+      var open = root.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Hide inclusions ▲" : "Click to view full inclusions ▼";
+    });
+    var modal = root.querySelector(".lmInc-modal");
+    var appButton = root.querySelector(".lmInc-appbtn");
+    function showApp(show) {
+      modal.hidden = !show;
+      (show ? modal.querySelector(".lmInc-close") : appButton).focus();
+    }
+    appButton.addEventListener("click", function () {
+      showApp(true);
+    });
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal || e.target.className === "lmInc-close") showApp(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) showApp(false);
+    });
+    /* each button clicks the matching package card, so checkout behaves the same */
+    root.querySelectorAll("[data-pick]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var card = document.querySelector('.pricing-card[data-title="' + button.getAttribute("data-pick") + '"]');
+        if (card) card.click();
+        else console.warn("LMCT inclusions: package card not found");
+      });
     });
   })();
 </script>

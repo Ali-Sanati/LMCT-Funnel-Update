@@ -1,7 +1,7 @@
 <!--
   LMCT+ COUNTDOWN BAR (single countdown source)
   Also drives the 3HR timer, checkout timer and any data-lmct-* elements.
-  TO EDIT: LMCT_TARGET_DATE, LMCT_DRAW_DATE, LMCT_PROMO (top of the script).
+  TO EDIT: LMCT_TARGET_DATE, LMCT_DRAW_DATE, LMCT_FIXED, LMCT_PROMO (top of the script).
 -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet" />
 <style>
@@ -98,7 +98,6 @@
     line-height: 1.2;
     color: #b9f73e;
   }
-
   @media (max-width: 800px) {
     .lcdInner {
       grid-template-columns: 1fr 1fr;
@@ -142,7 +141,6 @@
       font-size: 11px;
     }
   }
-
   .lcdPromoLine {
     display: none;
     flex-basis: 100%;
@@ -151,7 +149,6 @@
     font-weight: 800;
     color: #b9f73e;
   }
-
   /* Pinned to the top after scrolling past (slimmer so it covers less) */
   .lcdBar.lcdFixed {
     position: fixed;
@@ -339,7 +336,6 @@
     color: #c3d0e4;
   }
 </style>
-
 <div class="lcdWrap" id="lcdWrap">
   <div class="lcdBar" id="lcdBar">
     <div class="lcdInner">
@@ -388,20 +384,17 @@
     </div>
   </div>
 </div>
-
 <script>
-  var LMCT_TARGET_DATE = "2027-01-19 20:00:00"; /* entries close */
-  var LMCT_DRAW_DATE = "2027-01-19 20:30:00"; /* live draw */
+  var LMCT_TARGET_DATE = "2027-01-21 20:00:00"; /* entries close */
+  var LMCT_DRAW_DATE = "2027-01-21 20:30:00"; /* live draw */
   var LMCT_TIMEZONE = "Australia/Sydney";
-
+  var LMCT_FIXED = true; /* true pins the bar after scrolling past it, false keeps it in the page */
   /* PROMO: fill in start and end to switch it on. Leave them "" for no promo.
      Example: start: "2026-12-29 00:00:00", end: "2026-12-30 23:59:00" */
   var LMCT_PROMO = { name: "10x entries", start: "", end: "" };
-
   (function () {
     if (window.LMCT_COUNTDOWN_RUNNING) return;
     window.LMCT_COUNTDOWN_RUNNING = true;
-
     function parts(ts) {
       var out = {};
       new Intl.DateTimeFormat("en-AU", {
@@ -420,7 +413,6 @@
         });
       return out;
     }
-
     /* Sydney wall-clock time to a real timestamp (handles daylight saving) */
     function toTimestamp(str) {
       var p = str.match(/\d+/g).map(Number);
@@ -432,7 +424,6 @@
       }
       return guess;
     }
-
     function label(str) {
       var p = str.match(/\d+/g).map(Number);
       var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -441,22 +432,18 @@
       })[0].value;
       return p[2] + " " + months[p[1] - 1] + " " + p[0] + " · " + (p[3] % 12 || 12) + ":" + pad(p[4]) + (p[3] < 12 ? " am " : " pm ") + zone;
     }
-
     function pad(n) {
       return n < 10 ? "0" + n : "" + n;
     }
-
     function set(selector, value) {
       document.querySelectorAll(selector).forEach(function (el) {
         if (el.textContent !== value) el.textContent = value;
       });
     }
-
     var target = toTimestamp(LMCT_TARGET_DATE);
     var promoStart = LMCT_PROMO.start ? toTimestamp(LMCT_PROMO.start) : 0;
     var promoEnd = LMCT_PROMO.end ? Math.min(toTimestamp(LMCT_PROMO.end), target) : 0;
     set("#lcdDrawDate", label(LMCT_DRAW_DATE));
-
     /* "ends in / tomorrow / tonight / today", judged by the Sydney calendar */
     function promoTitle(now) {
       var n = parts(now),
@@ -465,7 +452,6 @@
       var when = days > 1 ? "in" : days === 1 ? "tomorrow" : e.hour >= 17 ? "tonight" : "today";
       return LMCT_PROMO.name + " end " + when;
     }
-
     function tick() {
       var now = Date.now();
       var live = promoStart > 0 && now >= promoStart && now < promoEnd;
@@ -478,12 +464,10 @@
       var mins = pad(Math.floor((left % 3600) / 60));
       var secs = pad(left % 60);
       var totalHours = pad(Math.floor(left / 3600));
-
       set("#lcdDays", pad(Math.floor(left / 86400)));
       set("#lcdHours", pad(Math.floor((left % 86400) / 3600)));
       set("#lcdMins", mins);
       set("#lcdSecs", secs);
-
       /* Other timers have no days box, so they receive total hours */
       set("[data-lmct-hours], #lmct3hrHrs", totalHours);
       set("[data-lmct-minutes], #lmct3hrMins", mins);
@@ -491,12 +475,11 @@
     }
     tick();
     window.LMCT_COUNTDOWN_INTERVAL = setInterval(tick, 1000);
-
+    if (LMCT_FIXED !== true) return;
     /* Pin to top once the bar has scrolled out of view */
     var wrap = document.getElementById("lcdWrap");
     var bar = document.getElementById("lcdBar");
     var pinned = false;
-
     function onScroll() {
       var visible = wrap.getClientRects().length > 0;
       var shouldPin = visible && wrap.getBoundingClientRect().bottom <= 0;
@@ -525,7 +508,6 @@
     if (window.LMCT_POPUP_SHOWN || !title || !line || !line.textContent) return; /* promo not live */
     if (!document.body.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     window.LMCT_POPUP_SHOWN = true;
-
     /* once per visit; shows again when the message changes */
     var seen = line.textContent + "|" + LMCT_PROMO.end;
     try {
@@ -534,7 +516,6 @@
     } catch (e) {
       /* storage blocked: just show it */
     }
-
     var words = LMCT_PROMO.name.split(" ");
     var multiplier = words.shift().replace("x", "×");
     var shade = document.createElement("div");
@@ -564,7 +545,6 @@
     put(".lcdPopDate", document.getElementById("lcdCloseDate").textContent);
     document.body.appendChild(shade);
     document.body.appendChild(pop);
-
     /* mirror the bar digits so both always show the same time */
     var digits = pop.querySelectorAll(".lcdPopClock b");
     function mirror() {
@@ -573,7 +553,6 @@
       });
       if (!line.textContent) sendBack(); /* promo finished while open */
     }
-
     var centre = "translate(-50%, -50%) ";
     pop.animate(
       [
@@ -592,7 +571,6 @@
       ],
       { duration: 450, delay: 250, fill: "backwards", easing: "ease-in" },
     );
-
     var gone = false,
       clock,
       timer;
@@ -628,7 +606,6 @@
     function onKey(e) {
       if (e.key === "Escape") sendBack();
     }
-
     pop.querySelector(".lcdPopX").addEventListener("click", sendBack);
     shade.addEventListener("click", sendBack);
     document.addEventListener("keydown", onKey);

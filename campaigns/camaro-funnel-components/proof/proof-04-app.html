@@ -1,0 +1,99 @@
+<style>
+  .lmct-get-app {
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 21% 1fr auto;
+    gap: 3%;
+    align-items: center;
+    max-width: 1170px;
+    margin: auto;
+    background: radial-gradient(ellipse at 15% 90%, #0089ef, transparent 50%),linear-gradient(115deg,#0355de,#071c41 70%);
+    color: white;
+    font: 500 15px/1.45 Montserrat,Arial,sans-serif;
+    text-align: left;
+    overflow: hidden;
+    border-radius: 20px;
+    padding-right: 3%;
+  }
+  .lmct-get-app .phone {position: relative; height: 162px}
+  .lmct-get-app .phone img {position:absolute; width: 90%; top: 12%; left: 8%; transform: rotate(-8deg)}
+  .lmct-get-app h2 {margin: 0; font: italic 900 clamp(24px,2.4vw,34px)/1.13 Montserrat,Arial,sans-serif; color: white; letter-spacing: -.045em}
+  .lmct-get-app p {margin: 6px 0 0; text-wrap: balance; color: white}
+  .lmct-get-app .stores {display: flex; gap: 9px}
+  .lmct-get-app a {
+    background: #020509;
+    border: 1px solid #ffffff55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 10px;
+    padding: 10px;
+    min-width: 140px;
+    color: white;
+    text-decoration: none;
+    font: 700 18px/1.08 Arial,sans-serif;
+    box-sizing: border-box;
+  }
+  .lmct-get-app svg {width: 29px; height: 29px; flex-shrink: 0}
+  .lmct-get-app small {display: block; font-size: 10px; font-weight: 500}
+  .lmct-get-app a:hover {border-color: white}
+  .lmct-get-app a:focus-visible {outline: 3px solid #ffe255}
+  @media(max-width: 850px) {
+    .lmct-get-app {grid-template-columns: 27% 1fr; padding: 0 12px 14px; gap: 0 10px}
+    .lmct-get-app .phone {height: 136px; overflow: hidden}
+    .lmct-get-app .phone img {width: min(90%,130px); top: 14%}
+    .lmct-get-app .stores {grid-column: 1/-1; border-radius: 12px}
+    .lmct-get-app a {flex: 1; min-width: 0; font-size: clamp(14px,4vw,18px); padding: 9px 1px; gap: 4px}
+    .lmct-get-app p {font-size: 13px}
+    .lmct-get-app svg {width: 24px}
+  }
+</style>
+<section class="lmct-get-app">
+  <div class="phone"><img alt="" src="https://images.clickfunnels.com/ab/9bb48150e24e368cbb3841f8fc9d29/Untitled-design-3-.png"></div>
+  <div>
+    <h2>Get the LMCT+ app</h2>
+    <p>Check your entries, see draw results and find partner discounts.</p>
+  </div>
+  <div class="stores">
+    <a href="https://apps.apple.com/au/app/lmct/id1621538736" target="_blank" rel="noopener">
+      <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M22.4 16.8c0-3.1 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.3-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-3.9-1.1-2 0-3.9 1.2-4.9 3-2.1 3.6-.5 9 1.5 12 1 1.5 2.2 3.1 3.8 3 1.5-.1 2.1-1 3.9-1s2.3 1 3.9 1c1.6 0 2.7-1.5 3.7-3 1.2-1.7 1.6-3.3 1.7-3.4-.1-.1-3.3-1.2-3.3-4.6zM19.4 8c.8-1 1.4-2.5 1.3-3.9-1.2.1-2.7.8-3.6 1.8-.8.9-1.5 2.3-1.3 3.7 1.4.1 2.8-.7 3.6-1.6z"
+                fill="white"
+              />
+            </svg>
+      <span><small>Download on the</small>App Store</span>
+    </a>
+    <a href="https://play.google.com/store/apps/details?id=com.lmctmembers&amp;pli=1" target="_blank" rel="noopener">
+      <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M5.4 4.2c-.3.3-.4.8-.4 1.4v20.8c0 .6.2 1.1.4 1.4l.1.1L17 16.4v-.3L5.5 4.1l-.1.1z"
+                fill="#4285F4"
+              />
+              <path
+                d="M20.8 20.3L17 16.4v-.3l3.8-3.9.1.1 4.5 2.6c1.3.7 1.3 1.9 0 2.7l-4.5 2.6-.1.1z"
+                fill="#FBBC04"
+              />
+              <path
+                d="M20.9 20.2L17 16.2 5.4 27.8c.4.5 1.1.5 1.9.1l13.6-7.7"
+                fill="#EA4335"
+              />
+              <path
+                d="M20.9 12.2L7.3 4.5c-.8-.5-1.5-.4-1.9.1L17 16.2l3.9-4z"
+                fill="#34A853"
+              />
+            </svg>
+      <span><small>GET IT ON</small>Google Play</span>
+    </a>
+  </div>
+</section>

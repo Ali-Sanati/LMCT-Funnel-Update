@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "LMCT+ Stripe Plan Helper",
+  "version": "1.0.0",
+  "description": "Match old Stripe plans to January replacements in ClickFunnels Product Details.",
+  "content_scripts": [{
+    "matches": ["https://adrianjportelli-app.clickfunnels.com/funnel_steps/*/products/*/details/edit*"],
+    "js": ["plans.js", "helper.js"]
+  }]
+}

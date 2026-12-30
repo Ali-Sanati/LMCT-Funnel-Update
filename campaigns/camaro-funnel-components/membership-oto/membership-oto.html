@@ -1,0 +1,188 @@
+<style>
+/* Shared styles for the LMCT+ monthly Entry offer */
+.lmct-mo, .lmct-mo * { box-sizing:border-box }
+.lmct-mo {
+  --ink:#071a43; --blue:#004bdd;
+  font:500 16px/1.4 "Segoe UI",Arial,sans-serif;
+  background:#0059e8 url("https://images.clickfunnels.com/ee/daae7f50d54b8d9bab1ec271cbd9b2/lmct27b-sky.jpg") center/cover no-repeat;
+  color:var(--ink); text-align:center; overflow:hidden;
+}
+.lmct-mo :is(p,h1,h2,ul,li,figure) { margin:0; padding:0 }
+.lmct-mo .mo-stage {
+  width:min(94%,1050px); margin:auto; display:grid; grid-template-columns:1.08fr 1fr;
+  gap:4%; align-items:center; padding:clamp(36px,4vw,64px) 0;
+}
+.lmct-mo .mo-poster,.lmct-mo .mo-ticket { container-type:inline-size; min-width:0 }
+.lmct-mo .mo-brand { display:block; width:34%; margin:auto }
+.lmct-mo .mo-poster h1 { line-height:1; margin:4cqw 0 0 }
+.lmct-mo .mo-display {
+  display:block; width:100%; height:auto; overflow:visible;
+  font:900 134px Impact,"Arial Black",Arial,sans-serif;
+  font-synthesis:none; text-anchor:middle; stroke:#061a40; stroke-width:12;
+  stroke-linejoin:round; paint-order:stroke fill;
+  filter:drop-shadow(0 5px 0 #061a40) drop-shadow(0 3px 0 white) drop-shadow(0 7px 5px #002e8688);
+}
+.lmct-mo .mo-ribbon {
+  position:relative; isolation:isolate; width:80%; margin:1cqw auto 0; transform:rotate(-3deg);
+  font:italic 900 5.1cqw/1.12 "Segoe UI",Arial,sans-serif; text-transform:uppercase;
+  color:white; letter-spacing:-.035em; filter:drop-shadow(0 4px 2px #00237170);
+}
+.lmct-mo .mo-ribbon span {
+  display:block; padding:2.1cqw 0; border-radius:1cqw; border:.6cqw solid #ffda3e;
+  background:linear-gradient(#ff3246,#bf0022); text-shadow:0 2px #90051b;
+}
+.lmct-mo .mo-ribbon::before {
+  position:absolute; content:""; inset:18% -10% -12%; background:#ac0724; z-index:-1;
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+}
+.lmct-mo .mo-art { position:relative; height:47cqw; margin-top:6cqw }
+.lmct-mo .mo-pass {
+  position:absolute; width:58%; height:79%; top:5%; left:21%; transform:rotate(-9deg);
+  overflow:hidden; border-radius:3.6cqw; border:.4cqw solid #93edff; color:white;
+  background:linear-gradient(128deg,#098cff,#0734ba 48%,#031750);
+  box-shadow:0 .8cqw 0 #001b62,0 3cqw 5cqw #00236780;
+  text-align:left; padding:4cqw;
+}
+.lmct-mo .mo-pass::before {
+  content:""; position:absolute; inset:0;
+  background:repeating-radial-gradient(ellipse at 120% 125%,transparent 0 2cqw,#80eaff38 2.1cqw 2.25cqw);
+  mask-image:linear-gradient(115deg,transparent 30%,#000);
+}
+.lmct-mo .mo-pass img { width:50%; display:block }
+.lmct-mo .mo-pass span { display:block; margin-top:9cqw; font-size:2.5cqw; font-weight:700; letter-spacing:.16em }
+.lmct-mo .mo-pass b { font:italic 900 6cqw/1 "Segoe UI",Arial,sans-serif }
+.lmct-mo .mo-prop { position:absolute; object-fit:contain; filter:drop-shadow(0 2cqw 1.3cqw #05257245) }
+.lmct-mo .mo-fuel { width:30%; height:76%; left:0; bottom:0 }
+.lmct-mo .mo-food { width:39%; height:85%; right:0; bottom:1% }
+.lmct-mo .mo-ticket {
+  background:white; border-radius:24px; border:4px solid white;
+  box-shadow:0 6px #0038ae,0 18px 40px #002c8560; overflow:hidden;
+}
+.lmct-mo .mo-price { background:linear-gradient(#eaf6ff,#fff); padding:5cqw 4cqw 4cqw }
+.lmct-mo .mo-price h2 { font-size:clamp(17px,5cqw,24px); font-weight:900; letter-spacing:-.035em; line-height:1.2 }
+.lmct-mo .mo-rate { display:flex; justify-content:center; align-items:center; gap:3cqw; margin:2cqw 0; color:var(--blue) }
+.lmct-mo .mo-rate strong { font-size:clamp(64px,21cqw,104px); line-height:.98; letter-spacing:-.08em; font-weight:900; transform:skew(-5deg) }
+.lmct-mo .mo-rate span { font-size:clamp(15px,4.4cqw,21px); font-weight:800; text-align:left; line-height:1.15 }
+.lmct-mo .mo-rate small { display:block; color:var(--ink); font-size:.82em; margin-top:.25em }
+.lmct-mo .mo-saving { display:inline-block; padding:.38em .92em; background:#ffea51; border-radius:6px; font-size:clamp(13px,3.85cqw,18px); font-weight:800 }
+.lmct-mo .mo-benefits {
+  list-style:none; padding:4cqw 6cqw; border-block:2px dashed #c2d8f3; text-align:left;
+  display:grid; gap:3cqw; font-size:clamp(13px,3.9cqw,18px);
+}
+.lmct-mo .mo-benefits li { display:flex; align-items:center; gap:3cqw; font-weight:700; line-height:1.2 }
+.lmct-mo .mo-benefits svg { flex:none; width:1.45em; height:1.45em; fill:none; stroke:var(--blue); stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round }
+.lmct-mo .mo-benefits small { display:block; color:#455879; font-weight:500; font-size:.87em; margin-top:.22em }
+.lmct-mo .mo-terms { margin:4cqw 4cqw 3cqw; font-size:clamp(14px,3.85cqw,18px); line-height:1.35; font-weight:600 }
+.lmct-mo .mo-terms b { display:block; font-weight:800 }
+.lmct-mo .mo-join {
+  display:block; width:92%; margin:0 auto; padding:4cqw 1em; border-radius:14px; border:0;
+  background:linear-gradient(165deg,#caff40,#78f414); box-shadow:0 5px #38810b;
+  font:italic 900 clamp(16px,4.8cqw,23px)/1.2 "Segoe UI",Arial,sans-serif; color:#071a32; text-decoration:none;
+}
+.lmct-mo .mo-join:hover { filter:brightness(1.05) }
+.lmct-mo .mo-decline { display:inline-block; margin:9px 0 4px; padding:12px; color:#405378; text-decoration:underline; font-size:14px; font-weight:600 }
+.lmct-mo a:focus-visible { outline:3px solid #0053ed; outline-offset:5px }
+@media(max-width:799px) {
+  .lmct-mo { background-position:center top; background-size:auto 100% }
+  .lmct-mo .mo-stage { display:block; max-width:475px; padding:15px 0 20px }
+  .lmct-mo .mo-poster { width:min(79%,305px); margin:auto }
+  .lmct-mo .mo-art { height:39cqw; margin-top:5cqw }
+  .lmct-mo .mo-pass { width:50%; left:25%; padding:3cqw }
+  .lmct-mo .mo-pass span { margin-top:6cqw }
+  .lmct-mo .mo-fuel { left:4% }
+  .lmct-mo .mo-food { right:4% }
+  .lmct-mo .mo-price { padding:3.5cqw 3cqw }
+  .lmct-mo .mo-benefits { padding:3.5cqw 5cqw; gap:2.7cqw }
+  .lmct-mo .mo-terms { margin:3cqw 2cqw }
+  .lmct-mo .mo-ticket { margin-top:4px; border-radius:18px }
+}
+</style>
+<div class="lmct-mo">
+<div class="mo-stage">
+<header class="mo-poster">
+  <img class="mo-brand" src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="LMCT+">
+  <h1 aria-label="50% off your first 3 months">
+    <svg class="mo-display" viewBox="0 0 540 146" aria-hidden="true">
+      <defs>
+        <linearGradient id="mo-gold" x2="0" y2="1"><stop stop-color="#fffbc9"/><stop offset=".32" stop-color="#ffed55"/><stop offset="1" stop-color="#ffa000"/></linearGradient>
+        <linearGradient id="mo-silver" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#afdeff"/></linearGradient>
+      </defs>
+      <g transform="translate(12 0) skewX(-7)">
+        <text x="150" y="122" fill="url(#mo-gold)" textLength="260" lengthAdjust="spacingAndGlyphs">50%</text>
+        <text x="407" y="122" fill="url(#mo-silver)" textLength="212" lengthAdjust="spacingAndGlyphs">OFF</text>
+      </g>
+    </svg>
+    <span class="mo-ribbon" style="display:block"><span>Your first 3 months</span></span>
+  </h1>
+  <figure class="mo-art" aria-hidden="true">
+    <div class="mo-pass">
+      <img src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" alt="">
+      <span>MEMBERSHIP</span><b>ENTRY</b>
+    </div>
+    <img class="mo-prop mo-fuel" alt="" src="https://images.clickfunnels.com/b3/57e3093407467da439038044b08535/lmct27b-nozzle.png">
+    <img class="mo-prop mo-food" alt="" src="https://images.clickfunnels.com/77/890744b5924976bf2e28e66bae3adf/lmct27b-groceries.png">
+  </figure>
+</header>
+<section class="mo-ticket" aria-label="Monthly membership offer">
+<div class="mo-price">
+  <h2>LMCT+ Entry membership</h2>
+  <div class="mo-rate"><strong>$10</strong><span>per month<small>for 3 months</small></span></div>
+  <p class="mo-saving">Save $30 over your first 3 months</p>
+</div>
+<ul class="mo-benefits">
+  <li>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h13M4 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M4 10h9m0 3h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V8l-4-4m1 1v4h3"/></svg>
+    <span>Wholesale fuel and groceries<small>At participating LMCT+ Petrol and Market locations.</small></span>
+  </li>
+  <li>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.5"/></svg>
+    <span>Partner discounts<small>Get access to 40% of LMCT+ partner offers.</small></span>
+  </li>
+  <li>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 6 1.8 3.9 4.2.5-3.1 3 .8 4.3-3.7-2-3.7 2 .8-4.3-3.1-3 4.2-.5Z"/></svg>
+    <span>2 Tokens per promotion<small>Use them for giveaways or to boost discounts.</small></span>
+  </li>
+</ul>
+<p class="mo-terms">Months 1–3 are billed at $10 each.<b>Auto-renews at $20/month from month 4.</b></p>
+<a class="elButton mo-join js-membership-oto-btn" data-upsell="true" data-cents="1000" href="#">JOIN FOR $10 A MONTH →</a>
+<a class="mo-decline" href="#no-link">No thanks, continue without membership</a>
+</section>
+</div>
+</div>
+<script>
+  (function () {
+    function triggerMembershipOTO(e) {
+      e.preventDefault();
+
+      var customBtn = e.target.closest(".js-membership-oto-btn");
+
+      if (!customBtn) {
+        console.error("Custom OTO button not found.");
+        return;
+      }
+
+      var cents = customBtn.getAttribute("data-cents") || "1000";
+
+      window.cfptOrderTotal = parseInt(cents, 10) / 100;
+      localStorage.setItem("cfptLastTransAmt", window.cfptOrderTotal);
+      localStorage.setItem("cfptLastTransPath", document.location.pathname);
+
+      var realButton =
+        document.querySelector('[data-title*="real-membership-oto"] a') ||
+        document.querySelector('[data-title*="real-membership-oto"]') ||
+        document.querySelector('[data-title*="cf-oto-cents-' + cents + '"]');
+
+      if (!realButton) {
+        console.error("Real CF membership OTO button not found.");
+        return;
+      }
+
+      realButton.click();
+    }
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".js-membership-oto-btn")) return;
+      triggerMembershipOTO(e);
+    });
+  })();
+</script>

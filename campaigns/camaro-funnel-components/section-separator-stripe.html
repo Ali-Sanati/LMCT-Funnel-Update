@@ -1,0 +1,106 @@
+<!-- LMCT+ prize stripe | ClickFunnels Custom HTML -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+  .lmct-stripe {
+    width: 100%;
+    height: 57px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-top: 2px solid #f47c8e;
+    border-bottom: 2px solid #f47c8e;
+    background:
+      repeating-linear-gradient(115deg, transparent 0 34px, rgba(255, 255, 255, 0.045) 34px 46px, transparent 46px 64px),
+      linear-gradient(90deg, #ea1435, #d80b2d 50%, #be0323);
+  }
+  .lmct-stripe__track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: lmctStripe var(--duration, 30s) linear infinite;
+  }
+  .lmct-stripe__group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .lmct-stripe__text {
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+  }
+  .lmct-stripe__icon {
+    width: 30px;
+    height: auto;
+    flex-shrink: 0;
+    margin: 0 50px;
+  }
+  @keyframes lmctStripe {
+    to { transform: translateX(-50%); }
+  }
+  @media (max-width: 767px) {
+    .lmct-stripe { height: 42px; }
+    .lmct-stripe__text { font-size: 13px; }
+    .lmct-stripe__icon { width: 21px; margin: 0 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lmct-stripe__track { animation: none; }
+  }
+</style>
+
+<div class="lmct-stripe">
+  <div class="lmct-stripe__track">
+    <div class="lmct-stripe__group">
+      <img class="lmct-stripe__icon" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="">
+      <span class="lmct-stripe__text">Or <span data-stripe="cash">$300,000</span> cash</span>
+      <img class="lmct-stripe__icon" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="">
+      <span class="lmct-stripe__text">Winner’s choice</span>
+      <img class="lmct-stripe__icon" src="https://images.clickfunnels.com/f3/d203e346f34f56bbdd34d64d37f2cc/White-plus-1-.png" alt="">
+      <span class="lmct-stripe__text" data-stripe="prize">Lamborghini Urus Performante</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    document.querySelectorAll(".lmct-stripe").forEach(function (stripe) {
+      if (stripe.dataset.ready) return;
+      stripe.dataset.ready = "true";
+
+      var track = stripe.querySelector(".lmct-stripe__track");
+      var original = track.firstElementChild.innerHTML;
+
+      function build() {
+        var group = track.firstElementChild;
+        while (track.children.length > 1) track.removeChild(track.lastElementChild);
+        group.innerHTML = original;
+
+        var giveaway = window.LMCT_GIVEAWAY || {};
+        var cash = Number(String(giveaway.cashAmount).replace(/[$,]/g, ""));
+        if (cash > 0) group.querySelector('[data-stripe="cash"]').textContent = "$" + cash.toLocaleString("en-AU");
+        if (giveaway.drawName) group.querySelector('[data-stripe="prize"]').textContent = giveaway.drawName;
+
+        // Repeat the messages until one group fills the screen, then duplicate it for a seamless loop
+        var set = group.innerHTML;
+        var width = group.offsetWidth;
+        var repeats = width ? Math.ceil(window.innerWidth / width) : 2;
+        group.innerHTML = new Array(repeats + 1).join(set);
+
+        var copy = group.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        track.appendChild(copy);
+
+        // Same speed on every screen size (60px per second)
+        track.style.setProperty("--duration", (group.offsetWidth || 1800) / 60 + "s");
+      }
+
+      build();
+      window.addEventListener("load", build);
+      if (document.fonts) document.fonts.ready.then(build);
+    });
+  })();
+</script>
