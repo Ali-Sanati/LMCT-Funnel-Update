@@ -1,0 +1,643 @@
+<!-- ClickFunnels Classic | Millionaire proof -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:ital,wght@0,400;0,500;0,700;0,800;1,800&amp;display=swap" />
+<style>
+  .lmct-million-proof,
+  .lmct-million-proof * {
+    box-sizing: border-box;
+  }
+  .lmct-million-proof {
+    container-type: inline-size;
+    overflow-x: clip;
+    max-width: 1170px;
+    margin: auto;
+    border-top: 1px solid #d4e2ff;
+    padding-top: 3.2cqw;
+    color: #071637;
+    background: white;
+    font:
+      400 16px/1.5 Poppins,
+      Arial,
+      sans-serif;
+    text-align: center;
+    --blue: #063de1;
+    --gold: #ffea00;
+  }
+  .lmct-million-proof .mw-top {
+    margin-bottom: clamp(20px, 3vw, 38px);
+  }
+  .lmct-million-proof :is(h2, h3, p, blockquote) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+  .lmct-million-proof :is(h3, .mw-number, .mw-tape) {
+    font-family: Anton, Impact, "Arial Narrow", sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    transform: skew(-7deg);
+  }
+  .lmct-million-proof .mw-kicker {
+    position: relative;
+    display: inline-block;
+    transform: rotate(-3deg);
+    margin: 0 auto 1.3cqw;
+  }
+  .lmct-million-proof .mw-kicker::before,
+  .lmct-million-proof .mw-kicker::after {
+    content: "";
+    position: absolute;
+    width: 12%;
+    height: 42%;
+    top: 30%;
+    background: #071637;
+    clip-path: polygon(0 20%, 100% 0, 100% 23%, 0 30%, 0 80%, 100% 60%, 100% 83%, 0 90%);
+  }
+  .lmct-million-proof .mw-kicker::before {
+    right: 104%;
+  }
+  .lmct-million-proof .mw-kicker::after {
+    left: 104%;
+    transform: rotate(180deg);
+  }
+  .lmct-million-proof :is(.mw-tape, .mw-prize) {
+    display: block;
+    background: var(--gold);
+    color: #061637;
+    padding: 0.26em 1.42em;
+    clip-path: polygon(0 0, 100% 0, 97% 16%, 100% 32%, 97% 48%, 100% 64%, 97% 82%, 100% 100%, 0 100%, 3% 82%, 0 64%, 3% 48%, 0 32%, 3% 16%);
+  }
+  .lmct-million-proof .mw-tape {
+    font-size: clamp(20px, 2.1cqw, 31px);
+    line-height: 1.18;
+  }
+  .lmct-million-proof .mw-top .mw-subtitle {
+    margin: 0 0 clamp(14px, 1.8vw, 22px);
+    font-size: clamp(14px, 1.7vw, 20px);
+    font-weight: 700;
+  }
+  .lmct-million-proof .mw-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 960px;
+    margin: auto;
+    padding: clamp(14px, 2.5vw, 32px) 0;
+    background: linear-gradient(125deg, #f2f8ff, #dfedff);
+    border-radius: 22px;
+  }
+  .lmct-million-proof .mw-metric {
+    padding-inline: 5px;
+  }
+  .lmct-million-proof .mw-metric + .mw-metric {
+    border-left: 1px solid #accbff;
+  }
+  .lmct-million-proof .mw-number {
+    display: block;
+    font-size: clamp(25px, 7.1cqw, 76px);
+    line-height: 1.14;
+    white-space: nowrap;
+  }
+  .lmct-million-proof .mw-stat {
+    font-weight: 800;
+    font-size: clamp(10px, 1.55cqw, 17px);
+    text-transform: uppercase;
+    color: var(--blue);
+    display: block;
+    margin-top: 0.7cqw;
+  }
+  .lmct-million-proof button:focus-visible {
+    outline: 3px solid #0553ed;
+    outline-offset: 2px;
+  }
+  .lmct-million-proof .mw-track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.35cqw, 18px);
+  }
+  .lmct-million-proof .mw-card {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    color: white;
+    text-align: left;
+    background: linear-gradient(140deg, #0065fa, #022e9e);
+  }
+  .lmct-million-proof .mw-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.365;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .lmct-million-proof .mw-story {
+    position: relative;
+    flex: 1;
+    padding: 10cqw 6.5cqw 8cqw;
+    background: repeating-conic-gradient(at 90% 4%, #ffffff0e 0deg 7deg, transparent 7deg 15deg) top/100% 100% no-repeat;
+  }
+  .lmct-million-proof .mw-prize {
+    position: absolute;
+    top: 0;
+    left: 5%;
+    transform: translateY(-50%) rotate(-3deg);
+    text-transform: uppercase;
+    font:
+      italic 800 clamp(11px, 4.3cqw, 15px)/1.48 Poppins,
+      Arial,
+      sans-serif;
+  }
+  .lmct-million-proof .mw-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lmct-million-proof h3 {
+    font-size: clamp(23px, 10.4cqw, 34px);
+    line-height: 1.3;
+  }
+  .lmct-million-proof blockquote {
+    margin-top: 3cqw;
+    font:
+      500 clamp(14px, 5.2cqw, 17px)/1.52 Poppins,
+      Arial,
+      sans-serif;
+  }
+  .lmct-million-proof :is(.mw-nav, .mw-card.mw-clone) {
+    display: none;
+  }
+  @container (min-width: 631px) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lmct-million-proof[data-winners-ready] .mw-viewport {
+        overflow: hidden;
+        mask-image: linear-gradient(to right, transparent, #000 min(5%, 52px), #000 max(95%, calc(100% - 52px)), transparent);
+      }
+      .lmct-million-proof[data-winners-ready] .mw-track {
+        --card-gap: clamp(12px, 1.35cqw, 18px);
+        --visible-cards: 4;
+        display: flex;
+        width: max-content;
+        gap: var(--card-gap);
+        padding-right: var(--card-gap);
+        animation: lmctWinnerMarquee 115s linear infinite;
+      }
+      .lmct-million-proof[data-winners-ready] .mw-card {
+        width: calc((100cqw + var(--card-gap)) / var(--visible-cards) - var(--card-gap));
+        flex: none;
+      }
+      .lmct-million-proof[data-winners-ready] .mw-card.mw-clone {
+        display: flex;
+      }
+      .lmct-million-proof .mw-viewport:is(:hover, :focus-within) .mw-track {
+        animation-play-state: paused;
+      }
+    }
+  }
+  @keyframes lmctWinnerMarquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .lmct-million-proof .mw-arrow {
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 1px solid #accbff;
+    border-radius: 18px;
+    background: white;
+    color: var(--blue);
+    font:
+      700 13px/1.2 Poppins,
+      Arial,
+      sans-serif;
+    cursor: pointer;
+  }
+  @container (max-width: 930px) {
+    .lmct-million-proof .mw-track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .lmct-million-proof[data-winners-ready] .mw-track {
+      --visible-cards: 3;
+    }
+  }
+  @container (max-width: 630px) {
+    .lmct-million-proof .mw-top {
+      display: block;
+      margin-bottom: 6cqw;
+    }
+    .lmct-million-proof .mw-kicker {
+      margin-bottom: 3cqw;
+    }
+    .lmct-million-proof .mw-tape {
+      font-size: 5.6cqw;
+      padding-inline: 1em;
+    }
+    .lmct-million-proof .mw-number {
+      font-size: clamp(24px, 9cqw, 52px);
+    }
+    .lmct-million-proof .mw-stat {
+      font-size: clamp(9px, 2.8cqw, 13px);
+    }
+    .lmct-million-proof .mw-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .lmct-million-proof .mw-track.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+    .lmct-million-proof .mw-track.is-auto-scrolling {
+      scroll-snap-type: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .lmct-million-proof[data-winners-ready] .mw-card.mw-clone {
+        display: flex;
+      }
+    }
+    .lmct-million-proof .mw-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      border-radius: 15px;
+    }
+    .lmct-million-proof .mw-story {
+      padding: 6.5cqw 4cqw 4cqw;
+    }
+    .lmct-million-proof .mw-prize {
+      left: 3%;
+      font-size: clamp(11px, 3.35cqw, 15px);
+    }
+    .lmct-million-proof h3 {
+      font-size: clamp(22px, 6.8cqw, 32px);
+    }
+    .lmct-million-proof blockquote {
+      margin-top: 1.4cqw;
+      font-size: clamp(13px, 3.6cqw, 17px);
+    }
+    .lmct-million-proof[data-winners-ready] .mw-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .lmct-million-proof .mw-arrow {
+      width: 36px;
+      flex: none;
+      padding: 0;
+      font-size: 17px;
+    }
+    .lmct-million-proof .mw-dots {
+      display: flex;
+      justify-content: center;
+    }
+    .lmct-million-proof .mw-dots button {
+      width: clamp(16px, 5.4cqw, 25px);
+      height: 36px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .lmct-million-proof .mw-dots button::before {
+      content: "";
+      display: block;
+      margin: auto;
+      width: 7px;
+      height: 7px;
+      background: #c6d9fb;
+      border-radius: 5px;
+    }
+    .lmct-million-proof .mw-dots [aria-current="true"]::before {
+      width: 13px;
+      background: #0055ed;
+    }
+  }
+</style>
+<section class="lmct-million-proof" aria-label="LMCT+ giveaway winners">
+  <div class="mw-top">
+    <h2>
+      <span class="mw-kicker"><span class="mw-tape">The numbers don&rsquo;t lie</span></span>
+    </h2>
+    <p class="mw-subtitle">Thousands of winners across Australia.</p>
+    <div class="mw-stats">
+      <div class="mw-metric"><span class="mw-number">1,000+</span><span class="mw-stat">Giveaway winners</span></div>
+      <div class="mw-metric"><span class="mw-number">$160M+</span><span class="mw-stat">Given away</span></div>
+      <div class="mw-metric"><span class="mw-number">49</span><span class="mw-stat">Millionaires made</span></div>
+    </div>
+  </div>
+  <div class="mw-viewport">
+    <div class="mw-track" role="group" aria-label="Winner stories" tabindex="0">
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/e1/9a8bb0e4f947fda0c2ce450ce72d3a/Holly-W2.jpg" alt="Holly W holding her $8 million prize cheque" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">$8M</span>
+          <div class="mw-name"><h3>Holly W</h3></div>
+          <blockquote>
+            “I still can't believe it... winning $8 million through LMCT+ has completely changed my life. Not long ago, i had to sell my car and was struggling just to make ends meet, doing everything
+            i could to hold onto my home. I never thought something life changing like this could happen to me!!”
+          </blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/35/17c034eb6c43249f1d02732e6d4e57/Liam2.jpg" alt="Liam and family with the HSV King prize" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">HSV King</span>
+          <div class="mw-name"><h3>Liam</h3></div>
+          <blockquote>“Still cant believe we won! Can't thank the Adrian, Troy and the LMCT+ team enough for this!!”</blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/66/da798760584421bf42bcc902bea28b/Naomi-S2.jpg" alt="Naomi S holding her $1.8 million prize cheque" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">$1.8M</span>
+          <div class="mw-name"><h3>Naomi S</h3></div>
+          <blockquote>“I can't believe i won! The whole experience has been surreal. Winning $1.8 million has completely changed my life. Thank you Adrian and the whole team!!”</blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/b6/b281a7a1c542b986c8e1381c1b4634/Luke-B2.jpg" alt="Luke B at the LandCruiser prize handover" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">LC79 &amp; Barcrusher</span>
+          <div class="mw-name"><h3>Luke B</h3></div>
+          <blockquote>
+            “It didn't feel real until Adrian and the crew dropped it off at my house. I literally took the boat on the water the next day I was smiling the whole drive. I still have the stickers on
+            the landcruiser.”
+          </blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/aa/6bf97cf3104fd4acb6f6511e9bf7ad/Pam-T2.jpg" alt="Pam T holding her $100,000 prize cheque" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">$100K</span>
+          <div class="mw-name"><h3>Pam T</h3></div>
+          <blockquote>
+            “My husband and I were very giddy when we saw the money in our account and the reality set in. It has helped us immensely with our mortgage, and we can fast track our renovation plans by
+            nearly a decade! We are grateful every day for how this money has changed our lives for the better. Thank you!!”
+          </blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/9a/16b2f3d57540b6970bf8b9c2bc4e0d/Mitchel-R2.jpg" alt="Mitchell R with the red LC79 prize" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">LC79</span>
+          <div class="mw-name"><h3>Mitchell R</h3></div>
+          <blockquote>“BIG RED!! It's insane to me that i won, thank you so much LMCT+ im still in disbelief from that call from Adrian.”</blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/5d/fed241ae174823858f8b4c9758d96e/Bobbi2.jpg" alt="Bobbi beside her G Wagon prize" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">G Wagon</span>
+          <div class="mw-name"><h3>Bobbi</h3></div>
+          <blockquote>“The team were so great and the call has completely changed my life. I always wanted a fancy luxury car and Adrian made my dream come true!”</blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/2c/6cfef9631c46fcbdf2393271e776bc/Sash-D2.jpg" alt="Sash D holding his $250,000 prize cheque" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">$250K</span>
+          <div class="mw-name"><h3>Sash D</h3></div>
+          <blockquote>
+            “A massive thank you to LMCT+ and Adrian for not only giving us the opportunity to participate, but for the amazing work you and your team do in changing lives. Being part of this
+            experience has been nothing short of life-changing.”
+          </blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/4c/f643f04d45432397ab040a7caf19e6/Judd-K3---Copy.jpg" alt="Judd K beside the VF Maloo prize" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">VF MALOO</span>
+          <div class="mw-name"><h3>Judd K</h3></div>
+          <blockquote>“I grabbed a package because the cars a weapon, next minute I get a call and I could not believe it. Complete disbelief!”</blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/50/73406fa13f4d69bc1903caa8a616d5/Paul-A2.jpg" alt="Paul A and family with his $1 million prize cheque" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">$1M</span>
+          <div class="mw-name"><h3>Paul A</h3></div>
+          <blockquote>
+            “After winning the $1M draw, I couldn't sleep - kept checking my bank account in disbelief!! I paid off my home loan and invested the rest. I still watch ever LMCT+ draw, love see others
+            win and their reactions. Truly grateful to the Adrian and the LMCT+ family!”
+          </blockquote>
+        </div>
+      </article>
+      <article class="mw-card">
+        <img src="https://images.clickfunnels.com/6d/ffd1cebf3549e7b2cb0aec3147f82b/Tom-W2.jpg" alt="Tom W beside the red XY prize" loading="lazy" />
+        <div class="mw-story">
+          <span class="mw-prize">XY</span>
+          <div class="mw-name"><h3>Tom W</h3></div>
+          <blockquote>
+            “Didn't grab a win the first time round but it come up for a quick giveaway and snagged the one I wanted. The team were so easy to deal with even met me out in the sticks for the
+            handover.”
+          </blockquote>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="mw-nav" role="group" aria-label="Winner story navigation">
+    <button type="button" class="mw-arrow" data-step="-1" aria-label="Previous winner">&larr;</button>
+    <div class="mw-dots" role="group" aria-label="Select winner"></div>
+    <button type="button" class="mw-arrow" data-step="1" aria-label="Next winner">&rarr;</button>
+  </div>
+</section>
+<script>
+  (function () {
+    function setup(root) {
+      const track = root.querySelector(".mw-track");
+      if (!track || root.hasAttribute("data-winners-ready")) return;
+      root.setAttribute("data-winners-ready", "");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const cards = Array.from(track.children);
+      const navigation = root.querySelector(".mw-nav");
+      let resumeAt = 0;
+      let pointerDown = false;
+      function holdAutoplay() {
+        resumeAt = performance.now() + 4500;
+        track.classList.remove("is-auto-scrolling");
+      }
+      function showCard(card) {
+        holdAutoplay();
+        track.scrollTo({
+          left: card.offsetLeft - track.firstElementChild.offsetLeft,
+          behavior: reduced.matches ? "instant" : "smooth",
+        });
+      }
+      const dots = cards.map(function (card, index) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", "Show " + card.querySelector("h3").textContent);
+        button.setAttribute("aria-current", String(index === 0));
+        button.addEventListener("click", function () {
+          showCard(card);
+        });
+        root.querySelector(".mw-dots").appendChild(button);
+        return button;
+      });
+      function activeCard() {
+        const step = cards[1].offsetLeft - cards[0].offsetLeft;
+        return step > 0 ? Math.round(track.scrollLeft / step) % cards.length : 0;
+      }
+      function navigate(direction) {
+        const next = (activeCard() + direction + cards.length) % cards.length;
+        showCard(cards[next]);
+      }
+      function syncDots() {
+        const active = activeCard();
+        dots.forEach(function (dot, index) {
+          dot.setAttribute("aria-current", String(index === active));
+        });
+      }
+      track.addEventListener("scroll", syncDots, { passive: true });
+      root.querySelectorAll(".mw-arrow").forEach(function (button) {
+        button.addEventListener("click", function () {
+          navigate(Number(button.dataset.step));
+        });
+      });
+      track.addEventListener("keydown", function (event) {
+        if (track.clientWidth >= track.scrollWidth || !navigation.offsetWidth) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        navigate(event.key === "ArrowRight" ? 1 : -1);
+      });
+      cards.forEach(function (card) {
+        const clone = card.cloneNode(true);
+        clone.classList.add("mw-clone");
+        clone.setAttribute("aria-hidden", "true");
+        clone.inert = true;
+        track.appendChild(clone);
+      });
+      track.addEventListener("pointerdown", function () {
+        if (!navigation.offsetWidth) return;
+        pointerDown = true;
+        holdAutoplay();
+      });
+      function releasePointer() {
+        if (!pointerDown) return;
+        pointerDown = false;
+        holdAutoplay();
+      }
+      window.addEventListener("pointerup", releasePointer);
+      window.addEventListener("pointercancel", releasePointer);
+      track.addEventListener("wheel", holdAutoplay, { passive: true });
+
+      const firstClone = track.querySelector(".mw-clone");
+      let frameId = 0;
+      let previousTime = 0;
+      let position = 0;
+      let visible = !("IntersectionObserver" in window);
+      function advanceMarquee(now) {
+        if (!visible || reduced.matches || !navigation.offsetWidth) {
+          frameId = 0;
+          track.classList.remove("is-auto-scrolling");
+          return;
+        }
+        frameId = requestAnimationFrame(advanceMarquee);
+        if (pointerDown || now < resumeAt || track.classList.contains("is-dragging")) return;
+        const loopWidth = firstClone.offsetLeft - cards[0].offsetLeft;
+        if (loopWidth <= 0) return;
+        if (!track.classList.contains("is-auto-scrolling")) {
+          position = track.scrollLeft;
+          previousTime = now;
+          track.classList.add("is-auto-scrolling");
+        }
+        position = (position + Math.min(now - previousTime, 40) * 0.026) % loopWidth;
+        previousTime = now;
+        track.scrollLeft = position;
+      }
+      function startMarquee() {
+        if (!frameId && visible && !reduced.matches && navigation.offsetWidth) {
+          track.classList.remove("is-auto-scrolling");
+          frameId = requestAnimationFrame(advanceMarquee);
+        }
+      }
+      if ("IntersectionObserver" in window) {
+        const marqueeObserver = new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          startMarquee();
+        });
+        marqueeObserver.observe(track);
+      }
+      if ("ResizeObserver" in window) {
+        const resizeObserver = new ResizeObserver(startMarquee);
+        resizeObserver.observe(root);
+      }
+      reduced.addEventListener("change", startMarquee);
+      startMarquee();
+
+      // Touchscreens use native swipe and momentum. Mouse drags need pointer capture.
+      let drag = null;
+      track.addEventListener("pointerdown", function (event) {
+        if (event.pointerType !== "mouse" || event.button !== 0 || track.scrollWidth <= track.clientWidth) return;
+        event.preventDefault();
+        track.focus({ preventScroll: true });
+        drag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft };
+        track.setPointerCapture(event.pointerId);
+        track.classList.add("is-dragging");
+      });
+      track.addEventListener("pointermove", function (event) {
+        if (!drag || drag.id !== event.pointerId) return;
+        track.scrollLeft = drag.left + drag.x - event.clientX;
+      });
+      function finishDrag(event) {
+        if (!drag || drag.id !== event.pointerId) return;
+        const step = cards[1].offsetLeft - cards[0].offsetLeft;
+        const distance = track.scrollLeft - drag.left;
+        let index = Math.round(drag.left / step);
+        if (Math.abs(distance) > step * 0.18) {
+          index += Math.sign(distance) * Math.max(1, Math.round(Math.abs(distance) / step));
+        }
+        drag = null;
+        track.classList.remove("is-dragging");
+        const lastReachable = firstClone.offsetWidth ? track.children.length - 1 : cards.length - 1;
+        showCard(track.children[Math.max(0, Math.min(index, lastReachable))]);
+      }
+      track.addEventListener("pointerup", finishDrag);
+      track.addEventListener("pointercancel", finishDrag);
+      track.addEventListener("lostpointercapture", finishDrag);
+      const totals = Array.from(root.querySelectorAll(".mw-number"), function (node) {
+        const label = node.textContent;
+        return { node, label, value: Number(label.replace(/\D/g, "")) };
+      });
+      let frame;
+      function countUp() {
+        cancelAnimationFrame(frame);
+        const start = performance.now();
+        function tick(now) {
+          const progress = reduced.matches ? 1 : Math.min(1, Math.max(0, now - start) / 1200);
+          totals.forEach(function (total) {
+            const value = Math.round(total.value * (1 - Math.pow(1 - progress, 4)));
+            total.node.textContent = total.label.replace(/[\d,]+/, value.toLocaleString("en-AU"));
+          });
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            if (entries[0].isIntersecting) {
+              observer.disconnect();
+              if (!reduced.matches) countUp();
+            }
+          },
+          { threshold: 0.4 },
+        );
+        observer.observe(root.querySelector(".mw-stats"));
+      }
+    }
+    function init() {
+      document.querySelectorAll(".lmct-million-proof").forEach(setup);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+    else init();
+  })();
+</script>

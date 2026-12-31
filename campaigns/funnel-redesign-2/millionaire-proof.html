@@ -1,0 +1,327 @@
+<!-- LMCT+ millionaire winners | ClickFunnels Custom HTML -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:ital,wght@0,400;0,500;0,700;0,800;1,800&amp;display=swap">
+<style>
+  .lmct-millionaires, .lmct-millionaires * { box-sizing: border-box; }
+  .lmct-millionaires {
+    container: millionaireProof / inline-size;
+    max-width: 1296px;
+    margin: auto;
+    padding: 32px 20px;
+    color: #061536;
+    background: white;
+    text-align: center;
+    font: 400 16px/1.45 Poppins, Arial, sans-serif;
+    --blue: #053ce0;
+    --yellow: #ffed15;
+  }
+  .lmct-millionaires :is(h2,h3,p,blockquote) {
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: inherit;
+  }
+  .lmct-millionaires :where(h2,h3,.mp-total,.mp-tape) {
+    font: 400 5.8cqw/1.1 Anton, Impact, sans-serif;
+    text-transform: uppercase;
+    transform: skewX(-7deg);
+    letter-spacing: -.015em;
+  }
+  .lmct-millionaires header {
+    display: grid;
+    grid-template-columns: 49% 49%;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3cqw;
+  }
+  .lmct-millionaires .mp-ribbon {
+    position: relative;
+    display: inline-block;
+    transform: rotate(-3deg);
+    margin-bottom: 1.6cqw;
+  }
+  .lmct-millionaires .mp-ribbon::before,
+  .lmct-millionaires .mp-ribbon::after {
+    content: "";
+    position: absolute;
+    width: 12%;
+    height: 45%;
+    top: 28%;
+    background: currentColor;
+    clip-path: polygon(0 25%,100% 0,100% 22%,0 29%,0 91%,100% 65%,100% 88%,0 96%);
+  }
+  .lmct-millionaires .mp-ribbon::before { right: 105%; }
+  .lmct-millionaires .mp-ribbon::after { left: 105%; transform: rotate(180deg); }
+  .lmct-millionaires :is(.mp-tape,.mp-prize) {
+    display: block;
+    background: var(--yellow);
+    color: #061536;
+    padding: .22em 1.1em;
+    clip-path: polygon(0 0,100% 0,97% 16%,100% 32%,97% 48%,100% 64%,97% 82%,100% 100%,0 100%,3% 82%,0 64%,3% 48%,0 32%,3% 16%);
+  }
+  .lmct-millionaires .mp-tape { font-size: 2.12cqw; }
+  .lmct-millionaires h2 span { display: block; color: var(--blue); font-size: 1.065em; }
+  .lmct-millionaires h2 b { position: relative; font-weight: inherit; }
+  .lmct-millionaires h2 sup { font-size: .55em; vertical-align: top; line-height: 1.2; top: auto; }
+  .lmct-millionaires h2 b::after {
+    content: "";
+    position: absolute;
+    bottom: 11%;
+    left: -2%;
+    width: 96%;
+    height: .14em;
+    border-radius: 100% 50% 0 0;
+    transform: rotate(-5deg);
+    background: var(--yellow);
+    clip-path: polygon(0 40%,80% 0,100% 38%,94% 56%,100% 72%,85% 95%,40% 76%,0 100%);
+  }
+  .lmct-millionaires header p { font-size: 1.5cqw; margin-top: 1.35cqw; }
+  .lmct-millionaires .mp-stats {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    background: linear-gradient(130deg,#f1f8ff,#e0eeff);
+    border-radius: 1.8cqw;
+    padding-block: 3.65cqw;
+  }
+  .lmct-millionaires .mp-total { display: block; font-size: 6.65cqw; }
+  .lmct-millionaires .mp-label {
+    display: block;
+    margin-top: 1cqw;
+    color: var(--blue);
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: 1.35cqw;
+  }
+  .lmct-millionaires .mp-rule { display: grid; place-content: center; background: #accaff; position: relative; z-index: 1; }
+  .lmct-millionaires button { cursor: pointer; padding: 0; border: none; background: transparent; }
+  .lmct-millionaires button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .lmct-millionaires .mp-repeat {
+    width: 3.5cqw;
+    aspect-ratio: 1;
+    border: 3px solid white;
+    border-radius: 50%;
+    color: var(--blue);
+    background: #edf5ff;
+    font: bold 2cqw/1 Arial,sans-serif;
+  }
+  .lmct-millionaires .mp-track { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.35cqw; }
+  .lmct-millionaires article {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: left;
+    color: white;
+    background: linear-gradient(130deg,#0060ef,#062578);
+  }
+  .lmct-millionaires article img { width: 100%; aspect-ratio: 1.365; object-fit: cover; object-position: top center; }
+  .lmct-millionaires .mp-copy {
+    position: relative;
+    flex: 1;
+    padding: 10cqw 6.5cqw 8cqw;
+    background: repeating-conic-gradient(at 90% 5%,#ffffff0e 0deg 7deg,transparent 7deg 15deg);
+  }
+  .lmct-millionaires .mp-prize {
+    position: absolute;
+    top: 0;
+    left: 5%;
+    transform: translateY(-50%) rotate(-3deg);
+    text-transform: uppercase;
+    font: italic 800 clamp(11px,4.3cqw,15px)/1.5 Poppins,Arial,sans-serif;
+    padding-inline: 1.5em;
+  }
+  .lmct-millionaires .mp-name { display: flex; align-items: center; justify-content: space-between; }
+  .lmct-millionaires h3 { font-size: 10.4cqw; line-height: 1.3; }
+  .lmct-millionaires .mp-state { font-weight: 700; font-size: 4.6cqw; }
+  .lmct-millionaires .mp-state::before {
+    content: "";
+    display: inline-block;
+    width: .8em;
+    height: .8em;
+    border: .12em solid;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: radial-gradient(white 0 23%,transparent 25%);
+    margin-right: .45em;
+  }
+  .lmct-millionaires blockquote { margin-top: 3cqw; font: 500 clamp(14px,5.2cqw,17px)/1.52 Poppins,Arial,sans-serif; }
+  .lmct-millionaires .mp-dots { display: none; }
+  @container millionaireProof (max-width: 930px) {
+    .lmct-millionaires .mp-track { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  }
+  @container millionaireProof (max-width: 630px) {
+    .lmct-millionaires header { display: block; margin-bottom: 6.5cqw; }
+    .lmct-millionaires .mp-ribbon { margin-bottom: 4cqw; }
+    .lmct-millionaires .mp-tape { font-size: 5.6cqw; }
+    .lmct-millionaires h2 { font-size: 13.7cqw; line-height: 1.06; }
+    .lmct-millionaires header p { font-size: 4cqw; margin: 3.6cqw 0; }
+    .lmct-millionaires .mp-stats { background: none; padding: 0; }
+    .lmct-millionaires .mp-total { font-size: 11.7cqw; }
+    .lmct-millionaires .mp-label { font-size: 3.35cqw; }
+    .lmct-millionaires .mp-repeat { width: 9cqw; font-size: 5.5cqw; }
+    .lmct-millionaires .mp-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      cursor: grab;
+      user-select: none;
+    }
+    .lmct-millionaires .mp-track.dragging { cursor: grabbing; scroll-snap-type: none; }
+    .lmct-millionaires article { flex: 0 0 100%; scroll-snap-align: start; border-radius: 15px; }
+    .lmct-millionaires .mp-copy { padding: 7cqw 4cqw 4cqw; }
+    .lmct-millionaires .mp-prize { left: 3%; font-size: clamp(11px,3.35cqw,15px); }
+    .lmct-millionaires h3 { font-size: 7cqw; }
+    .lmct-millionaires .mp-state { font-size: 3.5cqw; }
+    .lmct-millionaires blockquote { margin-top: 1.6cqw; font-size: clamp(13px,3.7cqw,17px); }
+    .lmct-millionaires .mp-dots { display: flex; justify-content: center; }
+    .lmct-millionaires .mp-dots button { width: 25px; height: 36px; }
+    .lmct-millionaires .mp-dots button::before {
+      content: "";
+      display: block;
+      margin: auto;
+      width: 7px;
+      height: 7px;
+      background: #c6d9fb;
+      border-radius: 5px;
+    }
+    .lmct-millionaires .mp-dots [aria-current=true]::before { width: 20px; background: #0055ed; }
+  }
+  @media (max-width: 670px) { .lmct-millionaires { padding: 24px 13px 0; } }
+  @media (prefers-reduced-motion: reduce) { .lmct-millionaires .mp-repeat { display: none; } }
+</style>
+<section class="lmct-millionaires" aria-label="LMCT+ millionaire winners">
+  <header>
+    <div>
+      <div class="mp-ribbon"><span class="mp-tape">The numbers don’t lie</span></div>
+      <h2>Will you be our <span><b>50<sup>th</sup></b> millionaire?</span></h2>
+      <p>Thousands of winners across Australia.</p>
+    </div>
+    <div class="mp-stats">
+      <div><span class="mp-total">1,000+</span><span class="mp-label">Giveaway winners</span></div>
+      <div class="mp-rule"><button class="mp-repeat" type="button" aria-label="Replay winner totals" hidden>↺</button></div>
+      <div><span class="mp-total">$160M+</span><span class="mp-label">Given away</span></div>
+    </div>
+  </header>
+  <div class="mp-track" role="group" aria-label="Winner stories" tabindex="0">
+    <article>
+      <img src="https://images.clickfunnels.com/37/709c6b29bb4a2b8337d40c5d75538c/Holy-W---VIC.png" alt="Holly W with the $8 million cheque" loading="lazy" draggable="false">
+      <div class="mp-copy">
+        <span class="mp-prize">$8 million winner</span>
+        <div class="mp-name"><h3>Holly W</h3><span class="mp-state">VIC</span></div>
+        <blockquote>“I still can’t believe it... winning $8 million through LMCT+ has completely changed my life.”</blockquote>
+      </div>
+    </article>
+    <article>
+      <img src="https://images.clickfunnels.com/7f/1d642e36d54ae6b0488ea67c73d2a7/Paul-A---VIC.png" alt="Paul A with the $1 million cheque" loading="lazy" draggable="false">
+      <div class="mp-copy">
+        <span class="mp-prize">$1 million winner</span>
+        <div class="mp-name"><h3>Paul A</h3><span class="mp-state">VIC</span></div>
+        <blockquote>“After winning the $1M draw, I couldn’t sleep – kept checking my bank account in disbelief!!”</blockquote>
+      </div>
+    </article>
+    <article>
+      <img src="https://images.clickfunnels.com/f9/a5b8645f9a43b1aac3abf36579afa9/Nige-B---QLD.png" alt="Nige B with the $1 million cheque" loading="lazy" draggable="false">
+      <div class="mp-copy">
+        <span class="mp-prize">$1 million winner</span>
+        <div class="mp-name"><h3>Nige B</h3><span class="mp-state">QLD</span></div>
+        <blockquote>“I can’t believe I won! The whole experience has been surreal.”</blockquote>
+      </div>
+    </article>
+    <article>
+      <img src="https://images.clickfunnels.com/5e/db6eb33cb74aa88f4ec20a3214fc53/Josh-R---WA.png" alt="Josh R with the $1 million cheque" loading="lazy" draggable="false">
+      <div class="mp-copy">
+        <span class="mp-prize">$1 million winner</span>
+        <div class="mp-name"><h3>Josh R</h3><span class="mp-state">WA</span></div>
+        <blockquote>“The money has helped me and my family so much. Changed our lives forever.”</blockquote>
+      </div>
+    </article>
+  </div>
+  <div class="mp-dots" role="group" aria-label="Select winner"></div>
+</section>
+<script>
+(function () {
+  function setup(root) {
+    if (root.hasAttribute("data-proof-ready")) return;
+    root.setAttribute("data-proof-ready", "");
+    const track = root.querySelector(".mp-track");
+    const cards = Array.from(track.children);
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    function select(index, instant = false) {
+      track.scrollTo({
+        left: Math.max(0, Math.min(cards.length - 1, index)) * step(),
+        behavior: instant || reduced.matches ? "instant" : "smooth"
+      });
+    }
+    const dots = cards.map(function (card, index) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", "Show " + card.querySelector("h3").textContent);
+      button.addEventListener("click", () => select(index));
+      root.querySelector(".mp-dots").appendChild(button);
+      return button;
+    });
+    function syncDots() {
+      const active = Math.round(track.scrollLeft / step());
+      dots.forEach((dot, index) => dot.setAttribute("aria-current", String(index === active)));
+    }
+    if (track.scrollWidth > track.clientWidth) select(1, true);
+    syncDots();
+    track.addEventListener("scroll", syncDots, {passive: true});
+    let drag;
+    track.addEventListener("pointerdown", function (event) {
+      if (event.pointerType !== "mouse" || event.button !== 0 || track.scrollWidth <= track.clientWidth) return;
+      drag = {id: event.pointerId, x: event.clientX, left: track.scrollLeft};
+      track.setPointerCapture(event.pointerId);
+      track.classList.add("dragging");
+    });
+    track.addEventListener("pointermove", function (event) {
+      if (drag && event.pointerId === drag.id) track.scrollLeft = drag.left + drag.x - event.clientX;
+    });
+    function finishDrag(event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      const distance = track.scrollLeft - drag.left;
+      const start = Math.round(drag.left / step());
+      const shift = Math.abs(distance) > step() * .18 ? Math.sign(distance) * Math.max(1, Math.round(Math.abs(distance) / step())) : 0;
+      drag = null;
+      track.classList.remove("dragging");
+      select(start + shift);
+    }
+    ["pointerup","pointercancel","lostpointercapture"].forEach(type => track.addEventListener(type, finishDrag));
+    const replay = root.querySelector(".mp-repeat");
+    const totals = Array.from(root.querySelectorAll(".mp-total"), node => ({
+      node, label: node.textContent, value: Number(node.textContent.replace(/\D/g, ""))
+    }));
+    let frame;
+    function countUp() {
+      cancelAnimationFrame(frame);
+      const start = performance.now();
+      function tick(now) {
+        const progress = reduced.matches ? 1 : Math.min(1, Math.max(0, now - start) / 1200);
+        totals.forEach(function (total) {
+          const value = Math.round(total.value * (1 - Math.pow(1 - progress, 4)));
+          total.node.textContent = total.label.replace(/[\d,]+/, value.toLocaleString("en-AU"));
+        });
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    replay.hidden = false;
+    replay.addEventListener("click", countUp);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          observer.disconnect();
+          if (!reduced.matches) countUp();
+        }
+      }, {threshold: .4});
+      observer.observe(root.querySelector(".mp-stats"));
+    }
+  }
+  function init() { document.querySelectorAll(".lmct-millionaires").forEach(setup); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
+  else init();
+})();
+</script>

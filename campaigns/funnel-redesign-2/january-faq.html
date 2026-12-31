@@ -1,0 +1,250 @@
+<!-- January giveaway FAQ | ClickFunnels Classic Custom JS/HTML -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:wght@500;600;700&amp;display=swap">
+<style>
+  .lmct-jan-faq, .lmct-jan-faq * { box-sizing: border-box; }
+  .lmct-jan-faq {
+    --faq-blue: #0053ed;
+    --faq-navy: #071939;
+    max-width: 927px;
+    padding: 36px 16px 44px;
+    margin: 0 auto;
+    color: var(--faq-navy);
+    text-align: center;
+    font: 500 18px/1.5 Poppins, Arial, sans-serif;
+  }
+  .lmct-jan-faq [hidden] { display: none !important; }
+  .lmct-jan-faq h2 {
+    margin: 0 0 18px;
+    color: var(--faq-navy);
+    font: 400 clamp(32px, 5vw, 42px)/1.13 Anton, Impact, sans-serif;
+    transform: skew(-7deg);
+    text-transform: uppercase;
+  }
+  .lmct-jan-faq .jf-contact {
+    margin: 0 0 24px;
+    color: #50617c;
+    font: 600 clamp(14px, 2vw, 19px)/1.5 Poppins, Arial, sans-serif;
+  }
+  .lmct-jan-faq .jf-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3px 28px;
+    margin-top: 7px;
+  }
+  .lmct-jan-faq .jf-links a { color: inherit; text-decoration: none; }
+  .lmct-jan-faq .jf-links a:hover { color: var(--faq-blue); text-decoration: underline; }
+  .lmct-jan-faq .jf-list { border-top: 1px solid #d5e2fc; text-align: left; }
+  .lmct-jan-faq details { margin: 0; padding: 0; border-bottom: 1px solid #d5e2fc; }
+  .lmct-jan-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 2px 20px 0;
+    cursor: pointer;
+    list-style: none;
+    font: 700 clamp(16px, 2.1vw, 21px)/1.37 Poppins, Arial, sans-serif;
+    letter-spacing: -.025em;
+    color: var(--faq-navy);
+  }
+  .lmct-jan-faq summary::-webkit-details-marker { display: none; }
+  .lmct-jan-faq summary::after {
+    content: "";
+    flex: 0 0 1.1em;
+    height: 1.1em;
+    background:
+      linear-gradient(var(--faq-blue),var(--faq-blue)) center / 100% 2px no-repeat,
+      linear-gradient(var(--faq-blue),var(--faq-blue)) center / 2px 100% no-repeat;
+  }
+  .lmct-jan-faq details[open] summary::after { background-size: 100% 2px, 2px 0; }
+  .lmct-jan-faq details[open] summary,
+  .lmct-jan-faq summary:hover { color: var(--faq-blue); }
+  .lmct-jan-faq details p {
+    overflow: hidden;
+    margin: 0;
+    padding: 0 22px 24px 0;
+    color: #536379;
+    font: 600 clamp(15px, 1.75vw, 18px)/1.52 Poppins, Arial, sans-serif;
+  }
+  .lmct-jan-faq .jf-toggle {
+    display: block;
+    width: min(287px, 100%);
+    margin: 23px auto 0;
+    padding: 15px 10px;
+    border: none;
+    border-radius: 13px;
+    background: var(--faq-blue);
+    color: white;
+    box-shadow: 0 3px 0 #031f58;
+    font: 700 15px/1.35 Poppins, Arial, sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .lmct-jan-faq .jf-toggle:hover { background: #0047cc; }
+  .lmct-jan-faq .jf-toggle:active { transform: translateY(2px); box-shadow: 0 1px #031f58; }
+  .lmct-jan-faq :is(summary,button,a):focus-visible { outline: 3px solid #062359; outline-offset: 4px; }
+  @media (max-width: 600px) {
+    .lmct-jan-faq { padding: 26px 10px 32px; }
+    .lmct-jan-faq .jf-links { column-gap: 14px; }
+    .lmct-jan-faq summary { padding-block: 15px; gap: 8px; font-size: clamp(13px, 3.65vw, 16px); }
+    .lmct-jan-faq details p { padding: 0 8px 17px 0; font-size: clamp(13px, 3.5vw, 15px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lmct-jan-faq summary { transition: color .2s ease; }
+    .lmct-jan-faq summary::after { transition: background-size .2s ease; }
+  }
+</style>
+<section class="lmct-jan-faq" aria-label="Giveaway frequently asked questions">
+  <h2>Got questions?</h2>
+  <p class="jf-contact">Give us a call or send us an email.
+    <span class="jf-links">
+      <a href="tel:1300683688">1300 683 688</a>
+      <a href="mailto:support@lmctplus.com">support@lmctplus.com</a>
+    </span>
+  </p>
+  <div class="jf-list">
+    <details>
+      <summary>What am I paying for?</summary>
+      <p>You’re buying time to access the LMCT+ ecosystem, including partner discounts and wholesale prices at LMCT+ Petrol and LMCT+ Market. Your giveaway entries are a FREE bonus. You don’t pay for entries.</p>
+    </details>
+    <details>
+      <summary>Will I be charged again?</summary>
+      <p>No. You pay once for your package. It won’t auto-renew or change any existing subscription.</p>
+    </details>
+    <details>
+      <summary>How many FREE entries do I get?</summary>
+      <p>Entry includes <span data-jf-base-entries="2">2</span> FREE entries, Premium includes <span data-jf-base-entries="10">10</span> and Elite includes <span data-jf-base-entries="30">30</span>. They’re added automatically to the <span data-jf-draw-name>featured</span> draw. You don’t need to use tokens.</p>
+    </details>
+    <details>
+      <summary>How long does my access last?</summary>
+      <p>Entry gives you 3 days of access, Premium gives you 10 days and Elite gives you 21 days.</p>
+    </details>
+    <details>
+      <summary>Which partner discounts can I use?</summary>
+      <p>Our network includes 2,000+ retailers across Australia. Entry unlocks 40% of partner offers, Premium unlocks 70% and Elite unlocks 100%. Check the LMCT+ app for deals near you.</p>
+    </details>
+    <details>
+      <summary><span>Who can enter the <span data-jf-draw-name>featured</span> giveaway?</span></summary>
+      <p>Australian residents aged 18 or over with a valid LMCT+ membership or a qualifying package can enter. People who live in South Australia can’t enter. Directors, officers, employees and contractors of the promoter and related companies, and their immediate families, are also excluded.</p>
+    </details>
+    <div class="jf-extra">
+      <details>
+        <summary>I’m already an LMCT+ member. Can I still buy a package?</summary>
+        <p>Absolutely! Use the email on your LMCT+ account at checkout. We’ll add your package days as time credit. If you cancel your loyalty membership, those extra days kick in once it ends. Your FREE bonus entries go into the <span data-jf-draw-name>featured</span> draw straight away.</p>
+      </details>
+      <details>
+        <summary>How do I access my benefits and check my entries?</summary>
+        <p>Log in to the LMCT+ app with the email you used at checkout. Use the app to access participating LMCT+ Petrol and LMCT+ Market sites, find partner discounts and check your FREE giveaway entries.</p>
+      </details>
+      <details>
+        <summary>When is the draw? What if I miss Adrian’s call?</summary>
+        <p>Entries close at 8 pm <span data-jf-zone>Sydney time</span> on <span data-jf-end-date>the draw date</span>. Watch the draw live on the official LMCT+ Facebook page at 8:30 pm <span data-jf-zone>Sydney time</span>. Don’t stress if you miss it! You don’t need to watch live or answer the first call to win. We’ll try again and walk you through claiming your prize before the deadline.</p>
+      </details>
+      <details>
+        <summary>What do I receive if I win?</summary>
+        <p>First prize is <span data-jf-draw-name>the prize shown on this page</span>. We’ll contact you to explain how to accept your prize. If you choose cash, we’ll confirm your bank transfer details with you.</p>
+      </details>
+    </div>
+  </div>
+  <button type="button" class="jf-toggle" aria-expanded="false" hidden>See all questions &darr;</button>
+</section>
+<script>
+  (function () {
+    function applyGiveawaySettings(faq) {
+      const settings = window.LMCT_GIVEAWAY || {};
+      const value = Number(settings.multiplier);
+      const multiplier = Number.isSafeInteger(value) && value > 0 ? value : 1;
+      faq.querySelectorAll("[data-jf-base-entries]").forEach(function (label) {
+        const count = Number(label.dataset.jfBaseEntries) * multiplier;
+        label.textContent = count.toLocaleString("en-AU");
+      });
+
+      const drawName = typeof settings.drawName === "string" ? settings.drawName.trim() : "";
+      if (drawName) {
+        faq.querySelectorAll("[data-jf-draw-name]").forEach(function (label) {
+          label.textContent = drawName;
+        });
+        faq.setAttribute("aria-label", drawName + " giveaway frequently asked questions");
+      }
+
+      const date = new Date(settings.endDate + "T09:00:00Z");
+      if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== settings.endDate) return;
+      const timeZone = "Australia/Sydney";
+      const dateLabel = date.toLocaleDateString("en-AU", {
+        timeZone, weekday: "long", day: "numeric", month: "long", year: "numeric"
+      }).replace(",", "");
+      const zone = new Intl.DateTimeFormat("en-AU", {timeZone, timeZoneName: "short"})
+        .formatToParts(date).find(part => part.type === "timeZoneName").value;
+      faq.querySelector("[data-jf-end-date]").textContent = dateLabel;
+      faq.querySelectorAll("[data-jf-zone]").forEach(function (label) {
+        label.textContent = zone;
+      });
+    }
+
+    function initialise() {
+      document.querySelectorAll(".lmct-jan-faq").forEach(function (faq) {
+        applyGiveawaySettings(faq);
+        const extra = faq.querySelector(".jf-extra");
+        const toggle = faq.querySelector(".jf-toggle");
+        if (!extra || !toggle || !toggle.hidden) return;
+        faq.querySelectorAll("details").forEach(function (item) {
+          const answer = item.querySelector("p");
+          let animation;
+          let opening;
+          item.querySelector("summary").addEventListener("click", function (event) {
+            if (!answer.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            event.preventDefault();
+            opening = animation ? !opening : !item.open;
+            const height = item.open ? answer.getBoundingClientRect().height : 0;
+            const opacity = item.open ? Number(getComputedStyle(answer).opacity) : 0;
+            const paddingBottom = item.open ? getComputedStyle(answer).paddingBottom : "0px";
+            if (animation) animation.cancel();
+            item.open = true;
+            const fullHeight = answer.getBoundingClientRect().height;
+            animation = answer.animate([
+              {height: height + "px", opacity, paddingBottom},
+              {height: (opening ? fullHeight : 0) + "px", opacity: opening ? 1 : 0, paddingBottom: opening ? getComputedStyle(answer).paddingBottom : "0px"}
+            ], {duration: 300, easing: "ease-in-out"});
+            animation.onfinish = function () {
+              item.open = opening;
+              animation = null;
+            };
+          });
+        });
+        extra.hidden = true;
+        toggle.hidden = false;
+        let motion;
+        toggle.addEventListener("click", function () {
+          const expand = toggle.getAttribute("aria-expanded") !== "true";
+          const height = extra.getBoundingClientRect().height;
+          const opacity = extra.hidden ? 0 : Number(getComputedStyle(extra).opacity);
+          if (motion) motion.cancel();
+          extra.hidden = false;
+          extra.inert = !expand;
+          toggle.setAttribute("aria-expanded", String(expand));
+          toggle.textContent = expand ? "Show fewer questions ↑" : "See all questions ↓";
+          function finish() {
+            motion = null;
+            extra.hidden = !expand;
+            extra.style.overflow = "";
+            if (document.activeElement !== toggle) return;
+            const target = expand ? extra.querySelector("summary") : toggle;
+            target.focus({preventScroll: true});
+            target.scrollIntoView({block: "nearest", behavior: reduced ? "instant" : "smooth"});
+          }
+          const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduced || !extra.animate) return finish();
+          extra.style.overflow = "hidden";
+          motion = extra.animate([
+            {height: height + "px", opacity},
+            {height: (expand ? extra.scrollHeight : 0) + "px", opacity: expand ? 1 : 0}
+          ], {duration: 340, easing: "ease-in-out"});
+          motion.onfinish = finish;
+        });
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialise, {once: true});
+    else initialise();
+  })();
+</script>

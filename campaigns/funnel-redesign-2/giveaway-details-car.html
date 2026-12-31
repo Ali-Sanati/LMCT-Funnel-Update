@@ -1,0 +1,248 @@
+<!--
+  LMCT+ GIVEAWAY DETAILS SECTION
+  EDITS: Car name, cash amount, prize image (via LMCT_GIVEAWAY), dates, times, platform
+-->
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:ital,wght@0,600;0,700;0,800;1,800&amp;display=swap" rel="stylesheet" />
+<style>
+  .lmctGD__wrap {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    font-family: Poppins, Arial, sans-serif;
+    text-align: center;
+  }
+  .lmctGD__wrap * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+  }
+  .lmctGD__title {
+    color: #061636;
+    font:
+      400 clamp(32px, 5vw, 52px) / 1.12 Anton,
+      Impact,
+      sans-serif;
+    text-transform: uppercase;
+    transform: skewX(-7deg);
+    margin-bottom: 28px;
+  }
+  .lmctGD__card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 24px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .lmctGD__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  }
+  .lmctGD__prize {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    text-align: left;
+    margin-bottom: 16px;
+    overflow: hidden;
+    padding: 0;
+  }
+  .lmctGD__prizeText {
+    padding: 32px 0 32px 36px;
+  }
+  .lmctGD__pill {
+    display: inline-block;
+    background: #ffea2e;
+    color: #061636;
+    font: italic 800 clamp(11px, 1.25vw, 15px)/1.4 Poppins, Arial, sans-serif;
+    white-space: nowrap;
+    transform: rotate(-3deg);
+    clip-path: polygon(0 0,100% 0,96% 13%,100% 25%,96% 38%,100% 51%,96% 63%,100% 76%,96% 89%,100% 100%,0 100%,4% 86%,0 73%,4% 60%,0 47%,4% 34%,0 21%,4% 10%);
+    text-transform: uppercase;
+    padding: 5px clamp(10px, 3vw, 22px);
+    margin-bottom: 12px;
+  }
+  .lmctGD__carName {
+    font: 400 clamp(40px, 4.5vw, 54px)/1.12 Anton, Impact, sans-serif;
+    color: #061636;
+    transform: skewX(-7deg);
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+  .lmctGD__cashOpt {
+    font-size: 15px;
+    font-weight: 600;
+    color: #666;
+    margin-top: 6px;
+    letter-spacing: 0.2px;
+  }
+  .lmctGD__carImg {
+    text-align: right;
+    padding-right: 20px;
+  }
+  .lmctGD__carImg img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    display: inline-block;
+    margin-bottom: -6px;
+  }
+  .lmctGD__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .lmctGD__infoCard {
+    text-align: center;
+  }
+  .lmctGD__date {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-top: 14px;
+    line-height: 1.2;
+  }
+  .lmctGD__time {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-top: 2px;
+  }
+  .lmctGD__note {
+    font-size: 11px;
+    font-weight: 600;
+    color: #999;
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+  }
+  .lmctGD__fb {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1877f2;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    letter-spacing: 0.3px;
+  }
+  .lmctGD__fb svg {
+    width: 14px;
+    height: 14px;
+  }
+  @media (max-width: 770px) {
+    .lmctGD__title {
+      margin-bottom: 20px;
+    }
+    .lmctGD__prize {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .lmctGD__prizeText {
+      padding: 20px 16px 0;
+    }
+    .lmctGD__carImg {
+      text-align: center;
+      padding: 12px 0 0;
+      order: 3;
+    }
+    .lmctGD__carImg img {
+      width: 90%;
+      margin-bottom: 0;
+      will-change: transform;
+    }
+    .lmctGD__carName {
+      font-size: clamp(28px, 8.5vw, 38px);
+    }
+    .lmctGD__cashOpt {
+      font-size: 13px;
+    }
+    .lmctGD__date {
+      font-size: 18px;
+    }
+    .lmctGD__time {
+      font-size: 15px;
+    }
+    .lmctGD__card {
+      padding: 20px 16px;
+    }
+  }
+</style>
+<div class="lmctGD__wrap">
+  <div class="lmctGD__title">Giveaway Details</div>
+  <div class="lmctGD__card lmctGD__prize">
+    <div class="lmctGD__prizeText">
+      <div class="lmctGD__pill">First Prize</div>
+      <div class="lmctGD__carName">Chevrolet Camaro ZL1</div>
+      <div class="lmctGD__cashOpt">or <span class="lmctGD__cashAmount">$130,000</span> tax free cash</div>
+    </div>
+    <div class="lmctGD__carImg">
+      <img src="" alt="" />
+    </div>
+  </div>
+  <div class="lmctGD__row">
+    <div class="lmctGD__card lmctGD__infoCard">
+      <div class="lmctGD__pill">Entries Close</div>
+      <div class="lmctGD__date"></div>
+      <div class="lmctGD__time">8PM <span class="lmctGD__zone">AEDT</span>*</div>
+      <div class="lmctGD__note">*<span class="lmctGD__zone">AEDT</span> - <span class="lmctGD__zoneName">Australian Eastern Daylight Time</span></div>
+    </div>
+    <div class="lmctGD__card lmctGD__infoCard">
+      <div class="lmctGD__pill">Live Draw</div>
+      <div class="lmctGD__date"></div>
+      <div class="lmctGD__time">8:30PM <span class="lmctGD__zone">AEDT</span>*</div>
+      <div class="lmctGD__fb">
+        <svg viewBox="0 0 24 24" fill="#1877F2">
+          <path
+            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg
+        >Via Facebook Live
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const giveaway = window.LMCT_GIVEAWAY;
+    if (!giveaway) return;
+    const date = new Date(giveaway.endDate + "T00:00:00Z");
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== giveaway.endDate) return;
+    const day = date.getUTCDate();
+    const month = date.toLocaleDateString("en-AU", { month: "long", timeZone: "UTC" });
+    const ordinal = new Intl.PluralRules("en", { type: "ordinal" }).select(day);
+    const suffix = { one: "st", two: "nd", few: "rd", other: "th" }[ordinal];
+    const dateLabel = month + " " + day + suffix;
+    const cash = "$" + giveaway.cashAmount.toLocaleString("en-AU");
+    function zoneLabel(style) {
+      return new Intl.DateTimeFormat("en-AU", {
+        timeZone: "Australia/Sydney",
+        timeZoneName: style,
+      })
+        .formatToParts(date)
+        .find(function (part) {
+          return part.type === "timeZoneName";
+        }).value;
+    }
+    const zone = zoneLabel("short");
+    const zoneName = zoneLabel("long");
+    document.querySelectorAll(".lmctGD__wrap").forEach(function (details) {
+      details.querySelector(".lmctGD__carName").textContent = giveaway.prizeName;
+      details.querySelector(".lmctGD__cashAmount").textContent = cash;
+      details.querySelector(".lmctGD__zoneName").textContent = zoneName;
+      details.querySelectorAll(".lmctGD__date").forEach(function (label) {
+        label.textContent = dateLabel;
+      });
+      details.querySelectorAll(".lmctGD__zone").forEach(function (label) {
+        label.textContent = zone;
+      });
+      details.querySelectorAll(".lmctGD__carImg img").forEach(function (img) {
+        if (giveaway.prizeImage) {
+          img.src = giveaway.prizeImage;
+          img.alt = giveaway.prizeName;
+        }
+      });
+    });
+  })();
+</script>

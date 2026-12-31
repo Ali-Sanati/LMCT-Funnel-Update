@@ -1,0 +1,339 @@
+<!-- January cash draw | ClickFunnels Classic Custom JS/HTML -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:ital,wght@0,500;0,700;0,800;1,800&amp;display=swap" />
+<style>
+  .lmct-jan-draw,
+  .lmct-jan-draw * {
+    box-sizing: border-box;
+  }
+  .lmct-jan-draw {
+    container-type: inline-size;
+    max-width: 1170px;
+    margin: 0 auto;
+    border-top: 1px solid #d4e2ff;
+    padding-top: 3.2cqw;
+    font:
+      500 16px/1.35 Poppins,
+      Arial,
+      sans-serif;
+    color: #071637;
+    text-align: left;
+  }
+  .lmct-jan-draw .jd-layout {
+    display: grid;
+    grid-template-columns: 46.5% 48.5%;
+
+    grid-template-areas: "title prizes" "times prizes" "cta prizes";
+    grid-template-rows: auto auto 1fr;
+    justify-content: space-between;
+    align-items: start;
+  }
+  .lmct-jan-draw h2,
+  .lmct-jan-draw .jd-value {
+    display: block;
+    margin: 0;
+    font:
+      400 4cqw/1.12 Anton,
+      Impact,
+      "Arial Narrow",
+      sans-serif;
+    text-transform: uppercase;
+    transform: skew(-7deg);
+    color: inherit;
+    letter-spacing: -0.02em;
+  }
+  .lmct-jan-draw h2 {
+    grid-area: title;
+    margin: 0.8cqw 0 3.2cqw;
+  }
+  .lmct-jan-draw .jd-prizes {
+    grid-area: prizes;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2cqw;
+    container-type: inline-size;
+  }
+  .lmct-jan-draw .jd-prize {
+    padding: 3.4cqw;
+    background: #ffe568;
+    border-radius: 3cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 26.2cqw;
+    gap: 1.6cqw;
+    font-size: max(12px, 3.2cqw);
+    font-weight: 700;
+  }
+  .lmct-jan-draw .jd-third {
+    background: #dbccff;
+  }
+  .lmct-jan-draw .jd-label {
+    font-size: max(11px, 2.68cqw);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .lmct-jan-draw .jd-value {
+    font-size: 7.1cqw;
+  }
+  .lmct-jan-draw .jd-main {
+    grid-column: 1/-1;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 36cqw;
+    padding: 3.25cqw 4cqw 3.8cqw;
+    border-radius: 3.8cqw;
+    color: #fff;
+    background: repeating-conic-gradient(at 78% 57%, #ffffff10 0deg 7.5deg, transparent 7.5deg 15deg), linear-gradient(110deg, #032ed3, #0076ff 74%, #004ee7);
+    font-size: max(12px, 3.5cqw);
+    font-weight: 800;
+  }
+  .lmct-jan-draw .jd-main img {
+    position: absolute;
+    z-index: -1;
+    width: 43%;
+    max-width: none;
+    height: auto;
+    top: 1%;
+    right: -2%;
+  }
+  .lmct-jan-draw .jd-main .jd-label {
+    transform: rotate(-3deg);
+    color: #071637;
+    background: #ffea2e;
+    padding: 0.3em 2.35em;
+    margin-left: -0.8cqw;
+    clip-path: polygon(0 0, 100% 0, 96% 13%, 100% 25%, 96% 38%, 100% 51%, 96% 63%, 100% 76%, 96% 89%, 100% 100%, 0 100%, 4% 86%, 0 73%, 4% 60%, 0 47%, 4% 34%, 0 21%, 4% 10%);
+  }
+  .lmct-jan-draw .jd-main .jd-value {
+    font-size: 11.7cqw;
+    text-shadow: 0.055em 0.075em #002b98;
+  }
+  .lmct-jan-draw [data-jd-cash-amount]:empty {
+    display: none;
+  }
+  .lmct-jan-draw .jd-times[hidden] {
+    display: none;
+  }
+  .lmct-jan-draw .jd-times {
+    grid-area: times;
+    display: grid;
+    gap: 1.65cqw;
+    font-size: 1.46cqw;
+  }
+  .lmct-jan-draw .jd-row,
+  .lmct-jan-draw .jd-row strong {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.1cqw;
+  }
+  .lmct-jan-draw .jd-row svg {
+    width: 1.45em;
+    height: 1.45em;
+    fill: none;
+    stroke: #0054ff;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lmct-jan-draw time {
+    text-align: right;
+    font: inherit;
+    color: inherit;
+  }
+  .lmct-jan-draw a.jd-cta {
+    grid-area: cta;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 65%;
+    margin-top: 3.7cqw;
+    padding: 0.8em 2em;
+    color: #071637;
+    background: linear-gradient(160deg, #c5ff37, #7df70c);
+    box-shadow: 0 4px #397b08;
+    border-radius: 0.8em;
+    font:
+      italic 800 1.7cqw/1.3 Poppins,
+      Arial,
+      sans-serif;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .lmct-jan-draw .jd-cta::after {
+    content: "";
+    position: absolute;
+    right: 5%;
+    width: 1.05em;
+    height: 1em;
+    background: currentColor;
+    clip-path: polygon(0 43%, 73% 43%, 42% 12%, 53% 1%, 100% 50%, 53% 99%, 42% 88%, 73% 57%, 0 57%);
+  }
+  .lmct-jan-draw .jd-cta:focus-visible {
+    outline: 3px solid #0054ff;
+    outline-offset: 6px;
+  }
+  .lmct-jan-draw .jd-cta:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px #397b08;
+  }
+  @container (max-width: 920px) {
+    .lmct-jan-draw .jd-layout {
+      max-width: 600px;
+      margin: auto;
+      border-top: 1px solid #d4e2ff;
+      grid-template-columns: 100%;
+      grid-template-areas: "title" "prizes" "times" "cta";
+      grid-template-rows: auto;
+    }
+    .lmct-jan-draw h2 {
+      text-align: center;
+      font-size: min(7.3cqw, 44px);
+      margin: 18px 0 22px;
+    }
+    .lmct-jan-draw .jd-prizes {
+      gap: min(2.6cqw, 16px);
+    }
+    .lmct-jan-draw .jd-times {
+      font-size: clamp(13px, 3cqw, 18px);
+      margin-top: 20px;
+      gap: 16px;
+    }
+    .lmct-jan-draw .jd-row strong {
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .lmct-jan-draw a.jd-cta {
+      margin: 28px auto 0;
+      width: min(100%, 350px);
+      min-height: 48px;
+      font-size: clamp(16px, 3.4cqw, 20px);
+    }
+  }
+  @container (max-width: 380px) {
+    .lmct-jan-draw .jd-row {
+      flex-wrap: wrap;
+      gap: 3px 8px;
+    }
+    .lmct-jan-draw time {
+      margin-left: auto;
+    }
+    .lmct-jan-draw .jd-main .jd-label {
+      padding-inline: 1.4em;
+    }
+    .lmct-jan-draw .jd-prize {
+      font-size: 11px;
+    }
+  }
+</style>
+<section class="lmct-jan-draw" aria-label="Prizes and draw times">
+  <div class="jd-layout">
+    <h2>DON'T WANT THE CAR?</h2>
+    <div class="jd-prizes">
+      <div class="jd-prize jd-main">
+        <img src="https://images.clickfunnels.com/64/06f2be6ef54b80bee0e846f191a8ae/lmct27b-cash.png" alt="" loading="lazy" />
+        <span class="jd-label">TAKE THE CASH</span>
+        <strong class="jd-value" data-jd-cash-amount></strong>
+        <span>Cash by bank transfer</span>
+      </div>
+      <div class="jd-prize">
+        <span class="jd-label">Second prize</span>
+        <strong class="jd-value">$2,500</strong>
+        <span>LMCT+ partner credit</span>
+      </div>
+      <div class="jd-prize jd-third">
+        <span class="jd-label">Third prize</span>
+        <strong class="jd-value">$1,000</strong>
+        <span>LMCT+ partner credit</span>
+      </div>
+    </div>
+    <div class="jd-times" hidden>
+      <div class="jd-row">
+        <strong>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="17" rx="2" />
+            <path d="M7 2v5m10-5v5M3 10h18M7 14h.1m5 0h.1m5 0h.1M7 18h.1m5 0h.1" />
+          </svg>
+          Entries close
+        </strong>
+        <time data-jd-time="20:00"></time>
+      </div>
+      <div class="jd-row">
+        <strong>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="2" />
+            <path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15" />
+          </svg>
+          Live on Facebook
+        </strong>
+        <time data-jd-time="20:30"></time>
+      </div>
+    </div>
+    <a class="jd-cta" href="#scroll-1-Both-Packages-Section">Pick my package</a>
+  </div>
+</section>
+<script>
+  (function () {
+    function updateCashPrize(cashAmount) {
+      const amount = Number(cashAmount);
+      if (!Number.isFinite(amount) || amount <= 0) return;
+
+      const label = "$" + amount.toLocaleString("en-AU", { maximumFractionDigits: 2 });
+      document.querySelectorAll(".lmct-jan-draw [data-jd-cash-amount]").forEach(function (element) {
+        element.textContent = label;
+      });
+    }
+
+    function updateDrawDate(endDate) {
+      const date = new Date(endDate + "T09:00:00Z");
+      if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== endDate) return;
+
+      const timeZone = "Australia/Sydney";
+      const month = date.toLocaleDateString("en-AU", { timeZone, month: "long" });
+      const day = date
+        .toLocaleDateString("en-AU", {
+          timeZone,
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+        .replace(",", "");
+      const offset = new Intl.DateTimeFormat("en-AU", { timeZone, timeZoneName: "longOffset" })
+        .formatToParts(date)
+        .find((part) => part.type === "timeZoneName")
+        .value.replace("GMT", "");
+      const timeFormat = new Intl.DateTimeFormat("en-AU", {
+        timeZone,
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZoneName: "short",
+      });
+
+      document.querySelectorAll(".lmct-jan-draw").forEach(function (section) {
+        section.querySelectorAll("[data-jd-time]").forEach(function (time) {
+          time.dateTime = endDate + "T" + time.dataset.jdTime + ":00" + offset;
+          time.textContent = day + " at " + timeFormat.format(new Date(time.dateTime)).replace(":00", "");
+        });
+        section.querySelector(".jd-times").hidden = false;
+      });
+    }
+
+    function updatePrizeDetails() {
+      const settings = window.LMCT_GIVEAWAY || {};
+      updateCashPrize(settings.cashAmount);
+      updateDrawDate(settings.endDate);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", updatePrizeDetails, { once: true });
+    } else {
+      updatePrizeDetails();
+    }
+  })();
+</script>

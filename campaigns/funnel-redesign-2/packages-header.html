@@ -1,0 +1,50 @@
+<!-- ClickFunnels Custom HTML | Place immediately above packages.html -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:wght@400&amp;display=swap">
+<style>
+  .lmct-package-intro {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 60px) 16px 12px;
+    color: #061636;
+    text-align: center;
+  }
+  .lmct-package-intro h2 {
+    margin: 0 0 clamp(14px, 2.2vw, 26px);
+    color: inherit;
+    font: 400 clamp(32px, 5vw, 52px)/1.12 Anton, Impact, sans-serif;
+    text-transform: uppercase;
+    transform: skewX(-7deg);
+  }
+  .lmct-package-intro p {
+    max-width: 930px;
+    margin: 0 auto;
+    color: inherit;
+    font: 400 clamp(14px, 1.65vw, 18px)/1.5 Poppins, Arial, sans-serif;
+    text-wrap: pretty;
+  }
+  @media (max-width: 600px) {
+    .lmct-package-intro p { text-wrap: balance; }
+  }
+</style>
+<header class="lmct-package-intro">
+  <h2>Pick your package</h2>
+  <p>Every package includes bonus entries in the <span data-package-draw>Chevrolet Camaro or $130,000 draw</span>, partner discounts and access to wholesale fuel and groceries. Pay once. No auto-renewal.</p>
+</header>
+<script>
+(function () {
+  function updatePackageIntro() {
+    const settings = window.LMCT_GIVEAWAY;
+    if (!settings) return;
+    const name = String(settings.drawName || settings.prizeName || "").trim();
+    if (!name) return;
+    const label = /\s+draw$/i.test(name) ? name : name + " draw";
+    document.querySelectorAll(".lmct-package-intro [data-package-draw]").forEach(function (el) {
+      el.textContent = label;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", updatePackageIntro, {once:true});
+  else updatePackageIntro();
+})();
+</script>

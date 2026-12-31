@@ -4,6 +4,8 @@ Open [the offline preview](camaro-oto-preview.html) and scroll below the offer t
 
 ## Placement in the existing funnel
 
+Load [giveaway settings](../../funnel-redesign-2/giveaway-settings.html) once before the package script. If the page already defines `window.LMCT_GIVEAWAY`, edit that object directly. The optional `otoPrizeName` overrides `prizeName` on the card and `prizeImageAlt` overrides the image description. Update or remove both overrides when changing prizes. Set `cashAmount` to 0 to hide the cash alternative. The multiplier applies to entry counts only.
+
 Keep the section named `1-Both-Oto-Section`. Replace the old OTO style block once with [styles](camaro-oto-styles.html). Keep the original countdown logic, package visibility rules, order handlers, tracking and legal footer.
 
 1. In `2-UrgencyBar-Row`, replace the banner markup with [timer](camaro-oto-timer.html). It holds the clock and uses the existing timer IDs.

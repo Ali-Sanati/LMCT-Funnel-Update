@@ -1,0 +1,173 @@
+<!-- CD COPY CF1 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:ital,wght@0,400;0,700;1,800&amp;display=swap" />
+<style>
+  .cdCopyLmctWrap {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: clamp(20px, 3.8vw, 44px);
+    background: linear-gradient(135deg, #edf7ff, #f8fbff);
+    border: 1px solid #d4e2ff;
+    border-radius: 18px;
+    color: #061636;
+    text-align: left;
+    font-family: Poppins, Arial, sans-serif;
+  }
+  .cdCopyLmctWrap .cdCopyLmctTitle {
+    margin: 0 0 16px;
+    color: #061636;
+    font:
+      400 clamp(16px, 5vw, 30px)/1.12 Anton,
+      Impact,
+      sans-serif;
+    transform: skewX(-7deg);
+    transform-origin: bottom left;
+    text-wrap: balance;
+  }
+  .cdCopyLmctTitle span {
+    color: #034de5;
+  }
+  .cdCopyLmctWrap .cdCopyLmctText {
+    max-width: 68ch;
+    font:
+      400 clamp(14px, 1.65vw, 16px)/1.7 Poppins,
+      Arial,
+      sans-serif;
+    color: inherit;
+    margin: 0;
+  }
+  .cdCopyLmctWrap .cdCopyLmctText + .cdCopyLmctText {
+    margin-top: 14px;
+  }
+  /* ===== Read More / Read Less ===== */
+  .cdCopyLmctMore {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.45s ease;
+  }
+  .cdCopyLmctMore.cdCopyLmctMoreOpen {
+    max-height: 2000px;
+    opacity: 1;
+  }
+  .cdCopyLmctWrap .cdCopyLmctMore .cdCopyLmctText:first-child {
+    margin-top: 14px;
+  }
+  /* Button */
+  .cdCopyLmctBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 12px 28px;
+    min-height: 44px;
+    box-sizing: border-box;
+    font:
+      italic 800 14px/1.3 Poppins,
+      Arial,
+      sans-serif;
+    text-transform: uppercase;
+    color: #fff;
+    background: #034de5;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 3px #092861;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .cdCopyLmctBtn:hover {
+    background: #003bbc;
+  }
+  .cdCopyLmctBtn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px #092861;
+  }
+  .cdCopyLmctBtn:focus-visible {
+    outline: 3px solid #061636;
+    outline-offset: 3px;
+  }
+  .cdCopyLmctBtnIcon {
+    display: inline-block;
+    transition: transform 0.35s ease;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .cdCopyLmctBtnIcon.cdCopyLmctBtnIconRotated {
+    transform: rotate(180deg);
+  }
+  @media (max-width: 600px) {
+    .cdCopyLmctBtn {
+      width: 100%;
+      justify-content: center;
+      padding: 13px 20px;
+      font-size: 13px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cdCopyLmctMore,
+    .cdCopyLmctBtn,
+    .cdCopyLmctBtnIcon {
+      transition: none;
+    }
+  }
+</style>
+<div class="cdCopyLmctWrap" id="cdCopyLmctWrap">
+  <!-- ===== Always-visible paragraphs ===== -->
+  <h2 class="cdCopyLmctTitle">THIS CAMARO ZL1 OR <span>$130,000 CASH</span></h2>
+  <p class="cdCopyLmctText">A bloody tough choice… but a good problem to have.</p>
+  <p class="cdCopyLmctText">Under the bonnet is a 6.2L supercharged V8 pushing out 477kW and 881Nm. And yep, it sounds as angry as it looks.</p>
+  <!-- ===== Hidden paragraphs (revealed on "Read more") ===== -->
+  <div class="cdCopyLmctMore" id="cdCopyLmctMore" aria-hidden="true" inert>
+    <p class="cdCopyLmctText">This is a 2019 ZL1, Australian delivered and converted to right-hand drive by HSV.</p>
+    <p class="cdCopyLmctText">Big brakes, fat rear tyres and a stance that means business. You'll be looking back at it every time you park it.</p>
+    <p class="cdCopyLmctText">And with heated and cooled Recaro seats, you won't be sweating your arse off all summer either 😂</p>
+    <p class="cdCopyLmctText">One of you gets the choice…</p>
+    <p class="cdCopyLmctText">This beast in your driveway or $130,000 in your bank account.</p>
+    <p class="cdCopyLmctText">Good luck! 🤝</p>
+  </div>
+  <!-- Toggle button -->
+  <button type="button" class="cdCopyLmctBtn" id="cdCopyLmctBtn" aria-expanded="false" aria-controls="cdCopyLmctMore">
+    <span id="cdCopyLmctBtnLabel">Read more</span>
+    <span class="cdCopyLmctBtnIcon" id="cdCopyLmctBtnIcon" aria-hidden="true">▼</span>
+  </button>
+</div>
+<script>
+  (function () {
+    const wrap = document.getElementById("cdCopyLmctWrap");
+    const more = document.getElementById("cdCopyLmctMore");
+    const btn = document.getElementById("cdCopyLmctBtn");
+    const btnLabel = document.getElementById("cdCopyLmctBtnLabel");
+    const btnIcon = document.getElementById("cdCopyLmctBtnIcon");
+    let isExpanded = false;
+    function setExpanded(expanded) {
+      isExpanded = expanded;
+      more.classList.toggle("cdCopyLmctMoreOpen", expanded);
+      more.inert = !expanded;
+      more.setAttribute("aria-hidden", String(!expanded));
+      btnIcon.classList.toggle("cdCopyLmctBtnIconRotated", expanded);
+      btnLabel.textContent = expanded ? "Read less" : "Read more";
+      btn.setAttribute("aria-expanded", String(expanded));
+      if (!expanded && btn.getBoundingClientRect().top < 0) {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        btn.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "center" });
+      }
+    }
+    btn.addEventListener("click", () => {
+      setExpanded(!isExpanded);
+    });
+    wrap.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isExpanded) {
+        setExpanded(false);
+        btn.focus();
+      }
+    });
+  })();
+</script>
