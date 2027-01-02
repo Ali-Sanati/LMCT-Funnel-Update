@@ -7,7 +7,7 @@
   Entry monthly 5123045 | Entry yearly 5123048
   Premium monthly 5123046 | Premium yearly 5123049
   Elite monthly 5123047 | Elite yearly 5123050
-  Saver + Win modal row 5123051 is marked "Plan Does Not Exist" and remains
+  Save & Win modal row 5123051 is marked "Plan Does Not Exist" and remains
   display-only until an approved checkout product is supplied.
 -->
 
@@ -115,7 +115,7 @@
 
   .lmctWinbackHero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.55fr) minmax(390px, 0.45fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(390px, 0.9fr);
     grid-template-areas:
       "copy visual"
       "conversion visual";
@@ -127,6 +127,7 @@
 
   .lmctWinbackHero__copy {
     grid-area: copy;
+    container-type: inline-size;
     min-width: 0;
     align-self: end;
   }
@@ -154,16 +155,20 @@
   .lmctWinbackHero__headline {
     max-width: 690px;
     margin: 22px 0 0;
-    font-size: clamp(50px, 6vw, 75px);
+    font-size: clamp(30px, 4.5vw, 56px);
+    font-size: clamp(26px, 9.35cqi, 54px);
     font-weight: 950;
-    line-height: 0.91;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
     text-transform: uppercase;
     text-wrap: balance;
   }
 
   .lmctWinbackHero__headline span {
     display: block;
-    margin-top: 7px;
+    margin-top: 0.12em;
+    font-size: 0.69em;
+    font-size: clamp(18px, 6.9cqi, 40px);
     color: var(--lmctWB-blue-light);
   }
 
@@ -719,10 +724,6 @@
       gap: 30px 38px;
     }
 
-    .lmctWinbackHero__headline {
-      font-size: clamp(46px, 7vw, 63px);
-    }
-
     .lmctWinbackHero__recovery {
       min-height: 510px;
     }
@@ -771,10 +772,6 @@
       align-self: auto;
     }
 
-    .lmctWinbackHero__headline {
-      font-size: clamp(42px, 12vw, 61px);
-    }
-
     .lmctWinbackHero__lead {
       margin-top: 21px;
       font-size: 15px;
@@ -812,10 +809,6 @@
       align-items: flex-start;
       flex-direction: column;
       gap: 13px;
-    }
-
-    .lmctWinbackHero__headline {
-      font-size: 39px;
     }
 
     .lmctWinbackHero__bonusBlock {
@@ -902,6 +895,7 @@
   }
 
   .lmctWinbackRestore__intro {
+    container-type: inline-size;
     min-width: 0;
   }
 
@@ -928,15 +922,19 @@
     max-width: 470px;
     margin: 19px 0 0;
     color: var(--lmctWR-navy);
-    font-size: clamp(48px, 5.8vw, 62px);
+    font-size: clamp(22px, 3.5vw, 44px);
+    font-size: clamp(18px, 11cqi, 48px);
     font-weight: 950;
-    line-height: 0.91;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
     text-transform: uppercase;
     text-wrap: balance;
   }
 
   .lmctWinbackRestore__title span {
     display: block;
+    margin-top: 0.12em;
+    font-size: 0.86em;
     color: var(--lmctWR-blue-deep);
   }
 
@@ -1540,10 +1538,6 @@
       gap: 42px;
     }
 
-    .lmctWinbackRestore__title {
-      font-size: clamp(46px, 13vw, 62px);
-    }
-
     .lmctWinbackRestore__warning {
       margin-top: 20px;
     }
@@ -1602,10 +1596,6 @@
   }
 
   @media (max-width: 380px) {
-    .lmctWinbackRestore__title {
-      font-size: 43px;
-    }
-
     .lmctWinbackRestore__state {
       min-height: 280px;
       padding: 22px 18px;
@@ -1703,6 +1693,7 @@
   }
 
   .lmctWinbackBonus__copy {
+    container-type: inline-size;
     grid-area: copy;
     min-width: 0;
   }
@@ -1731,16 +1722,19 @@
     max-width: 540px;
     margin: 20px 0 0;
     color: var(--lmctWBB-white);
-    font-size: clamp(45px, 5vw, 68px);
+    font-size: clamp(22px, 3.5vw, 44px);
+    font-size: clamp(18px, 9.3cqi, 46px);
     font-weight: 950;
-    line-height: 0.92;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
     text-transform: uppercase;
     text-wrap: balance;
   }
 
   .lmctWinbackBonus__title span {
     display: block;
-    margin-top: 7px;
+    margin-top: 0.12em;
+    font-size: 0.82em;
     color: var(--lmctWBB-blue-light);
   }
 
@@ -2276,6 +2270,7 @@
 
     .lmctWinbackBonus__layout {
       grid-template-columns: minmax(0, 1fr);
+      container-type: inline-size;
       grid-template-areas: none;
       gap: 25px;
     }
@@ -2300,7 +2295,6 @@
     .lmctWinbackBonus__title {
       grid-row: 2;
       margin-top: -7px;
-      font-size: clamp(43px, 12vw, 59px);
     }
     .lmctWinbackBonus__visual {
       grid-area: auto;
@@ -2365,9 +2359,6 @@
   }
 
   @media (max-width: 390px) {
-    .lmctWinbackBonus__title {
-      font-size: 36px;
-    }
     .lmctWinbackBonus__visual {
       min-height: 302px;
     }
@@ -2491,6 +2482,7 @@
   }
 
   .lmctWinbackFinal__copy {
+    container-type: inline-size;
     min-width: 0;
   }
 
@@ -2518,16 +2510,19 @@
     max-width: 740px;
     margin: 22px 0 0;
     color: var(--lmctWBF-white);
-    font-size: clamp(50px, 4.2vw, 60px);
+    font-size: clamp(22px, 3.5vw, 44px);
+    font-size: clamp(18px, 10cqi, 50px);
     font-weight: 950;
-    line-height: 0.9;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
     text-transform: uppercase;
     text-wrap: balance;
   }
 
   .lmctWinbackFinal__title span {
     display: block;
-    margin-top: 7px;
+    margin-top: 0.12em;
+    font-size: 0.8em;
     color: var(--lmctWBF-blue-light);
   }
 
@@ -2875,6 +2870,7 @@
   }
 
   .lmctWinbackFinal__success {
+    container-type: inline-size;
     display: none;
     max-width: 840px;
     min-height: 500px;
@@ -2920,9 +2916,11 @@
   .lmctWinbackFinal__successTitle {
     margin: 13px 0 0;
     color: var(--lmctWBF-white);
-    font-size: clamp(45px, 6vw, 72px);
+    font-size: clamp(22px, 3.5vw, 44px);
+    font-size: clamp(18px, 7.6cqi, 46px);
     font-weight: 950;
-    line-height: 0.95;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
     text-transform: uppercase;
   }
 
@@ -3030,6 +3028,7 @@
 
     .lmctWinbackFinal__main {
       grid-template-columns: minmax(0, 1fr);
+      container-type: inline-size;
       gap: 25px;
     }
 
@@ -3051,7 +3050,6 @@
       grid-row: 2;
       max-width: 100%;
       margin-top: -5px;
-      font-size: 42px;
       overflow-wrap: normal;
       word-break: normal;
     }
@@ -3120,10 +3118,6 @@
   }
 
   @media (max-width: 390px) {
-    .lmctWinbackFinal__title {
-      font-size: 33px;
-    }
-
     .lmctWinbackFinal__visual {
       min-height: 255px;
     }
@@ -3358,39 +3352,39 @@
           <path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z" />
           <path d="m9 12 2 2 4-5" />
         </svg>
-        Secure membership recovery
+        Membership reactivation
       </div>
     </header>
 
     <div class="lmctWinbackHero__grid">
       <div class="lmctWinbackHero__copy">
-        <p class="lmctWinbackHero__eyebrow">Cancelled recently?</p>
+        <p class="lmctWinbackHero__eyebrow">Your LMCT+ welcome-back offer</p>
         <h1 class="lmctWinbackHero__headline" id="lmctWinbackHero-title">
-          Don&rsquo;t lose
-          <span>the entries you already built.</span>
+          Reactivate for
+          <span>250 bonus entries.</span>
         </h1>
         <p class="lmctWinbackHero__lead">
-          Reactivate your membership and we&rsquo;ll <strong>restore every accumulated entry</strong> you had built up, plus add 250 bonus entries into the current major draw.
+          Get wholesale fuel and member grocery prices back when you reactivate your LMCT+ membership. We&rsquo;ll also give you <strong>250 bonus entries in the current major draw.</strong>
         </p>
       </div>
 
-      <div class="lmctWinbackHero__visual" aria-label="Accumulated entries restored plus 250 bonus entries">
+      <div class="lmctWinbackHero__visual" aria-label="Membership benefits plus 250 bonus entries">
         <div class="lmctWinbackHero__recovery">
           <div class="lmctWinbackHero__recoveryHead">
-            <span class="lmctWinbackHero__protocol">Entry recovery protocol</span>
-            <span class="lmctWinbackHero__signal">Restoration ready</span>
+            <span class="lmctWinbackHero__protocol">What you get back</span>
+            <span class="lmctWinbackHero__signal">LMCT+</span>
           </div>
 
           <div class="lmctWinbackHero__recoveryBody">
             <div class="lmctWinbackHero__restoreBlock">
-              <span class="lmctWinbackHero__restoreKicker">Restore</span>
-              <strong class="lmctWinbackHero__restoreValue" data-lmct-entry-value>All your</strong>
-              <span class="lmctWinbackHero__restoreUnit">Accumulated entries</span>
+              <span class="lmctWinbackHero__restoreKicker">Your plan includes</span>
+              <strong class="lmctWinbackHero__restoreValue" data-lmct-allowance>LMCT+</strong>
+              <span class="lmctWinbackHero__restoreUnit" data-lmct-unit>Tokens</span>
               <span class="lmctWinbackHero__restored">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m5 12 4 4L19 6" />
                 </svg>
-                Restored when you reactivate
+                Choose how to use your Tokens
               </span>
             </div>
 
@@ -3417,21 +3411,21 @@
               <path d="M12 16h.01" />
             </svg>
             <strong>Membership unavailable</strong>
-            <span>Use the personal link from your LMCT+ winback email.</span>
+            <span>Use the personal link from your LMCT+ reactivation email.</span>
           </div>
         </div>
       </div>
 
       <div class="lmctWinbackHero__conversion" aria-live="polite">
         <div class="lmctWinbackHero__personalized">
-          <span class="lmctWinbackHero__personalizedLabel">Reactivate your</span>
+          <span class="lmctWinbackHero__personalizedLabel">Your previous plan</span>
           <span class="lmctWinbackHero__tierSkeleton" aria-hidden="true"></span>
           <strong class="lmctWinbackHero__tierName" data-lmct-tier-name></strong>
           <span class="lmctWinbackShared__planTerms" data-lmct-plan-summary></span>
         </div>
 
         <a class="lmctWinbackHero__cta" href="#open-popup" data-lmct-reactivate aria-describedby="lmctWinbackHero-values">
-          <span data-lmct-cta-label data-lmct-shared-cta-label>Reactivate &amp; restore my entries</span>
+          <span data-lmct-cta-label data-lmct-shared-cta-label>Reactivate my membership</span>
           <span class="lmctWinbackHero__ctaIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14" />
@@ -3443,7 +3437,7 @@
         <div class="lmctWinbackHero__values" id="lmctWinbackHero-values">
           <span class="lmctWinbackHero__value">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg>
-            Restore accumulated entries
+            Wholesale fuel
           </span>
           <span class="lmctWinbackHero__value">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg>
@@ -3451,13 +3445,13 @@
           </span>
           <span class="lmctWinbackHero__value">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg>
-            Resume your membership
+            Member grocery prices
           </span>
         </div>
 
         <div class="lmctWinbackHero__error" role="alert">
           <strong>We couldn&rsquo;t load your previous membership</strong>
-          <span>Please use the link from your LMCT+ winback email or contact support.</span>
+          <span>Please use the link from your LMCT+ reactivation email or contact support.</span>
         </div>
       </div>
     </div>
@@ -3468,12 +3462,12 @@
   <div class="lmctWinbackRestore__inner">
     <div class="lmctWinbackRestore__layout">
       <header class="lmctWinbackRestore__intro">
-        <p class="lmctWinbackRestore__eyebrow">Your entries are still recoverable</p>
+        <p class="lmctWinbackRestore__eyebrow">Your LMCT+ benefits</p>
         <h2 class="lmctWinbackRestore__title" id="lmctWinbackRestore-title">
-          Pick up
-          <span>where you left off.</span>
+          What you&rsquo;re
+          <span>missing out on.</span>
         </h2>
-        <p class="lmctWinbackRestore__lead">Reactivate your previous membership and restore the accumulated entries you had built before cancelling.</p>
+        <p class="lmctWinbackRestore__lead">Without an active membership, you miss out on wholesale fuel at LMCT+ Petrol, member prices at LMCT+ Market and partner offers. Come back and you can also use Tokens to boost discounts, play games or enter the daily $1,000 cash draw.</p>
 
         <div class="lmctWinbackRestore__plan" aria-live="polite">
           <span class="lmctWinbackRestore__planIcon" aria-hidden="true">
@@ -3496,26 +3490,26 @@
             <path d="M12 9v4" />
             <path d="M12 17h.01" />
           </svg>
-          Reactivate before your accumulated entries are removed.
+          You get 250 bonus entries without spending a single Token.
         </p>
       </header>
 
-      <div class="lmctWinbackRestore__story" aria-label="Cancelled membership entries restored after reactivation">
+      <div class="lmctWinbackRestore__story" aria-label="Plan benefits and welcome-back bonus">
         <article class="lmctWinbackRestore__state lmctWinbackRestore__state--before">
           <div class="lmctWinbackRestore__stateTop">
-            <span class="lmctWinbackRestore__stateKicker">Before reactivation</span>
-            <span class="lmctWinbackRestore__status">At risk</span>
+            <span class="lmctWinbackRestore__stateKicker">Your plan</span>
+            <span class="lmctWinbackRestore__status">Included</span>
           </div>
 
           <div class="lmctWinbackRestore__stateMain">
             <span class="lmctWinbackRestore__numberSkeleton" aria-hidden="true"></span>
-            <strong class="lmctWinbackRestore__entryNumber" data-lmct-risk-entries>All</strong>
-            <span class="lmctWinbackRestore__entryLabel">Accumulated entries</span>
+            <strong class="lmctWinbackRestore__entryNumber" data-lmct-allowance>LMCT+</strong>
+            <span class="lmctWinbackRestore__entryLabel" data-lmct-unit>Tokens</span>
           </div>
 
           <div class="lmctWinbackRestore__stateBottom">
-            <span>Membership cancelled</span>
-            <span>Recoverable</span>
+            <span>Wholesale fuel</span>
+            <span>Member grocery prices</span>
           </div>
         </article>
 
@@ -3526,34 +3520,33 @@
               <path d="m13 6 6 6-6 6" />
             </svg>
           </span>
-          <span class="lmctWinbackRestore__connectorLabel">Reactivate</span>
+          <span class="lmctWinbackRestore__connectorLabel">Plus</span>
         </div>
 
         <article class="lmctWinbackRestore__state lmctWinbackRestore__state--after">
           <div class="lmctWinbackRestore__stateTop">
-            <span class="lmctWinbackRestore__stateKicker">After reactivation</span>
-            <span class="lmctWinbackRestore__status">Restored</span>
+            <span class="lmctWinbackRestore__stateKicker">Your bonus</span>
+            <span class="lmctWinbackRestore__status">Draw day</span>
           </div>
 
           <div class="lmctWinbackRestore__stateMain">
             <span class="lmctWinbackRestore__numberSkeleton" aria-hidden="true"></span>
-            <strong class="lmctWinbackRestore__entryNumber" data-lmct-restored-entries>All</strong>
-            <span class="lmctWinbackRestore__entryLabel">Accumulated entries restored</span>
+            <strong class="lmctWinbackRestore__entryNumber">250</strong>
+            <span class="lmctWinbackRestore__entryLabel">Bonus entries</span>
           </div>
 
           <div class="lmctWinbackRestore__stateBottom">
-            <span>Previous entries returned</span>
-            <strong class="lmctWinbackRestore__bonus">+250</strong>
-            <span>Bonus entries</span>
+            <span>Current major draw</span>
+            <span>No Tokens needed</span>
           </div>
         </article>
       </div>
     </div>
 
     <div class="lmctWinbackRestore__footer">
-      <p class="lmctWinbackRestore__footerNote">Your restored entries and membership tier are determined by your verified LMCT+ account.</p>
+      <p class="lmctWinbackRestore__footerNote" data-lmct-earn>Your plan determines how many Tokens you receive.</p>
       <a class="lmctWinbackRestore__cta" href="#open-popup" data-lmct-restore-cta>
-        <span data-lmct-restore-cta-label data-lmct-shared-cta-label>Reactivate &amp; restore my entries</span>
+        <span data-lmct-restore-cta-label data-lmct-shared-cta-label>Reactivate my membership</span>
         <span class="lmctWinbackRestore__ctaIcon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14" />
@@ -3563,7 +3556,7 @@
       </a>
     </div>
 
-    <div class="lmctWinbackRestore__error" role="status">We couldn&rsquo;t load your restoration details. Please use the personal link from your LMCT+ winback email or contact support.</div>
+    <div class="lmctWinbackRestore__error" role="status">We couldn&rsquo;t load your plan details. Please use the personal link from your LMCT+ reactivation email or contact support.</div>
   </div>
 </section>
 
@@ -3585,8 +3578,8 @@
       </div>
 
       <div class="lmctWinbackBonus__copy">
-        <p class="lmctWinbackBonus__eyebrow">Welcome-back bonus</p>
-        <h2 class="lmctWinbackBonus__title" id="lmctWinbackBonus-title">Come back with<span>250 extra entries.</span></h2>
+        <p class="lmctWinbackBonus__eyebrow">Your welcome-back bonus</p>
+        <h2 class="lmctWinbackBonus__title" id="lmctWinbackBonus-title">250 entries. <span>No Tokens needed.</span></h2>
 
         <div class="lmctWinbackBonus__plan" aria-live="polite">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -3598,9 +3591,9 @@
 
         <span class="lmctWinbackShared__planTerms" data-lmct-plan-summary></span>
 
-        <p class="lmctWinbackBonus__lead">Reactivate your membership and we&rsquo;ll add <strong>250 bonus entries</strong> for <span data-lmct-bonus-draw-copy>the current major draw</span>.</p>
+        <p class="lmctWinbackBonus__lead">Reactivate your previous plan and we&rsquo;ll enter you <strong>250 times</strong> in <span data-lmct-bonus-draw-copy>the current major draw</span>. That leaves your Tokens free for discounts or another giveaway.</p>
 
-        <aside class="lmctWinbackBonus__notice" aria-label="Bonus entry timing">
+        <aside class="lmctWinbackBonus__notice" aria-label="When will I get my entries?">
           <div class="lmctWinbackBonus__noticeIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" />
@@ -3610,12 +3603,12 @@
           </div>
           <span>
             <strong>Bonus entry timing</strong>
-            <span>Free bonus entries are added to accounts on the day of the draw.</span>
+            <span>We&rsquo;ll add all 250 entries to your account on draw day.</span>
           </span>
         </aside>
 
         <a class="lmctWinbackBonus__cta" href="#open-popup" data-lmct-bonus-cta aria-label="Reactivate membership and receive 250 bonus entries">
-          <span data-lmct-shared-cta-label>Reactivate &amp; restore my entries</span>
+          <span data-lmct-shared-cta-label>Reactivate my membership</span>
           <span class="lmctWinbackBonus__ctaIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14" />
@@ -3625,7 +3618,7 @@
         </a>
 
         <div class="lmctWinbackBonus__loading" role="status" aria-live="polite">Confirming your membership</div>
-        <div class="lmctWinbackBonus__error" role="status">We couldn&rsquo;t confirm your previous membership. Please use the personal link from your LMCT+ winback email or contact support.</div>
+        <div class="lmctWinbackBonus__error" role="status">We couldn&rsquo;t confirm your previous membership. Please use the personal link from your LMCT+ reactivation email or contact support.</div>
       </div>
     </div>
   </div>
@@ -3638,17 +3631,17 @@
     <div class="lmctWinbackFinal__content">
       <div class="lmctWinbackFinal__main">
         <div class="lmctWinbackFinal__copy">
-          <p class="lmctWinbackFinal__eyebrow">Your entries won&rsquo;t wait forever</p>
+          <p class="lmctWinbackFinal__eyebrow">Ready to come back?</p>
           <h2 class="lmctWinbackFinal__title" id="lmctWinbackFinal-title">
-            Don&rsquo;t let your
-            <span>accumulated entries disappear.</span>
+            Get your
+            <span>benefits back.</span>
           </h2>
-          <p class="lmctWinbackFinal__lead">Reactivate your membership <strong>before your accumulated entries are removed.</strong></p>
+          <p class="lmctWinbackFinal__lead">Reactivate before your next fill-up or grocery shop to use member pricing again. You&rsquo;ll also get <strong>250 bonus entries</strong> in the current major draw.</p>
         </div>
 
-        <div class="lmctWinbackFinal__visual" aria-label="Restore accumulated entries and receive 250 bonus entries">
+        <div class="lmctWinbackFinal__visual" aria-label="Membership benefits plus 250 bonus entries">
           <div class="lmctWinbackFinal__restoreVisual" aria-hidden="true">
-            <span class="lmctWinbackFinal__restoreWord">Restore</span>
+            <span class="lmctWinbackFinal__restoreWord">Tokens</span>
             <span class="lmctWinbackFinal__plus">+</span>
             <strong class="lmctWinbackFinal__bonus">250</strong>
             <span class="lmctWinbackFinal__bonusLabel">Bonus entries</span>
@@ -3674,7 +3667,7 @@
             <div class="lmctWinbackFinal__actionError" role="alert">We couldn&rsquo;t complete your reactivation. Please try again or contact LMCT+ support.</div>
 
             <a class="lmctWinbackFinal__cta" href="#open-popup" data-lmct-final-cta>
-              <span data-lmct-final-cta-label data-lmct-shared-cta-label>Reactivate &amp; restore my entries</span>
+              <span data-lmct-final-cta-label data-lmct-shared-cta-label>Reactivate my membership</span>
               <span class="lmctWinbackFinal__ctaIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14" />
@@ -3685,22 +3678,22 @@
 
             <div class="lmctWinbackFinal__loading" role="status" aria-live="polite">Confirming your membership</div>
             <div class="lmctWinbackFinal__lookupError" role="alert">
-              We couldn&rsquo;t load your previous membership. Please use the personal link from your LMCT+ winback email or contact support.
+              We couldn&rsquo;t load your previous membership. Please use the personal link from your LMCT+ reactivation email or contact support.
             </div>
           </div>
 
           <ul class="lmctWinbackFinal__values" aria-label="Reactivation value">
             <li class="lmctWinbackFinal__value">
-              <span class="lmctWinbackFinal__valueVerb">Restore</span>
-              <strong class="lmctWinbackFinal__valueObject">All accumulated entries</strong>
+              <span class="lmctWinbackFinal__valueVerb">Use</span>
+              <strong class="lmctWinbackFinal__valueObject">Tokens for discounts</strong>
             </li>
             <li class="lmctWinbackFinal__value">
               <span class="lmctWinbackFinal__valueVerb">Get</span>
               <strong class="lmctWinbackFinal__valueObject">250 bonus entries</strong>
             </li>
             <li class="lmctWinbackFinal__value">
-              <span class="lmctWinbackFinal__valueVerb">Resume</span>
-              <strong class="lmctWinbackFinal__valueObject">Previous membership</strong>
+              <span class="lmctWinbackFinal__valueVerb">Access</span>
+              <strong class="lmctWinbackFinal__valueObject">Partner offers</strong>
             </li>
           </ul>
         </div>
@@ -3711,7 +3704,7 @@
             <path d="M12 11v5" />
             <path d="M12 8h.01" />
           </svg>
-          Free bonus entries are added to accounts on the day of the draw.
+          We&rsquo;ll add your 250 bonus entries on draw day.
         </p>
       </div>
     </div>
@@ -3723,9 +3716,9 @@
         </svg>
       </span>
       <p class="lmctWinbackFinal__successEyebrow">Reactivation complete</p>
-      <h2 class="lmctWinbackFinal__successTitle">Membership restored</h2>
+      <h2 class="lmctWinbackFinal__successTitle">Welcome back!</h2>
       <p class="lmctWinbackFinal__successCopy">
-        Your <strong data-lmct-final-success-plan>membership</strong> has been reactivated and your accumulated entries have been restored. Your 250 bonus entries will be added to your account on the
+        Your <strong data-lmct-final-success-plan>membership</strong> is active again. Your 250 bonus entries will be added to your account on the
         day of the draw.
       </p>
     </div>
@@ -3750,12 +3743,12 @@
 
       package:
         "monthly" or "yearly"
-        Saver + Win currently supports "yearly" only because no monthly
+        Save & Win currently supports "yearly" only because no monthly
         package data was supplied.
 
       accumulatedEntries:
-        Set the member's verified count whenever available. Use null only
-        when the exact count is unavailable; the UI will display "All your".
+        Optional legacy count for event handlers only. It does not
+        determine Token allowances or guarantee entry recovery.
 
       reactivationUrl:
         Optional approved ClickFunnels/checkout URL. Leave blank when an
@@ -3795,32 +3788,35 @@
       entry: {
         key: "entry",
         name: "Entry",
+        purchaseTokens: 1,
         packages: {
-          monthly: { productId: "5123045", label: "Entry Monthly", price: "$19.99", cadence: "/ month", billingNote: "Cancel anytime" },
-          yearly: { productId: "5123048", label: "Entry Yearly", price: "$199", cadence: "/ year", billingNote: "Billed annually" },
+          monthly: { productId: "5123045", label: "Entry Monthly", tokens: 2, price: "$20", cadence: "/ month", billingNote: "Renews monthly" },
+          yearly: { productId: "5123048", label: "Entry Yearly", tokens: 24, price: "$200", cadence: "/ year", billingNote: "Renews annually" },
         },
       },
       premium: {
         key: "premium",
         name: "Premium",
+        purchaseTokens: 5,
         packages: {
-          monthly: { productId: "5123046", label: "Premium Monthly", price: "$49.99", cadence: "/ month", billingNote: "Cancel anytime" },
-          yearly: { productId: "5123049", label: "Premium Yearly", price: "$499", cadence: "/ year", billingNote: "Billed annually" },
+          monthly: { productId: "5123046", label: "Premium Monthly", tokens: 5, price: "$50", cadence: "/ month", billingNote: "Renews monthly" },
+          yearly: { productId: "5123049", label: "Premium Yearly", tokens: 60, price: "$500", cadence: "/ year", billingNote: "Renews annually" },
         },
       },
       elite: {
         key: "elite",
         name: "Elite",
+        purchaseTokens: 15,
         packages: {
-          monthly: { productId: "5123047", label: "Elite Monthly", price: "$99.99", cadence: "/ month", billingNote: "Cancel anytime" },
-          yearly: { productId: "5123050", label: "Elite Yearly", price: "$999", cadence: "/ year", billingNote: "Billed annually" },
+          monthly: { productId: "5123047", label: "Elite Monthly", tokens: 10, price: "$100", cadence: "/ month", billingNote: "Renews monthly" },
+          yearly: { productId: "5123050", label: "Elite Yearly", tokens: 120, price: "$1,000", cadence: "/ year", billingNote: "Renews annually" },
         },
       },
       "saver-win": {
         key: "saver-win",
-        name: "Saver + Win",
+        name: "Save & Win",
         packages: {
-          yearly: { productId: null, label: "Saver + Win Yearly", price: "$199", cadence: "/ year", billingNote: "Billed annually" },
+          yearly: { productId: null, label: "Save & Win Yearly", price: "$200", cadence: "/ year", billingNote: "Renews annually" },
         },
       },
     };
@@ -3850,7 +3846,7 @@
         .replace(/[_\s+]+/g, "-")
         .replace(/-+/g, "-");
 
-      if (key === "saver-and-win" || key === "saverwin") return "saver-win";
+      if (key === "save-&-win" || key === "save-and-win" || key === "save-win" || key === "saver-and-win" || key === "saverwin") return "saver-win";
       if (key === "bronze") return "entry";
       if (key === "silver") return "premium";
       if (key === "gold") return "elite";
@@ -3890,19 +3886,10 @@
       return true;
     }
 
-    function formatEntries(value) {
-      if (value === null || value === undefined || value === "") {
-        return { hero: "All your", section: "All", raw: null };
-      }
-
+    function legacyEntryCount(value) {
+      if (value == null || value === "") return null;
       var number = Number(value);
-      if (!Number.isFinite(number) || number < 0) {
-        return { hero: "All your", section: "All", raw: null };
-      }
-
-      var rounded = Math.floor(number);
-      var formatted = rounded.toLocaleString("en-AU");
-      return { hero: formatted, section: formatted, raw: rounded };
+      return Number.isFinite(number) && number >= 0 ? Math.floor(number) : null;
     }
 
     function safeUrl(value) {
@@ -3987,17 +3974,23 @@
         return;
       }
 
-      var entries = formatEntries(member.accumulatedEntries);
+      var allowance = selectedPackage.tokens;
+      var unit = packageKey === "monthly" ? "Tokens per promotion" : "Tokens per year";
+      var rate = selectedPlan.purchaseTokens;
+      var earnCopy = rate
+        ? "Earn " + rate + (rate === 1 ? " Token" : " Tokens") +
+          " for every 50 L of fuel at LMCT+ Petrol or every $20 spent in the petrol station shop or at LMCT+ Market."
+        : "Save & Win also includes LMCT+ Gym access and partner discounts.";
       var fullPlanName = selectedPlan.name + " Membership";
       var packageSummary = getPackageSummary(selectedPackage);
-      var sharedCtaLabel = "Reactivate & restore my entries";
+      var sharedCtaLabel = "Reactivate my membership";
 
       setText("[data-lmct-tier-name]", fullPlanName, hero);
-      setText("[data-lmct-entry-value]", entries.hero, hero);
+      setAllText("[data-lmct-allowance]", allowance || "12");
 
       setText("[data-lmct-restore-plan]", selectedPlan.name, restoration);
-      setText("[data-lmct-risk-entries]", entries.section, restoration);
-      setText("[data-lmct-restored-entries]", entries.section, restoration);
+      setAllText("[data-lmct-unit]", allowance ? unit : "months of access");
+      setText("[data-lmct-earn]", earnCopy, restoration);
 
       setText("[data-lmct-bonus-plan]", fullPlanName, bonus);
       setDrawCopy(member.currentDrawName);
@@ -4023,7 +4016,7 @@
         price: selectedPackage.price,
         cadence: selectedPackage.cadence,
         billingNote: selectedPackage.billingNote,
-        accumulatedEntries: entries.raw,
+        accumulatedEntries: legacyEntryCount(member.accumulatedEntries),
         currentDrawName: cleanDrawName(member.currentDrawName),
         reactivationUrl: safeUrl(member.reactivationUrl),
       };

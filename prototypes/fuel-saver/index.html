@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fill up. Stock up. Pay less. | LMCT+ Fuel Saver</title><link rel="stylesheet" href="style.css"><script src="preview.js" defer></script></head>
+<body class="fs">
+<header><div class="wrap nav"><a href="#top"><img src="media/lmct-logo.png" width="122" alt="LMCT+"></a><nav><a href="#plans">Memberships</a><a href="#calculator">Savings calculator</a><a href="#prices">Fuel prices</a><a href="#locations">Locations</a><a href="#faq">FAQs</a></nav><a class="join" href="#plans">View plans <i data-icon="arrow"></i></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false"><i data-icon="menu"></i></button></div></header>
+<main id="top">
+<section class="hero">
+<div class="art"><img src="media/blast.png" alt="Adrian with a petrol nozzle and a basket of groceries at LMCT+"></div>
+<div class="pitch">
+<div class="tag">LMCT+ Fuel Saver</div>
+<h1>Fill up. Stock up.<br><span>Pay less.</span></h1>
+<p>Wholesale fuel. Member grocery prices. Gym access when it opens.</p>
+<div class="offer"><b data-week></b><span>per week equivalent<br><strong data-price>$100</strong> billed annually</span></div>
+<a class="cta" href="#plans">Choose your plan <i data-icon="arrow"></i></a>
+<a class="calcLink" href="#calculator">Calculate my savings ↓</a>
+</div></section>
+<div class="ticker" tabindex="0" aria-label="Membership highlights. Focus to pause."><div><div><span>Wholesale fuel</span><span>Member grocery prices</span><span>Gym trial planned</span><span>Annual membership</span><span>Cancel renewal anytime</span></div><div aria-hidden="true"><span>Wholesale fuel</span><span>Member grocery prices</span><span>Gym trial planned</span><span>Annual membership</span><span>Cancel renewal anytime</span></div></div></div>
+<section class="prices" id="prices" aria-labelledby="station-name">
+  <div class="wrap">
+    <div class="board-head">
+      <div>
+        <h2 id="station-name">LMCT+ Petrol · Preston</h2>
+        <small>Member prices · cents per litre</small>
+      </div>
+      <select id="station" aria-label="Petrol station">
+        <option value="PRE">Preston, VIC</option>
+        <option value="EDW">Edwardstown, SA</option>
+      </select>
+    </div>
+    <div class="grades">
+      <div>Unleaded 91<b data-fuel="U91">—</b><small>c/L</small><em>Street</em></div>
+      <div>Premium 95<b data-fuel="P95">—</b><small>c/L</small><em>Sport</em></div>
+      <div>Premium 98<b data-fuel="P98">—</b><small>c/L</small><em>Race</em></div>
+      <div>Diesel<b data-fuel="DSL">—</b><small>c/L</small><em>Torque</em></div>
+    </div>
+    <small id="price-status" role="status">Loading member prices…</small>
+    <button id="retry" hidden>Try again</button>
+  </div>
+</section>
+<section class="blue" id="calculator"><div class="wrap section split"><div><div class="eyebrow">Savings calculator</div><h2>What stays in <span>your pocket?</span></h2><p>Start with a typical week. Slide to change the example figures and see what’s left after your annual fee.</p>
+<label>Fuel per week <output></output><input type="range" min="0" max="150" value="50" step="5"></label>
+<label>Fuel price difference <output></output><input type="range" min="0" max="50" value="12"></label>
+<label>Grocery savings per week <output></output><input type="range" min="0" max="75" value="5"></label></div>
+<div class="result"><div class="receipt">LMCT+ &nbsp; / &nbsp; Savings receipt</div><select aria-label="Plan for savings estimate"><option value="0">Everyday Saver</option><option value="1">Save &amp; Win</option></select><p>Estimated annual savings after fees</p><strong id="amount"></strong><div class="line">Fuel and groceries <b id="gross"></b></div><div class="line">Annual fee <b data-price></b></div><div class="line">Break-even <b id="weeks"></b></div><small>Based on 52 weeks at your example rates. Actual prices and savings vary.</small></div></div></section>
+<section class="wrap section" id="plans"><div class="eyebrow">Choose your membership</div><h2>Which plan <span>suits you?</span></h2>
+<div class="plans">
+<article><div class="pass"><img src="media/lmct-logo.png" alt="LMCT+"><div class="label"><i data-icon="pump"></i> Everyday Saver</div><h3>$100 <small>/ year</small></h3></div><p>For your weekly shop and every fill-up.</p><ul><li>Wholesale fuel at LMCT+ Petrol</li><li>Member pricing at LMCT+ Market</li><li>LMCT+ Gym access when open</li></ul><small>No partner discounts or giveaway participation.</small><button data-plan="0" aria-pressed="true">Everyday Saver</button></article>
+<article><div class="pass"><img src="media/lmct-logo.png" alt="LMCT+"><div class="label"><i data-icon="trophy"></i> Save &amp; Win</div><h3>$200 <small>/ year</small></h3></div><p>For extra discounts and your pick of giveaways.</p><ul><li>All Everyday Saver benefits</li><li>Partner discounts</li><li>Tokens for eligible giveaways</li></ul><small>Allocate Tokens in the app. One Token equals one entry.</small><button data-plan="1" aria-pressed="false">Save &amp; Win</button></article></div>
+<a href="#checkout" class="cta proceed"><span data-action></span><i data-icon="arrow"></i></a><p class="fine">Both memberships renew automatically every 12 months. The first Gym trial is planned for Edensor Park, NSW. Opening date to be confirmed.</p></section>
+<button class="news" id="announce"><i data-icon="pin"></i><b>New LMCT+ locations</b><span>Petrol · Market · Gym</span><i data-icon="arrow"></i></button><section class="wrap section" id="locations"><div class="eyebrow">Petrol &amp; Market</div><h2>Find your <span>nearest site.</span></h2><div class="sites">
+<article><img src="media/location-preston.png" alt="Preston petrol station"><b>Preston, VIC</b><p>LMCT+ Petrol<br>343–349 Plenty Road</p></article>
+<article><img src="media/location-edwardstown.png" alt="Edwardstown petrol station"><b>Edwardstown, SA</b><p>LMCT+ Petrol<br>1112 South Road</p></article>
+<article><img src="media/location-deer-park.jpg" alt="Deer Park supermarket"><b>Deer Park, VIC</b><p>LMCT+ Market<br>10/8 Hatchlands Drive</p></article></div>
+<button class="link" id="upcoming">See upcoming locations <i data-icon="arrow"></i></button></section>
+<section id="interviews" class="story" aria-label="Member interviews">
+  <div class="reels wrap">
+    <button class="step" aria-label="Previous interview">‹</button>
+    <div class="portraits">
+      <button data-video="1249856718" aria-label="Play member interview 1">
+        <img src="media/member-1249856718.jpg" loading="lazy" alt="">
+        <span aria-hidden="true">▶</span>
+      </button>
+      <button data-video="1249856716" aria-label="Play member interview 2">
+        <img src="media/member-1249856716.jpg" loading="lazy" alt="">
+        <span aria-hidden="true">▶</span>
+      </button>
+      <button data-video="1249856722" aria-label="Play member interview 3">
+        <img src="media/member-1249856722.jpg" loading="lazy" alt="">
+        <span aria-hidden="true">▶</span>
+      </button>
+      <button data-video="1249856723" aria-label="Play member interview 4">
+        <img src="media/member-1249856723.jpg" loading="lazy" alt="">
+        <span aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <button class="step" aria-label="Next interview">›</button>
+  </div>
+</section>
+<section class="wrap section split" id="checkout"><div><div class="eyebrow">Membership summary</div><h2>Ready to <span>join?</span></h2><h3 data-name></h3><p id="inclusions"></p><a href="#plans" class="link">Change plan</a></div><article><b>Checkout preview</b><p>Account details → Payment → Confirmation</p><div class="line">Annual total (AUD) <b data-price></b></div><p>Renews each year until cancelled.</p><button class="cta" id="demo">Preview confirmation <i data-icon="arrow"></i></button><small>Local demo only. No account creation or payment.</small></article></section>
+<section class="wrap section" id="faq"><h2>Common <span>questions.</span></h2>
+<details><summary>How do I access member prices?</summary>Set up your membership in the LMCT+ app after joining. Visit an operating LMCT+ Petrol or Market location to use it.</details>
+<details><summary>Am I automatically entered in giveaways?</summary>No. Save &amp; Win members choose an eligible giveaway in the app, accept its terms and allocate Tokens. Everyday Saver excludes giveaway participation.</details>
+<details><summary>Is the Gym open yet?</summary>The first trial is planned for Edensor Park, NSW. The opening date and address are yet to be confirmed.</details>
+<details><summary>Can I cancel my membership?</summary>You can cancel renewal in your account. Your membership stays active until the end of your paid year.</details></section></main>
+<footer><div class="wrap"><img src="media/lmct-logo.png" alt="LMCT+" width="105"><a href="https://lmctplus.com/membership-terms-conditions/">Membership terms</a><a href="https://lmctplus.com/terms-and-conditions/">General terms</a><a href="tel:1300683688">1300 683 688</a></div></footer>
+<a href="#checkout" class="cta sticky"><span data-action></span><span><b data-price></b>/yr →</span></a>
+<dialog id="places"><button class="close" aria-label="Close">×</button><img src="media/upper-coomera.jpg" alt="Upper Coomera site"><div><div class="eyebrow">LMCT+ locations</div><h2>What’s <span>coming soon?</span></h2>
+<p><b>LMCT+ Petrol</b><br>Upper Coomera, QLD and Western Australia (suburb to be announced)</p>
+<p><b>LMCT+ Market</b><br>Edensor Park, NSW</p>
+<p><b>LMCT+ Gym</b><br>First trial planned for Edensor Park, NSW</p>
+<small>Opening dates to be confirmed.</small><a class="cta" href="#locations">Explore locations →</a></div></dialog>
+<dialog id="confirmation"><button class="close" aria-label="Close">×</button><div><div class="eyebrow">Preview only</div><h2 data-name></h2><p><b data-price></b> per year. No payment has been taken.</p><p>After joining, set up your membership in the LMCT+ app.</p></div></dialog>
+<dialog id="movie"><button class="close" aria-label="Close">×</button><iframe allow="autoplay; fullscreen" title="LMCT+ member interview" allowfullscreen></iframe></dialog>
+</body></html>
+

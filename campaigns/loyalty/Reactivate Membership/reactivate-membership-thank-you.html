@@ -1,0 +1,218 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ClickFunnels Custom HTML. Show only after successful membership reactivation.
+     Confirmation only. The existing success handler owns bonus fulfilment and tracking. -->
+<style>
+  .lmctReturn, .lmctReturn * { box-sizing: border-box; }
+  .lmctReturn {
+    --ink: #07182a;
+    --blue: #56c4ff;
+    --mint: #51ecae;
+    background: #fff;
+    color: var(--ink);
+    font: 500 16px/1.55 "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    text-align: left;
+  }
+  .lmctReturn :is(h1,h2,h3,p) { margin: 0; color: inherit; font-family: inherit; }
+  .lmctReturn a { color: inherit; font-weight: 750; text-underline-offset: 4px; }
+  .lmctReturn a:hover { text-decoration: underline; }
+  .lmctReturn a:focus-visible { outline: 3px solid #ffab22; outline-offset: 5px; }
+  .lmctReturn .lr-wrap { width: min(1100px, 90%); margin: 0 auto; }
+  .lmctReturn .lr-hero {
+    color: #fff;
+    background:
+      linear-gradient(#87ccff08 1px, transparent 1px) center / 54px 54px,
+      linear-gradient(90deg,#87ccff08 1px, transparent 1px) center / 54px 54px,
+      radial-gradient(ellipse at 78% 44%, #094777, transparent 52%),
+      linear-gradient(120deg,#081a2b,#030a14);
+  }
+  .lmctReturn .lr-top, .lmctReturn .lr-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 24px 0;
+    font-size: 14px;
+  }
+  .lmctReturn .lr-top { border-bottom: 1px solid #ffffff24; color: #d9edff; }
+  .lmctReturn .lr-top img { display: block; width: clamp(108px, 12vw, 145px); height: auto; }
+  .lmctReturn .lr-brand { color: white; font-size: 25px; font-weight: 950; letter-spacing: -.05em; }
+  .lmctReturn .lr-brand span { color: var(--blue); }
+  .lmctReturn .lr-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 7%;
+    padding: clamp(54px, 7vw, 88px) 0;
+  }
+  .lmctReturn .lr-status, .lmctReturn .lr-label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 850;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  .lmctReturn .lr-status svg { background: var(--mint); border-radius: 50%; padding: 5px; color: #062339; }
+  .lmctReturn h1, .lmctReturn h2 {
+    font-weight: 950;
+    text-transform: uppercase;
+    letter-spacing: -.035em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .lmctReturn h1 { margin: 19px 0; font-size: clamp(36px, 4.6vw, 58px); }
+  .lmctReturn h1 span { color: var(--blue); }
+  .lmctReturn .lr-lead { color: #d5e5f6; font-size: clamp(16px, 1.5vw, 18px); max-width: 46ch; }
+  .lmctReturn .lr-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: var(--blue);
+    color: #031526;
+    padding: 16px 25px;
+    margin: 26px 0 16px;
+    border-radius: 8px;
+    font-weight: 850;
+    box-shadow: 0 4px 0 #097cbe;
+    text-decoration: none;
+  }
+  .lmctReturn .lr-button:hover { background: #8edaff; text-decoration: none; }
+  .lmctReturn .lr-small { color: #bcd0e4; font-size: 14px; }
+  .lmctReturn .lr-offer { min-width: 0; container-type: inline-size; }
+  .lmctReturn .lr-ticket {
+    position: relative;
+    isolation: isolate;
+    width: 94%;
+    margin: 0 auto;
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 18px 20px #0005);
+    text-align: center;
+    color: #051d38;
+  }
+  .lmctReturn .lr-face {
+    background: radial-gradient(circle at 15% 10%, #beefff, transparent 42%), linear-gradient(135deg,#79d9ff,#28adff);
+    padding: 26px 14px;
+    border-radius: 16px 16px 0 0;
+    mask: radial-gradient(circle 13px at left bottom, transparent 98%, #000) left / 51% 100% no-repeat,
+          radial-gradient(circle 13px at right bottom, transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+  .lmctReturn .lr-label { justify-content: center; color: #093053; }
+  .lmctReturn .lr-number {
+    display: block;
+    font: 1000 clamp(80px, 10vw, 146px)/1 "Arial Black", "Montserrat", Arial, sans-serif;
+    font-size: 30cqi;
+    letter-spacing: -.065em;
+    padding-right: .065em;
+    text-shadow: 0 3px #ffffff68;
+  }
+  .lmctReturn .lr-ticket h2 { font-size: 24px; font-size: 6.5cqi; }
+  .lmctReturn .lr-stub {
+    background: #f3fbff;
+    border-radius: 0 0 16px 16px;
+    mask: radial-gradient(circle 13px at left top, transparent 98%, #000) left / 51% 100% no-repeat,
+          radial-gradient(circle 13px at right top, transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+  .lmctReturn .lr-stub p { margin: 0 14px; padding: 16px 4px; border-top: 2px dashed #6897b8; font-size: 15px; font-weight: 800; }
+  .lmctReturn .lr-note { margin: 38px auto 0; max-width: 44ch; text-align: center; font-size: 15px; color: #d9edff; }
+  .lmctReturn .lr-note strong { color: #fff; }
+  .lmctReturn .lr-tools { padding: 54px 0; }
+  .lmctReturn .lr-tools h2 { font-size: clamp(25px,3vw,36px); }
+  .lmctReturn .lr-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 30px; }
+  .lmctReturn .lr-list article { border-top: 2px solid #cceaff; padding-top: 20px; }
+  .lmctReturn .lr-list svg { display: block; color: #0076bd; margin-bottom: 15px; }
+  .lmctReturn h3 { font-size: 20px; font-weight: 850; line-height: 1.2; }
+  .lmctReturn .lr-list p { margin: 9px 0 13px; color: #46596e; font-size: 15px; }
+  .lmctReturn .lr-links { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 15px; color: #0067ad; }
+  .lmctReturn .lr-foot { border-top: 1px solid #d8e4ef; color: #405369; }
+  @media (max-width: 780px) {
+    .lmctReturn .lr-wrap { max-width: 510px; }
+    .lmctReturn .lr-top { padding: 18px 0; font-size: 13px; }
+    .lmctReturn .lr-grid { grid-template-columns: minmax(0,1fr); gap: 38px; padding: 36px 0; }
+    .lmctReturn h1 { font-size: clamp(30px, 8.8vw, 46px); margin: 15px 0; }
+    .lmctReturn .lr-button { width: 100%; margin-top: 20px; }
+    .lmctReturn .lr-small { text-align: center; }
+    .lmctReturn .lr-offer { width: min(100%,390px); margin: auto; }
+    .lmctReturn .lr-face { padding: 18px 8px; }
+    .lmctReturn .lr-label { font-size: 10px; }
+    .lmctReturn .lr-note { margin-top: 26px; }
+    .lmctReturn .lr-tools { padding: 36px 0; }
+    .lmctReturn .lr-list { grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
+    .lmctReturn .lr-list svg { float: left; margin: 0 14px 0 0; width: 24px; height: 24px; }
+    .lmctReturn .lr-list p, .lmctReturn .lr-links { margin-left: 38px; }
+  }
+</style>
+
+<div class="lmctReturn">
+  <div class="lr-hero">
+    <div class="lr-wrap">
+      <header class="lr-top">
+        <img src="https://images.clickfunnels.com/60/10ea7283bd40a9a28802d1432f5ebc/lmct-white-logo.png" width="180" height="42" alt="LMCT+" onerror="this.nextElementSibling.hidden=false;this.style.display='none'">
+        <strong class="lr-brand" hidden>LMCT<span>+</span></strong>
+        <a href="https://lmctplus.com/contact-support">Contact support</a>
+      </header>
+      <div class="lr-grid">
+        <section aria-labelledby="lr-welcome">
+          <p class="lr-status">
+            <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m3 10 5 5 9-10"/></svg>
+            Membership active
+          </p>
+          <h1 id="lr-welcome">Welcome <span>back!</span></h1>
+          <p class="lr-lead">Thanks for reactivating your LMCT+ membership. You can use your member pricing on fuel and groceries again, starting with your next visit.</p>
+          <a class="lr-button" href="https://lmctplus.com/auth/login">Log in to my account <span aria-hidden="true">&rarr;</span></a>
+          <p class="lr-small">Use your existing LMCT+ login. <a href="https://lmctplus.com/auth/forgot">Forgot your password?</a></p>
+        </section>
+        <section class="lr-offer" aria-labelledby="lr-reward">
+          <div class="lr-ticket">
+            <div class="lr-face">
+              <p class="lr-label"><span aria-hidden="true">&#9733;</span> Welcome-back bonus <span aria-hidden="true">&#9733;</span></p>
+              <h2 id="lr-reward"><span class="lr-number">250</span> bonus entries</h2>
+            </div>
+            <div class="lr-stub"><p>Current major draw</p></div>
+          </div>
+          <p class="lr-note">We&rsquo;ll add all 250 entries to your account <strong>on draw day</strong>. You don&rsquo;t need to redeem any Tokens.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+  <section class="lr-wrap lr-tools" aria-labelledby="lr-benefits">
+    <h2 id="lr-benefits">Use your benefits</h2>
+    <div class="lr-list">
+      <article>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 22h14M4 22V4q0-2 2-2h6q2 0 2 2v18M4 10h10m0 3h1q2 0 2 2v2a2 2 0 0 0 4 0V7l-4-4M21 7h-3v3h3"/>
+        </svg>
+        <h3>Fill up for less</h3>
+        <p>Find your nearest LMCT+ Petrol station for wholesale fuel pricing.</p>
+        <div class="lr-links"><a href="https://lmctplus.com/fuel/#fuel-locations">Find a station</a></div>
+      </article>
+      <article>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 9h20l-3 12H5L2 9Zm4 0 4-7m8 7-4-7M9 13v4m6-4v4"/>
+        </svg>
+        <h3>Plan your next shop</h3>
+        <p>Check where you can get member prices on groceries at LMCT+ Market.</p>
+        <div class="lr-links"><a href="https://lmctplus.com/markets/#markets-locations">Find a Market</a></div>
+      </article>
+      <article>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 19h4M8 10l3 3 5-6"/>
+        </svg>
+        <h3>Use your Tokens</h3>
+        <p>Open the LMCT+ app to check your balance, boost discounts or enter giveaways.</p>
+        <div class="lr-links">
+          <a href="https://apps.apple.com/au/app/lmct/id1621538736">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.lmctmembers&amp;hl=en_AU">Google Play</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <footer class="lr-wrap lr-foot">
+    <a href="https://lmctplus.com/membership-terms-conditions/">Membership terms</a>
+    <a href="https://lmctplus.com/terms-and-conditions/">Terms and conditions</a>
+  </footer>
+</div>
